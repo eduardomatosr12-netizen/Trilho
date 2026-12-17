@@ -3,9 +3,26 @@ import { catolicoAPI } from '@/catolicoAPI'
 
 enum Mystery { Alegre = 'alegre', Doloroso = 'doloroso', Glorioso = 'glorioso', Luminoso = 'luminoso' }
 
+function getCurrentMystery(): Mystery {
+  const today = new Date()
+  const day = today.getDay() // 0=Sunday, 1=Monday, etc.
+  // Simple mapping: Sunday = Glorioso, Monday = Alegre, Tuesday = Doloroso, Wednesday = Luminoso, Thursday = Alegre, Thursday = Doloroso, Saturday = Glorioso
+  // This is a simplified example
+  switch (day) {
+    case 0: return Mystery.Glorioso
+    case 1: return Mystery.Alegre
+    case 2: return Mystery.Doloroso
+    case 3: return Mystery.Luminoso
+    case 4: return Mystery.Alegre
+    case 5: return Mystery.Doloroso
+    case 6: return Mystery.Glorioso
+    default: return Mystery.Alegre
+  }
+}
+
 export default function Rosary() {
   const [data, setData] = useState<any[]>([])
-  const [currentMystery, setCurrentMystery] = useState<Mystery>(Mystery.Alegre)
+  const [currentMystery, setCurrentMystery] = useState<Mystery>(getCurrentMystery())
   const [account, setAccount] = useState(1)
   const [loading, setLoading] = useState(true)
 

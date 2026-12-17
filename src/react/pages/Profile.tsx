@@ -4,6 +4,7 @@ import { catolicoAPI } from '@/catolicoAPI'
 export default function Profile() {
   const [profile, setProfile] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
+  const [reminders, setReminders] = useState<string[]>([])
 
   useEffect(() => {
     catolicoAPI.getAllProfile().then((data: any) => {
@@ -27,6 +28,12 @@ export default function Profile() {
     }).catch(console.error)
   }
 
+  const resetStats = () => {
+    // In a real app, this would clear user stats
+    // For now, we'll just show a message
+    alert('Estatísticas serão reiniciadas (funcionalidade mockada)')
+  }
+
   if (loading) return <p>Carregando perfil...</p>
 
   return (
@@ -43,6 +50,7 @@ export default function Profile() {
             <option value="en">English</option>
           </select>
         </label>
+
         <label style={{ marginLeft: '2rem' }}>
           Tema:
           <select
@@ -54,11 +62,20 @@ export default function Profile() {
             <option value="escuro">Escuro</option>
           </select>
         </label>
+
+        <button
+          onClick={resetStats}
+          style={{ marginLeft: '2rem', padding: '0.5rem' }}
+        >
+          Reiniciar Estatísticas
+        </button>
       </div>
+
       <h3>Histórico de Uso</h3>
       <p>Leituras acessadas: {profile.leiturasAcessadas || '0'}</p>
       <p>Orações favoritas: {profile.orasFavoritas || '0'}</p>
       <p>Contas de terço completadas: {profile.contasTerço || '0'}</p>
+      <p>Lembretes ativos: {reminders.length > 0 ? `${reminders.length} ativos` : 'Nenhum'}</p>
     </section>
   )
 }

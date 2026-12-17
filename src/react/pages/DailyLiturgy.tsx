@@ -96,13 +96,15 @@ export default function DailyLiturgy() {
   const dayName = WEEKDAYS_PT[selectedDate.getDay()];
   const fullDate = `${dayName}, ${selectedDate.getDate()} de ${MONTHS_PT[selectedDate.getMonth()]} de ${selectedDate.getFullYear()}`;
 
-  const currentInfo = liturgyInfo || liturgicalColorFor(selectedDate);
+  const currentInfo = useMemo(() => liturgyInfo || liturgicalColorFor(selectedDate), [selectedDateStr, liturgyInfo]);
 
   const changeDate = useCallback((offset: number) => {
     const d = new Date(selectedDate);
     d.setDate(d.getDate() + offset);
     setSelectedDateStr(d.toISOString().split('T')[0]);
   }, [selectedDate]);
+
+  const defaultInfo = useMemo(() => liturgicalColorFor(selectedDate), [selectedDateStr]);
 
   const fetchLiturgy = useCallback(async (dateStr: string) => {
     setLoading(true);
@@ -122,11 +124,11 @@ export default function DailyLiturgy() {
 
       const data: LiturgyData = await res.json();
 
-      const cor = data.cor || currentInfo.color;
-      const celebracao = data.celebracao || currentInfo.label;
+      const cor = data.cor || defaultInfo.color;
+      const celebracao = data.celebracao || defaultInfo.label;
       const season = celebracao;
 
-      let hex = currentInfo.hex;
+      let hex = defaultInfo.hex;
       if (cor === 'Verde') hex = '#2ecc71';
       else if (cor === 'Roxo') hex = '#8e44ad';
       else if (cor === 'Branco') hex = '#f5f2ea';
@@ -144,13 +146,13 @@ export default function DailyLiturgy() {
       setReadings({ primeira, salmo, segunda, evangelho });
       setHasSegunda(Boolean(leituras.find((l) => l.tipo?.includes('Segunda'))));
     } catch {
-      setLiturgyInfo(liturgicalColorFor(selectedDate));
+      setLiturgyInfo(defaultInfo);
       setReadings(SAMPLE_READINGS);
       setHasSegunda(true);
     } finally {
       setLoading(false);
     }
-  }, [selectedDate, currentInfo]);
+  }, [selectedDateStr, defaultInfo]);
 
   useEffect(() => {
     if (selectedDateStr) {
@@ -166,9 +168,12 @@ export default function DailyLiturgy() {
   ];
 
   const visibleTabs = tabs.filter((t) => t.key !== 'segunda' || hasSegunda);
-  if (!visibleTabs.includes(activeTab)) {
-    setActiveTab('primeira');
-  }
+
+  useEffect(() => {
+    if (!visibleTabs.includes(activeTab)) {
+      setActiveTab('primeira');
+    }
+  }, [activeTab, visibleTabs]);
 
   const reading = readings[activeTab];
 

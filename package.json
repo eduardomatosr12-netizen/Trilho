@@ -1,0 +1,20 @@
+{
+  "name": "catolico-app",
+  "version": "1.0.0",
+  "main": "electron.main.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.5",
+    "vite": "^5.3.8",
+    "electron": "^30.0.0"
+  }
+}

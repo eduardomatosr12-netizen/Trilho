@@ -5,29 +5,28 @@ const MONTHS_PT = [
   'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
 ];
 
-function getLiturgicalColor(date: Date): { color: string; label: string; season: string } {
+const WEEKDAYS_PT = [
+  'Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira',
+  'Quinta-feira', 'Sexta-feira', 'Sábado',
+];
+
+function liturgicalColorFor(date: Date): { color: string; label: string; season: string; hex: string } {
   const month = date.getMonth() + 1;
   const day = date.getDate();
 
   if ((month === 12 && day >= 17) || (month === 1 && day <= 13)) {
-    return { color: 'Roxo', label: 'Advento', season: 'Tempo de Advento' };
+    return { color: 'Roxo', label: 'Advento', season: 'Tempo de Advento', hex: '#8e44ad' };
   }
   if ((month === 12 && day >= 24) || (month === 1 && day <= 8)) {
-    return { color: 'Branco', label: 'Natal', season: 'Tempo de Natal' };
+    return { color: 'Branco', label: 'Natal', season: 'Tempo de Natal', hex: '#f5f2ea' };
   }
   if (month === 2 || (month === 3 && day <= 5)) {
-    return { color: 'Roxo', label: 'Quaresma', season: 'Tempo da Quaresma' };
+    return { color: 'Roxo', label: 'Quaresma', season: 'Tempo da Quaresma', hex: '#8e44ad' };
   }
   if (month === 3 && day >= 6) {
-    return { color: 'Branco', label: 'Páscoa', season: 'Tempo Pascal' };
+    return { color: 'Branco', label: 'Páscoa', season: 'Tempo Pascal', hex: '#f5f2ea' };
   }
-  if (month === 4 || month === 5 || month === 6 || month === 7 || month === 8 || month === 9) {
-    return { color: 'Verde', label: 'Comum', season: 'Tempo Comum' };
-  }
-  if (month === 10 || month === 11) {
-    return { color: 'Verde', label: 'Comum', season: 'Tempo Comum' };
-  }
-  return { color: 'Verde', label: 'Comum', season: 'Tempo Comum' };
+  return { color: 'Verde', label: 'Comum', season: 'Tempo Comum', hex: '#2ecc71' };
 }
 
 const SAMPLE_READINGS = {
@@ -56,7 +55,7 @@ const SAMPLE_READINGS = {
 export default function DailyLiturgy() {
   const [activeTab, setActiveTab] = useState<'primeira' | 'salmo' | 'segunda' | 'evangelho'>('primeira');
   const today = new Date();
-  const { color, label, season } = getLiturgicalColor(today);
+  const { color, label, season, hex } = liturgicalColorFor(today);
 
   const tabs = [
     { key: 'primeira', label: 'Primeira Leitura' },
@@ -66,42 +65,21 @@ export default function DailyLiturgy() {
   ];
 
   const reading = SAMPLE_READINGS[activeTab];
+  const dayName = WEEKDAYS_PT[today.getDay()];
+  const fullDate = `${dayName}, ${today.getDate()} de ${MONTHS_PT[today.getMonth()]} de ${today.getFullYear()}`;
 
   return (
     <section className="page-content">
-      <div className="card" style={{ marginBottom: '1rem' }}>
-        <h2 style={{ margin: '0 0 0.5rem 0', fontSize: '1.5rem' }}>Liturgia Diária</h2>
-        <p style={{ margin: '0 0 0.75rem 0' }}>
-          {today.getDate()} de {MONTHS_PT[today.getMonth()]} de {today.getFullYear()}
-        </p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <span
-            style={{
-              display: 'inline-block',
-              padding: '6px 12px',
-              borderRadius: '20px',
-              background: '#2c5f8a',
-              color: '#fff',
-              fontWeight: 600,
-              fontSize: '0.9rem',
-            }}
-          >
-            {label}
+      <div className="page-header">
+        <div className="lit-day">
+          <span className="lit-date">{fullDate}</span>
+          <span className="lit-color-badge">
+            <span className="lit-color-dot" style={{ backgroundColor: hex }}></span>
+            {color} — {label}
           </span>
-          <span style={{ fontSize: '0.9rem', color: '#666' }}>{season}</span>
-          <span
-            style={{
-              display: 'inline-block',
-              width: '16px',
-              height: '16px',
-              borderRadius: '50%',
-              border: '2px solid #2c5f8a',
-              background: color === 'Roxo' ? '#8e44ad' : color === 'Branco' ? '#fff' : color === 'Verde' ? '#2ecc71' : '#f1c40f',
-              boxShadow: '0 0 0 1px #fff',
-            }}
-          ></span>
-          <span style={{ fontSize: '0.9rem', color: '#666' }}>Cor litúrgica: {color}</span>
         </div>
+        <h1 className="page-title">Liturgia do Dia</h1>
+        <p className="page-subtitle">{season} • Leitura segundo o calendário litúrgico católico.</p>
       </div>
 
       <div className="tab-list">
@@ -116,13 +94,15 @@ export default function DailyLiturgy() {
         ))}
       </div>
 
-      <div className="card" style={{ lineHeight: 1.8 }}>
-        <h3>{reading.title}</h3>
-        <p style={{ fontWeight: 600, color: '#2c5f8a', marginBottom: '0.5rem' }}>{reading.reference}</p>
-        <p>{reading.content}</p>
+      <div className="reading-column">
+        <div className="reading-card">
+          <span className="reference">{reading.reference}</span>
+          <h2>{reading.title}</h2>
+          <p>{reading.content}</p>
+        </div>
       </div>
 
-      <p style={{ fontSize: '0.85rem', color: '#888', fontStyle: 'italic', marginTop: '1rem' }}>
+      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1.5rem' }}>
         Textos litúrgicos de exemplo. Em breve: integração com leituras do dia.
       </p>
     </section>

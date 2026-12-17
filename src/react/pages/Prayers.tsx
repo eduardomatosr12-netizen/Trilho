@@ -49,7 +49,7 @@ que foi concebido pelo poder do Espírito Santo,
 nasceu da Virgem Maria,
 padeceu sob Pôncio Pilatos,
 foi crucificado, morto e sepultado,
-descendeu ao inferno,
+descendeu aos infernos,
 ressuscitou ao terceiro dia,
 subiu aos céus,
 está sentado à direita de Deus Pai Todo-Poderoso,
@@ -110,6 +110,7 @@ export default function Prayers() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('Todas');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [fontSize, setFontSize] = useState(1); // 1 normal, 2 grande, 3 muito grande
 
   const filtered = useMemo(() => {
     return PRAYERS.filter((p) => {
@@ -125,18 +126,24 @@ export default function Prayers() {
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
+  const increaseFont = () => setFontSize((p) => Math.min(p + 1, 3));
+  const decreaseFont = () => setFontSize((p) => Math.max(p - 1, 1));
+  const px = 16 + (fontSize - 1) * 4;
+
   return (
     <section className="page-content">
-      <h2>Orações Católicas</h2>
-      <p style={{ marginBottom: '1rem' }}>
-        Oração tradicional da Igreja para rezar em qualquer momento.
-      </p>
+      <div className="page-header">
+        <h1 className="page-title">Orações Católicas</h1>
+        <p className="page-subtitle">
+          Oração tradicional da Igreja para rezar em qualquer momento.
+        </p>
+      </div>
 
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '1rem', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          style={{ padding: '8px 12px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid #d0c8c0' }}
+          style={{ padding: '8px 12px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
         >
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
@@ -149,40 +156,43 @@ export default function Prayers() {
           placeholder="Buscar oração..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          style={{ padding: '8px 12px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid #d0c8c0', flex: 1, minWidth: '200px' }}
+          style={{ padding: '8px 12px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '200px' }}
         />
       </div>
 
       {filtered.length === 0 ? (
-        <p>Nenhuma oração encontrada.</p>
+        <p style={{ color: 'var(--text-muted)' }}>Nenhuma oração encontrada.</p>
       ) : (
-        filtered.map((p) => {
-          const isExpanded = expandedId === p.id;
-          return (
-            <div key={p.id} className="prayer-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
-                <div>
-                  <h4 style={{ margin: '0 0 4px 0' }}>{p.title}</h4>
-                  <span style={{ fontSize: '0.8rem', color: '#2c5f8a', fontWeight: 600, textTransform: 'uppercase' }}>{p.category}</span>
+        <div className="prayer-list">
+          {filtered.map((p) => {
+            const isExpanded = expandedId === p.id;
+            return (
+              <div key={p.id} className={`prayer-item ${isExpanded ? 'expanded' : ''}`} onClick={() => toggle(p.id)}>
+                <div className="prayer-head">
+                  <h4>{p.title}</h4>
+                  <span className="prayer-category">{p.category}</span>
                 </div>
-                <button
-                  onClick={() => toggle(p.id)}
-                  style={{ padding: '4px 10px', fontSize: '1.1rem', lineHeight: 1, background: 'none', border: '1px solid #d0c8c0', borderRadius: '4px' }}
-                >
+                <button className="prayer-toggle" onClick={(e) => { e.stopPropagation(); toggle(p.id); }} aria-label={isExpanded ? 'Ocultar' : 'Ler oração'}>
                   {isExpanded ? '▲' : '▼'}
                 </button>
+                {isExpanded && (
+                  <div className="reading-card" style={{ fontSize: `${px}px`, marginTop: '10px', padding: '20px 22px' }}>
+                    <p style={{ margin: '0 0 1.2rem 0', whiteSpace: 'pre-line' }}>{p.content}</p>
+                  </div>
+                )}
               </div>
-              {isExpanded && (
-                <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px solid #eee' }}>
-                  <p>{p.content}</p>
-                </div>
-              )}
-            </div>
-          );
-        })
+            );
+          })}
+        </div>
       )}
 
-      <p style={{ fontSize: '0.85rem', color: '#888', fontStyle: 'italic', marginTop: '1rem' }}>
+      <div className="font-controls" style={{ marginTop: '1rem' }}>
+        <button onClick={decreaseFont} className="font-btn">A−</button>
+        <span className="font-size-value">{fontSize === 1 ? 'Normal' : fontSize === 2 ? 'Grande' : 'Muito grande'}</span>
+        <button onClick={increaseFont} className="font-btn">A+</button>
+      </div>
+
+      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1rem' }}>
         Total: {filtered.length} oração(ões)
       </p>
     </section>

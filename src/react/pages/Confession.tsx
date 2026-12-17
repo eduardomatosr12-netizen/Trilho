@@ -83,13 +83,13 @@ export default function Confession() {
         Prepare-se para o sacramento da Penitência com este exame de consciência.
       </p>
 
-      <div style={{ marginBottom: '1rem', fontSize: '0.9rem', color: '#666' }}>
+      <div style={{ marginBottom: '1rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
         {totalChecked}/{totalItems} itens assinalados
       </div>
 
       {TOPICS.map((topic) => (
         <div key={topic.id} className="card" style={{ marginBottom: '1rem' }}>
-          <h3 style={{ margin: '0 0 10px 0', color: '#2c5f8a' }}>{topic.title}</h3>
+          <h3 style={{ margin: '0 0 10px 0', color: 'var(--accent)' }}>{topic.title}</h3>
           <div className="checkbox-list">
             {topic.items.map((item, i) => (
               <label key={i}>
@@ -105,8 +105,8 @@ export default function Confession() {
         </div>
       ))}
 
-      <div className="card" style={{ background: '#fbf6f2', borderColor: '#e0c9a6' }}>
-        <h3 style={{ margin: '0 0 10px 0', color: '#b45309' }}>Ato de Contrição</h3>
+      <div className="card" style={{ background: 'var(--accent-light)', borderColor: 'var(--border)' }}>
+        <h3 style={{ margin: '0 0 10px 0', color: 'var(--accent)' }}>Ato de Contrição</h3>
         <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, marginBottom: '10px' }}>{ACTO_CONTRICAO}</p>
         <button
           onClick={() => setShowAbsolution((p) => !p)}
@@ -115,7 +115,7 @@ export default function Confession() {
           {showAbsolution ? 'Ocultar absolvição' : 'Mostrar palavras do sacerdote'}
         </button>
         {showAbsolution && (
-          <div style={{ marginTop: '10px', padding: '12px', background: '#fff', borderLeft: '4px solid #2c5f8a', borderRadius: '0 6px 6px 0' }}>
+          <div style={{ marginTop: '10px', padding: '12px', background: 'var(--card-bg)', color: 'var(--text)', borderLeft: '4px solid var(--accent)', borderRadius: '0 6px 6px 0' }}>
             <p style={{ margin: 0, whiteSpace: 'pre-line', fontStyle: 'italic' }}>{ABSOLUTION}</p>
           </div>
         )}

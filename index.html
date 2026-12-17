@@ -1,115 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trilho</title>
-  <link rel="stylesheet" href="/src/react/components/Sidebar.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #f5f0e8;
-      --sidebar-bg: #e8e4dc;
-      --main-bg: #ffffff;
-      --text-color: #333333;
-      --accent-color: #2c5f8a;
-      --accent-hover: #3a7ab8;
-      --border-color: #d0c8c0;
-    }
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      font-family: 'Open Sans', sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-    }
-    #root {
-      display: flex;
-      height: 100vh;
-    }
-    .sidebar {
-      width: 240px;
-      background-color: var(--sidebar-bg);
-      border-right: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      padding: 20px 0;
-    }
-    .sidebar h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin: 0 20px 20px;
-      color: var(--accent-color);
-    }
-    .nav-btn {
-      width: 100%;
-      padding: 12px 20px;
-      background: none;
-      border: none;
-      color: var(--text-color);
-      font-size: 1rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      border-radius: 6px;
-      margin: 0 10px;
-      transition: background 0.2s;
-    }
-    .nav-btn:hover {
-      background-color: #d0c8c0;
-    }
-    .nav-btn.active {
-      background-color: var(--accent-color);
-      color: white;
-    }
-    .main-content {
-      flex: 1;
-      padding: 20px;
-      overflow-y: auto;
-    }
-    .page {
-      display: none;
-    }
-    .page.active {
-      display: block;
-    }
-    @media (max-width: 600px) {
-      .sidebar {
-        width: 100%;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-      }
-      .nav-btn {
-        padding: 10px;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div id="root">
-    <aside class="sidebar">
-      <h2>Trilho</h2>
-      <button class="nav-btn active" data-page="liturgy">Liturgia Diária</button>
-      <button class="nav-btn" data-page="bible">Bíblia Católica</button>
-      <button class="nav-btn" data-page="prayers">Orações</button>
-      <button class="nav-btn" data-page="rosary">Terço</button>
-      <button class="nav-btn" data-page="confession">Confissão</button>
-      <button class="nav-btn" data-page="profile">Perfil</button>
-    </aside>
-    <main class="main-content">
-      <div id="liturgy" class="page active">Liturgia Diária</div>
-      <div id="bible" class="page">Bíblia Católica</div>
-      <div id="prayers" class="page">Orações</div>
-      <div id="rosary" class="page">Terço</div>
-      <div id="confession" class="page">Confissão</div>
-      <div id="profile" class="page">Perfil</div>
-    </main>
-  </div>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trilho</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238B6F3E'/%3E%3Cpath d='M30 30 Q50 12 70 30 T90 70 T50 90 T10 50 T30 30 Z' fill='none' stroke='%23FAF8F5' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/react/main.tsx"></script>
   </body>
 </html>

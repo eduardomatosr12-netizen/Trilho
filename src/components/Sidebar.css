@@ -1,258 +1,843 @@
-.sidebar {
-  width: 240px;
-  background-color: #e8e4dc;
-  border-right: 1px solid #d0c8c0;
-  display: flex;
-  flex-direction: column;
-  padding: 20px 0;
+/* ==========================================================================
+   Trilho — Design system "Missal Moderno"
+   ========================================================================== */
+
+/* --- Variáveis de tema: Modo Claro (Pergaminho) --- */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+
+  --bg: #FAF8F5;
+  --sidebar-bg: #F2EFE9;
+  --card-bg: #F2EFE9;
+  --text: #2C2621;
+  --text-muted: #6B6358;
+  --border: #E7E2DA;
+  --accent: #8B6F3E;
+  --accent-hover: #7B5E30;
+  --accent-light: #F3EBD6;
+  --inverse: #FFFFFF;
+
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --transition: 0.25s ease;
 }
 
-.sidebar h2 {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin: 0 20px 20px;
-  color: #2c5f8a;
+/* --- Variáveis de tema: Modo Escuro (Vigília) --- */
+.dark {
+  --bg: #121212;
+  --sidebar-bg: #1C1B19;
+  --card-bg: #1C1B19;
+  --text: #EAE6DF;
+  --text-muted: #A9A296;
+  --border: #33312C;
+  --accent: #D4AF37;
+  --accent-hover: #E8C45A;
+  --accent-light: #2A2824;
+  --inverse: #121212;
+
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
-.nav-btn {
+/* --- Base --- */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
   width: 100%;
-  padding: 12px 20px;
-  background: none;
-  border: none;
-  color: #333333;
-  font-size: 1rem;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  border-radius: 6px;
-  margin: 0 10px;
-  transition: background 0.2s;
-}
-
-.nav-btn:hover {
-  background-color: #d0c8c0;
-}
-
-.nav-btn.active {
-  background-color: #2c5f8a;
-  color: white;
-}
-
-.test-btn.active {
-  background: #2c5f8a;
-  color: #fff;
-}
-
-.reading-item {
-  margin: 8px 0;
-  padding: 6px 0;
-  border-bottom: 1px solid #eee;
-}
-
-.mark-read-btn {
-  background: none;
-  border: none;
-  color: #2c5f8a;
-  font-size: 1rem;
-  cursor: pointer;
-  margin-left: 10px;
-  vertical-align: middle;
-}
-
-.mark-read-btn:hover {
-  color: #1a4d8c;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  transition: background-color var(--transition), color var(--transition);
 }
 
 .app {
   display: flex;
-  height: 100vh;
+  flex-direction: row;
+  min-height: 100vh;
 }
 
-.main-content {
-  flex: 1;
-  padding: 24px;
-  overflow-y: auto;
-  background-color: #f5f0e8;
-}
-
-.page-content {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.page-content h2 {
-  font-size: 1.75rem;
-  color: #2c5f8a;
-  margin-bottom: 0.5rem;
-  border-bottom: 2px solid #d0c8c0;
-  padding-bottom: 0.5rem;
-}
-
-.page-content h3 {
-  font-size: 1.25rem;
-  color: #2c5f8a;
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.page-content p {
-  line-height: 1.6;
-  color: #444;
-}
-
-.page-content ul,
-.page-content ol {
-  line-height: 1.7;
-  padding-left: 1.25rem;
-}
-
-.page-content button {
-  cursor: pointer;
-  border-radius: 6px;
-  border: 1px solid #d0c8c0;
-  background: #fff;
-  color: #333;
-  padding: 6px 12px;
-  font-size: 0.95rem;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.page-content button:hover {
-  background: #f5f0e8;
-  border-color: #2c5f8a;
-}
-
-.page-content button.primary {
-  background: #2c5f8a;
-  color: #fff;
-  border-color: #2c5f8a;
-}
-
-.page-content button.primary:hover {
-  background: #3a7ab8;
-}
-
-.tab-list {
+/* --- Sidebar --- */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
   display: flex;
-  gap: 8px;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid #d0c8c0;
+  flex-direction: column;
+  padding: 0;
+  transition: background-color var(--transition), border-color var(--transition);
+  z-index: 20;
 }
 
-.tab-btn {
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 8px 16px;
-  font-size: 0.95rem;
-  color: #666;
-  cursor: pointer;
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 0;
 }
 
-.tab-btn.active {
-  color: #2c5f8a;
-  border-bottom-color: #2c5f8a;
+.brand {
+  padding: 0 20px 28px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
-.card {
-  background: #fff;
-  border: 1px solid #d0c8c0;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 1rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 8px;
 }
 
-.prayer-card {
-  background: #fff;
-  border: 1px solid #d0c8c0;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 12px;
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.prayer-card h4 {
-  margin: 0 0 8px 0;
-  color: #2c5f8a;
-  font-size: 1.1rem;
-}
-
-.prayer-card p {
-  margin: 0 0 10px 0;
-  white-space: pre-line;
-}
-
-.bead-row {
+.nav-btn {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 12px 0;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
-.bead {
-  width: 34px;
-  height: 34px;
+.nav-btn:hover {
+  background: var(--accent-light);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  padding-left: 13px; /* compensate border */
+}
+
+.nav-btn.active::before {
+  content: "";
+  /* optional dot indicator handled by border-left */
+}
+
+/* --- Tema: toggle no rodapé da sidebar --- */
+.sidebar-footer {
+  padding: 16px 20px 28px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.theme-row span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.theme-kind {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --- Card da citação do santo no rodapé --- */
+.saint-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  position: relative;
+}
+
+.saint-card::before {
+  content: "“";
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--accent);
+  opacity: 0.5;
+}
+
+.saint-author {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* --- Conteúdo principal --- */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px;
+  overflow-y: auto;
+  background-color: var(--bg);
+  transition: background-color var(--transition);
+}
+
+.page-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+/* --- Coluna de leitura (Liturgia, Bíblia, Orações) --- */
+.reading-column {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 4px;
+}
+
+.reading-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px 32px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  font-family: var(--font-serif);
+  color: var(--text);
+  line-height: 1.85;
+}
+
+.reading-card h3,
+.reading-card h2 {
+  font-family: var(--font-serif);
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.reading-card p {
+  margin: 0 0 1.2rem;
+  font-size: 1.05rem;
+}
+
+.reading-card .reference {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* --- Cabeçalho da Liturgia com data e badge --- */
+.lit-day {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.lit-date {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lit-color-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--accent-light);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.lit-color-dot {
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  border: 2px solid #2c5f8a;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+}
+
+/* --- Tabs --- */
+.tab-list {
+  display: flex;
+  gap: 6px;
+  margin: 20px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.tab-btn:hover {
+  color: var(--accent);
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* --- Cards genéricos --- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+
+.card h2,
+.card h3 {
+  font-family: var(--font-serif);
+  color: var(--text);
+  margin-top: 0;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+.card p {
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+/* --- Controles de tamanho da fonte (A- / A+) --- */
+.font-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.font-controls label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.font-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  width: 34px;
+  height: 34px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font-sans);
   font-size: 1rem;
-  color: #2c5f8a;
-  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.font-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.font-size-value {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 48px;
+  text-align: center;
+}
+
+/* --- Lista de orações --- */
+.prayer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prayer-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.prayer-item:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.prayer-item.expanded {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.prayer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.prayer-head h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.prayer-category {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.prayer-content {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.prayer-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.prayer-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* --- Contador do terço (central destacado) --- */
+.rosary-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 30px 4px;
+}
+
+.rosary-mystery {
+  text-align: center;
+}
+
+.rosary-mystery .mystery-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.rosary-mystery .mystery-name {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.rosary-prayer {
+  text-align: center;
+  max-width: 640px;
+}
+
+.rosary-prayer .prayer-label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 10px;
+  display: block;
+}
+
+.rosary-prayer .prayer-text {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--text);
+  line-height: 1.9;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.beads {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+.bead {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  background: var(--card-bg);
+  transition: all var(--transition);
 }
 
 .bead.active {
-  background: #2c5f8a;
+  background: var(--accent);
   color: #fff;
+  border-color: var(--accent);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(139, 111, 62, 0.35);
+}
+
+.bead.passed {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.bead.gloria {
+  width: 34px;
+  height: 34px;
+  font-size: 0.9rem;
+}
+
+.rosary-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.rosary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 22px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  min-width: 110px;
+}
+
+.rosary-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rosary-btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.rosary-btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.rosary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rosary-note {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* --- Checkbox list (Confissão) --- */
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .checkbox-list label {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-bottom: 10px;
   cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.5;
 }
 
 .checkbox-list input[type="checkbox"] {
-  margin-top: 3px;
   width: 18px;
   height: 18px;
-  accent-color: #2c5f8a;
+  accent-color: var(--accent);
+  margin-top: 2px;
+  flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
+/* --- Selects e inputs --- */
+select, input[type="text"], input[type="time"] {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: border-color var(--transition);
+}
+
+select:focus, input[type="text"]:focus, input[type="time"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* --- Botão primário genérico --- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.test-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.test-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.test-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* --- Responsividade --- */
+@media (max-width: 900px) {
   .sidebar {
     width: 100%;
     height: auto;
     border-right: none;
-    border-bottom: 1px solid #d0c8c0;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
   }
-  .nav-btn {
-    padding: 10px;
+  .main-content {
+    padding: 20px 16px;
   }
   .app {
     flex-direction: column;
-    height: auto;
-    min-height: 100vh;
   }
-  .main-content {
-    padding: 16px;
+  .nav-btn {
+    padding: 10px 16px;
   }
-  .tab-list {
-    gap: 4px;
-    overflow-x: auto;
-    padding-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.5rem;
   }
-  .tab-btn {
-    padding: 6px 10px;
-    font-size: 0.85rem;
-    white-space: nowrap;
+  .reading-card {
+    padding: 20px 20px;
   }
-  .bead-row {
-    flex-wrap: wrap;
+  .rosary-prayer .prayer-text {
+    font-size: 1.1rem;
+  }
+  .bead {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+  .rosary-btn {
+    min-width: auto;
+    padding: 10px 16px;
+    font-size: 0.9rem;
   }
 }

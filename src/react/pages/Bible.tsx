@@ -8,13 +8,11 @@ interface BibleBook {
 }
 
 const BIBLE_BOOKS: BibleBook[] = [
-  // Antigo Testamento
   { id: 'genesis', name: 'Gênesis', testament: 'AT', chapters: 50 },
   { id: 'exodo', name: 'Êxodo', testament: 'AT', chapters: 40 },
   { id: 'salmos', name: 'Salmos', testament: 'AT', chapters: 150 },
   { id: 'proverbios', name: 'Provérbios', testament: 'AT', chapters: 31 },
   { id: 'isaías', name: 'Isaías', testament: 'AT', chapters: 66 },
-  // Novo Testamento
   { id: 'mateus', name: 'Mateus', testament: 'NT', chapters: 28 },
   { id: 'marcos', name: 'Marcos', testament: 'NT', chapters: 16 },
   { id: 'lucas', name: 'Lucas', testament: 'NT', chapters: 24 },
@@ -67,7 +65,7 @@ function getSampleText(bookId: string, chapter: number): string {
   const bookName = book ? book.name : bookId;
   return `Leitura de exemplo — ${bookName}, capítulo ${chapter}.
 
-Este é um espaço reservado para o texto bíblico. Integre aqui o conteúdo da versão desejada (ex: CNBB, João Ferreira de Almeida). O texto de exemplo completo está disponível para os livros e capítulos sinalizados.`};
+Este é um espaço reservado para o texto bíblico. Integre aqui o conteúdo da versão desejada (ex: CNBB, João Ferreira de Almeida). O texto de exemplo completo está disponível para os livros e capítulos sinalizados.`;
 }
 
 export default function Bible() {
@@ -88,19 +86,15 @@ export default function Bible() {
 
   return (
     <section className="page-content">
-      <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', marginBottom: '1rem', flexWrap: 'wrap' }}>
-        <h2>Bíblia Católica</h2>
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: '6px', alignItems: 'center' }}>
-          <button onClick={decreaseFont} className="" style={{ padding: '4px 10px', fontSize: '0.9rem' }}>A−</button>
-          <span style={{ fontSize: '0.85rem', color: '#666' }}>{fontSize === 1 ? 'Normal' : fontSize === 2 ? 'Grande' : 'Muito grande'}</span>
-          <button onClick={increaseFont} style={{ padding: '4px 10px', fontSize: '0.9rem' }}>A+</button>
-        </div>
+      <div className="page-header">
+        <h1 className="page-title">Bíblia Católica</h1>
+        <p className="page-subtitle">Leitura da Palavra de Deus — Antigo e Novo Testamento.</p>
       </div>
 
       <div className="card" style={{ marginBottom: '1rem' }}>
-        <div style={{ display: 'flex', gap: '10px', marginBottom: '10px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '10px', marginBottom: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#666', textTransform: 'uppercase' }}>Testamento</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Testamento</span>
             <div style={{ display: 'flex', gap: '6px' }}>
               <button
                 onClick={() => testamentFilter('AT')}
@@ -120,7 +114,7 @@ export default function Bible() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginLeft: 'auto' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#666', textTransform: 'uppercase' }}>Livro</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Livro</span>
             <select
               value={book.id}
               onChange={(e) => {
@@ -128,7 +122,7 @@ export default function Bible() {
                 if (b) setBook(b);
                 setChapter(1);
               }}
-              style={{ padding: '6px 10px', fontSize: '0.95rem', borderRadius: '4px', border: '1px solid #d0c8c0' }}
+              style={{ padding: '6px 10px', fontSize: '0.95rem', borderRadius: '4px', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
             >
               {BIBLE_BOOKS.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -140,7 +134,7 @@ export default function Bible() {
         </div>
 
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#666', textTransform: 'uppercase' }}>Capítulo</span>
+          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Capítulo</span>
           <div style={{ display: 'flex', gap: '6px' }}>
             <button
               onClick={() => setChapter((p) => Math.max(p - 1, 1))}
@@ -149,7 +143,7 @@ export default function Bible() {
             >
               Anterior
             </button>
-            <span style={{ fontWeight: 600, color: '#2c5f8a', fontSize: '1.1rem', minWidth: '30px', textAlign: 'center', display: 'inline-block' }}>
+            <span style={{ fontWeight: 600, color: 'var(--accent)', fontSize: '1.1rem', minWidth: '30px', textAlign: 'center', display: 'inline-block' }}>
               {chapter}
             </span>
             <button
@@ -163,16 +157,24 @@ export default function Bible() {
         </div>
       </div>
 
-      <div style={{ fontSize: `${px}px`, lineHeight: 1.8, background: '#fff', border: '1px solid #d0c8c0', borderRadius: '8px', padding: '20px', color: '#333' }}>
-        {getSampleText(book.id, chapter).split('\n\n').map((para, i) => (
-          <p key={i} style={{ margin: '0 0 1rem 0', whiteSpace: 'pre-line' }}>
-            {para}
-          </p>
-        ))}
+      <div className="reading-column">
+        <div className="reading-card" style={{ fontSize: `${px}px` }}>
+          {getSampleText(book.id, chapter).split('\n\n').map((para, i) => (
+            <p key={i} style={{ margin: '0 0 1.2rem 0', whiteSpace: 'pre-line' }}>
+              {para}
+            </p>
+          ))}
+        </div>
       </div>
 
-      <p style={{ fontSize: '0.85rem', color: '#888', fontStyle: 'italic', marginTop: '1rem' }}>
-        Versões de exemplo: João 1, Salmos 23, Mateus 5, Gênesis 1, Atos 2. Em breve: seleção de versículos e favoritos.
+      <div className="font-controls">
+        <button onClick={decreaseFont} className="font-btn">A−</button>
+        <span className="font-size-value">{fontSize === 1 ? 'Normal' : fontSize === 2 ? 'Grande' : 'Muito grande'}</span>
+        <button onClick={increaseFont} className="font-btn">A+</button>
+      </div>
+
+      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1rem' }}>
+        Versões de exemplo: João 1, Salmos 23, Mateus 5, Gênesis 1, Atos 2.
       </p>
     </section>
   );

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 
 type MysteryName = 'alegre' | 'doloroso' | 'glorioso' | 'luminoso';
 
@@ -63,13 +63,13 @@ const MYSTERIES: Mystery[] = [
 function getMysteryOfTheDay(): Mystery {
   const day = new Date().getDay();
   switch (day) {
-    case 0: return MYSTERIES[2]; // Domingo - Glorioso
-    case 1: return MYSTERIES[0]; // Segunda - Gozoso
-    case 2: return MYSTERIES[1]; // Terça - Doloroso
-    case 3: return MYSTERIES[3]; // Quarta - Luminoso
-    case 4: return MYSTERIES[0]; // Quinta - Gozoso
-    case 5: return MYSTERIES[1]; // Sexta - Doloroso
-    case 6: return MYSTERIES[2]; // Sábado - Glorioso
+    case 0: return MYSTERIES[2];
+    case 1: return MYSTERIES[0];
+    case 2: return MYSTERIES[1];
+    case 3: return MYSTERIES[3];
+    case 4: return MYSTERIES[0];
+    case 5: return MYSTERIES[1];
+    case 6: return MYSTERIES[2];
     default: return MYSTERIES[0];
   }
 }
@@ -85,16 +85,14 @@ const PRAYERS = {
 export default function Rosary() {
   const [mystery, setMystery] = useState<Mystery>(getMysteryOfTheDay());
   const [step, setStep] = useState<'inicio' | 'decena'>('inicio');
-  const [decadeIndex, setDecadeIndex] = useState(0); // 0-4
-  const [beadIndex, setBeadIndex] = useState(0); // 0-10
+  const [decadeIndex, setDecadeIndex] = useState(0);
+  const [beadIndex, setBeadIndex] = useState(0);
 
   const isTodayMystery = useMemo(() => {
     return mystery.key === getMysteryOfTheDay().key;
   }, [mystery.key]);
 
-  const totalBeads = step === 'decena' ? 10 : 0;
-
-  const nextBead = () => {
+  const nextBead = useCallback(() => {
     if (step === 'decena') {
       if (beadIndex < 9) {
         setBeadIndex((p) => p + 1);
@@ -107,9 +105,9 @@ export default function Rosary() {
         setBeadIndex(0);
       }
     }
-  };
+  }, [step, beadIndex, decadeIndex]);
 
-  const prevBead = () => {
+  const prevBead = useCallback(() => {
     if (step === 'decena') {
       if (beadIndex > 0) {
         setBeadIndex((p) => p - 1);
@@ -118,7 +116,20 @@ export default function Rosary() {
         setBeadIndex(9);
       }
     }
-  };
+  }, [step, beadIndex, decadeIndex]);
+
+  // Tecla Espaço avança a conta
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      nextBead();
+    }
+  }, [nextBead]);
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleKeyDown]);
 
   const changeMystery = (m: Mystery) => {
     setMystery(m);
@@ -127,7 +138,6 @@ export default function Rosary() {
     setBeadIndex(0);
   };
 
-  // Determine prayer text for current step
   let currentPrayer = '';
   let prayerLabel = '';
   let showBeads = false;
@@ -142,7 +152,6 @@ export default function Rosary() {
       prayerLabel = 'Pai Nosso';
       currentPrayer = PRAYERS.paiNosso;
     } else if (beadIndex === 11) {
-      // After 10 Hail Marys
       prayerLabel = 'Glória e Oração de Fátima';
       currentPrayer = `${PRAYERS.gloria}\n\n${PRAYERS.fatima}`;
     } else {
@@ -153,84 +162,103 @@ export default function Rosary() {
 
   return (
     <section className="page-content">
-      <h2>Santo Terço</h2>
+      <div className="page-header">
+        <h1 className="page-title">Santo Terço</h1>
+        <p className="page-subtitle">
+          Reze o terço mistério a mistério, conta a conta.
+        </p>
+      </div>
 
       <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap' }}>
-        <span style={{ fontWeight: 600, color: '#666', fontSize: '0.85rem', textTransform: 'uppercase' }}>Mistério do dia:</span>
-        <span style={{ fontWeight: 700, color: mystery.color, fontSize: '1.1rem' }}>{mystery.label}</span>
+        <span style={{ fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase' }}>Mistério do dia:</span>
+        <span style={{ fontWeight: 700, color: mystery.color, fontSize: '1.15rem' }}>{mystery.label}</span>
         {isTodayMystery && (
           <span style={{ fontSize: '0.8rem', color: '#27ae60', fontWeight: 600 }}> ● Hoje</span>
         )}
       </div>
 
-      <div className="card" style={{ marginBottom: '1rem' }}>
-        <div style={{ marginBottom: '1rem' }}>
-          <h3 style={{ margin: '0 0 0.5rem 0', color: '#2c5f8a' }}>{prayerLabel}</h3>
-          <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, fontSize: '1.05rem' }}>{currentPrayer}</p>
+      <div className="card" style={{ marginBottom: '1rem', padding: '24px 28px', textAlign: 'center' }}>
+        <div style={{ marginBottom: '16px' }}>
+          <h3 style={{ margin: '0 0 8px 0', color: 'var(--text)', fontFamily: 'var(--font-serif)' }}>{prayerLabel}</h3>
+          <p style={{ whiteSpace: 'pre-line', lineHeight: 1.9, fontSize: '1.15rem', fontFamily: 'var(--font-serif)', color: 'var(--text)', margin: 0 }}>{currentPrayer}</p>
           {step === 'decena' && (
-            <p style={{ fontWeight: 600, color: '#666', marginTop: '0.5rem', fontSize: '0.9rem' }}>
+            <p style={{ fontWeight: 600, color: 'var(--text-muted)', marginTop: '10px', fontSize: '0.9rem', fontFamily: 'var(--font-sans)' }}>
               Meditação: {mystery.decades[decadeIndex]}
             </p>
           )}
         </div>
 
         {showBeads && (
-          <div className="bead-row">
-            <button onClick={prevBead} disabled={beadIndex === 0 && decadeIndex === 0} style={{ padding: '6px 12px' }}>Anterior</button>
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+          <>
+            <div className="beads" aria-label="Contas do terço">
               {Array.from({ length: 10 }).map((_, i) => (
                 <div
                   key={i}
-                  className={`bead ${i === beadIndex ? 'active' : ''} ${i > 0 ? 'passed' : ''}`}
+                  className={`bead ${i === beadIndex ? 'active' : ''} ${i > 0 && i <= beadIndex ? 'passed' : ''} ${i > beadIndex ? '' : ''}`}
                   style={{
-                    background: i < beadIndex ? '#e8e4dc' : i === beadIndex ? '#2c5f8a' : '#fff',
-                    color: i === beadIndex ? '#fff' : i < beadIndex ? '#666' : '#2c5f8a',
-                    borderColor: i === beadIndex ? '#2c5f8a' : '#d0c8c0',
+                    background: i < beadIndex ? 'var(--accent-light)' : i === beadIndex ? 'var(--accent)' : 'var(--card-bg)',
+                    color: i === beadIndex ? '#fff' : i < beadIndex ? 'var(--accent)' : 'var(--text)',
+                    borderColor: i === beadIndex ? 'var(--accent)' : 'var(--border)',
                   }}
+                  aria-label={`Conta ${i + 1}`}
                 >
                   {i + 1}
                 </div>
               ))}
               <div
-                className="bead"
+                className="bead gloria"
                 style={{
-                  background: beadIndex >= 10 ? '#2c5f8a' : '#fff',
-                  color: beadIndex >= 10 ? '#fff' : '#2c5f8a',
-                  borderColor: beadIndex >= 10 ? '#2c5f8a' : '#d0c8c0',
-                  width: '30px',
-                  height: '30px',
-                  fontSize: '0.85rem',
+                  background: beadIndex >= 10 ? 'var(--accent)' : 'var(--card-bg)',
+                  color: beadIndex >= 10 ? '#fff' : 'var(--text)',
+                  borderColor: beadIndex >= 10 ? 'var(--accent)' : 'var(--border)',
                 }}
+                aria-label="Glória"
               >
                 G
               </div>
             </div>
-            <button onClick={nextBead} disabled={beadIndex >= 10 && decadeIndex >= 4} style={{ padding: '6px 12px' }}>Próxima</button>
-          </div>
-        )}
 
-        <div style={{ display: 'flex', gap: '8px', marginTop: '1rem', flexWrap: 'wrap' }}>
-          <button
-            onClick={() => setStep((p) => (p === 'inicio' ? 'decena' : 'inicio'))}
-            disabled={step === 'decena' && decadeIndex >= 4 && beadIndex >= 10}
-            style={{ padding: '8px 16px', fontSize: '0.95rem' }}
-          >
-            {step === 'inicio' ? 'Iniciar década' : 'Voltar ao início'}
-          </button>
-          <button
-            onClick={() => {
-              setStep('inicio');
-              setDecadeIndex(0);
-              setBeadIndex(0);
-            }}
-            style={{ padding: '8px 16px', fontSize: '0.95rem' }}
-          >
-            Reiniciar terço
-          </button>
-        </div>
+            <div className="rosary-actions">
+              <button
+                onClick={prevBead}
+                disabled={beadIndex === 0 && decadeIndex === 0}
+                className="rosary-btn"
+              >
+                <span>◀</span> Anterior
+              </button>
+              <button
+                onClick={nextBead}
+                disabled={beadIndex >= 10 && decadeIndex >= 4}
+                className="rosary-btn primary"
+              >
+                Próxima <span>▶</span>
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '14px', flexWrap: 'wrap' }}>
+              <button
+                onClick={() => setStep((p) => (p === 'inicio' ? 'decena' : 'inicio'))}
+                disabled={step === 'decena' && decadeIndex >= 4 && beadIndex >= 10}
+                className="rosary-btn"
+              >
+                {step === 'inicio' ? 'Iniciar década' : 'Voltar ao início'}
+              </button>
+              <button
+                onClick={() => {
+                  setStep('inicio');
+                  setDecadeIndex(0);
+                  setBeadIndex(0);
+                }}
+                className="rosary-btn"
+              >
+                Reiniciar terço
+              </button>
+            </div>
+          </>
+        )}
       </div>
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
         {MYSTERIES.map((m) => (
           <button
             key={m.key}
@@ -238,11 +266,13 @@ export default function Rosary() {
             style={{
               padding: '6px 12px',
               fontSize: '0.9rem',
-              borderRadius: '4px',
-              background: m.key === mystery.key ? m.color : '#fff',
-              color: m.key === mystery.key ? '#fff' : '#333',
+              borderRadius: '6px',
+              background: m.key === mystery.key ? m.color : 'var(--card-bg)',
+              color: m.key === mystery.key ? '#fff' : 'var(--text)',
               border: `1px solid ${m.color}`,
-              fontWeight: 500,
+              fontWeight: 600,
+              fontFamily: 'var(--font-sans)',
+              cursor: 'pointer',
             }}
           >
             {m.label}
@@ -250,8 +280,8 @@ export default function Rosary() {
         ))}
       </div>
 
-      <p style={{ fontSize: '0.85rem', color: '#888', fontStyle: 'italic', marginTop: '1rem' }}>
-        Mistério automático conforme o dia da semana. Clique nos mistérios para escolher outro.
+      <p className="rosary-note">
+        Mistério automático conforme o dia da semana. Use a tecla <b>Espaço</b> para avançar a conta.
       </p>
     </section>
   );

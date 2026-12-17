@@ -34,13 +34,20 @@ export default function Profile() {
 
   return (
     <section className="page-content">
-      <h2>Perfil do Usuário</h2>
+      <div className="page-header">
+        <h1 className="page-title">Perfil do Usuário</h1>
+        <p className="page-subtitle">
+          Preferências de leitura, lembretes e histórico do aplicativo.
+        </p>
+      </div>
 
-      <div className="card" style={{ marginBottom: '1.5rem' }}>
-        <h3 style={{ margin: '0 0 1rem 0', color: 'var(--accent)' }}>Preferências de Leitura</h3>
+      <div className="card" style={{ marginBottom: '24px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Preferências de Leitura</span>
+        </div>
 
-        <div style={{ marginBottom: '1rem' }}>
-          <label style={{ display: 'block', marginBottom: '6px', fontWeight: 600, color: 'var(--accent)' }}>
+        <div style={{ marginBottom: '16px' }}>
+          <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
             Tamanho da fonte de leitura
           </label>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -48,33 +55,25 @@ export default function Profile() {
               <button
                 key={fs.value}
                 onClick={() => setFontSize(fs.value)}
-                style={{
-                  padding: '8px 14px',
-                  fontSize: '0.9rem',
-                  borderRadius: '6px',
-                  border: `1px solid ${fontSize === fs.value ? 'var(--accent)' : 'var(--border)'}`,
-                  background: fontSize === fs.value ? 'var(--accent)' : 'var(--card-bg)',
-                  color: fontSize === fs.value ? '#fff' : 'var(--text)',
-                  fontWeight: 500,
-                }}
+                className={`pill-btn ${fontSize === fs.value ? 'active' : ''}`}
               >
                 {fs.label}
               </button>
             ))}
           </div>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '6px' }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
             Aplica-se à Bíblia e às orações.
           </p>
         </div>
 
-        <div style={{ marginBottom: '1rem' }}>
-          <label style={{ display: 'block', marginBottom: '6px', fontWeight: 600, color: 'var(--accent)' }}>
+        <div style={{ marginBottom: '16px' }}>
+          <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
             Tradução bíblica preferida
           </label>
           <select
             value={translation}
             onChange={(e) => setTranslation(e.target.value)}
-            style={{ padding: '8px 12px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid var(--border)' }}
+            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
           >
             {TRANSLATIONS.map((t) => (
               <option key={t.value} value={t.value}>
@@ -85,19 +84,21 @@ export default function Profile() {
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: '1.5rem' }}>
-        <h3 style={{ margin: '0 0 1rem 0', color: 'var(--accent)' }}>Lembrete Diário de Oração</h3>
+      <div className="card" style={{ marginBottom: '24px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Lembrete Diário de Oração</span>
+        </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
           <input
             type="checkbox"
             checked={reminderEnabled}
             onChange={() => setReminderEnabled((p) => !p)}
-            style={{ width: '18px', height: '18px', accentColor: 'var(--accent)' }}
+            style={{ width: '20px', height: '20px', accentColor: 'var(--accent-start)' }}
           />
-          <label style={{ margin: 0, cursor: 'pointer', fontWeight: 500 }}>Ativar lembrete diário</label>
+          <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar lembrete diário</label>
         </div>
-        <div style={{ marginLeft: '40px' }}>
-          <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+        <div style={{ marginLeft: '42px' }}>
+          <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
             Horário do lembrete
           </label>
           <input
@@ -105,16 +106,19 @@ export default function Profile() {
             value={reminderTime}
             onChange={(e) => setReminderTime(e.target.value)}
             disabled={!reminderEnabled}
-            style={{ padding: '6px 10px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid var(--border)' }}
+            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)' }}
           />
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: '1.5rem' }}>
-        <h3 style={{ margin: '0 0 1rem 0', color: 'var(--accent)' }}>Histórico de Leitura</h3>
+      <div className="card" style={{ marginBottom: '24px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Histórico de Leitura</span>
+        </div>
         <button
           onClick={addReading}
-          style={{ marginBottom: '10px', padding: '8px 16px', fontSize: '0.95rem' }}
+          className="btn-secondary"
+          style={{ marginBottom: '14px' }}
         >
           Registrar leitura de hoje
         </button>
@@ -127,17 +131,17 @@ export default function Profile() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                padding: '8px 0',
-                borderBottom: i < readingsHistory.length - 1 ? '1px solid #eee' : 'none',
+                padding: '10px 0',
+                borderBottom: i < readingsHistory.length - 1 ? '1px solid var(--border)' : 'none',
                 fontSize: '0.95rem',
               }}
             >
               <span>{r}</span>
-              <span style={{ fontSize: '0.8rem', color: 'var(--accent)', fontWeight: 600 }}>✓</span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--accent-start)', fontWeight: 700 }}>✓</span>
             </div>
           ))}
           {readingsHistory.length === 0 && (
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>
               Nenhuma leitura registrada ainda.
             </p>
           )}
@@ -145,22 +149,28 @@ export default function Profile() {
       </div>
 
       <div className="card">
-        <h3 style={{ margin: '0 0 1rem 0', color: 'var(--accent)' }}>Resumo</h3>
-        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-          <div style={{ minWidth: '140px' }}>
-            <p style={{ margin: '0 0 4px 0', fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Fonte</p>
-            <p style={{ margin: 0, fontWeight: 600 }}>{fontSize}px</p>
-          </div>
-          <div style={{ minWidth: '200px' }}>
-            <p style={{ margin: '0 0 4px 0', fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Tradução</p>
-            <p style={{ margin: 0, fontWeight: 600 }}>{TRANSLATIONS.find((t) => t.value === translation)?.label}</p>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Resumo</span>
+        </div>
+        <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
           <div style={{ minWidth: '160px' }}>
-            <p style={{ margin: '0 0 4px 0', fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Lembrete</p>
-            <p style={{ margin: 0, fontWeight: 600 }}>{reminderEnabled ? `Ativo (${reminderTime})` : 'Inativo'}</p>
+            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Fonte</p>
+            <p style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem' }}>{fontSize}px</p>
+          </div>
+          <div style={{ minWidth: '220px' }}>
+            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Tradução</p>
+            <p style={{ margin: 0, fontWeight: 700 }}>{TRANSLATIONS.find((t) => t.value === translation)?.label}</p>
+          </div>
+          <div style={{ minWidth: '180px' }}>
+            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Lembrete</p>
+            <p style={{ margin: 0, fontWeight: 700 }}>{reminderEnabled ? `Ativo (${reminderTime})` : 'Inativo'}</p>
           </div>
         </div>
       </div>
+
+      <p className="page-footer-note">
+        Suas preferências são salvas localmente no navegador.
+      </p>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 
 interface Topic {
   id: string;
@@ -56,9 +56,12 @@ const ABSOLUTION = `Deus, Pai de misericórdias, que reconciliou o mundo consigo
 export default function Confession() {
   const [checked, setChecked] = useState<Record<string, number[]>>({});
   const [showAbsolution, setShowAbsolution] = useState(false);
+  const [fontSize, setFontSize] = useState(1);
+
+  const px = 16 + (fontSize - 1) * 4;
 
   // Carrega estado salvo no localStorage com validação defensiva
-  React.useEffect(() => {
+  useEffect(() => {
     try {
       const raw = localStorage.getItem('trilho_confession');
       if (raw) {
@@ -77,7 +80,7 @@ export default function Confession() {
   }, []);
 
   // Persiste alterações no localStorage
-  React.useEffect(() => {
+  useEffect(() => {
     try {
       localStorage.setItem('trilho_confession', JSON.stringify(checked));
     } catch {
@@ -85,7 +88,7 @@ export default function Confession() {
     }
   }, [checked]);
 
-  const toggleItem = (topicId: string, itemIndex: number) => {
+  const toggleItem = useCallback((topicId: string, itemIndex: number) => {
     setChecked((prev) => {
       const current = prev[topicId] || [];
       if (current.includes(itemIndex)) {
@@ -99,7 +102,7 @@ export default function Confession() {
         [topicId]: [...current, itemIndex],
       };
     });
-  };
+  }, []);
 
   const isChecked = (topicId: string, itemIndex: number) => {
     return (checked[topicId] || []).includes(itemIndex);
@@ -108,20 +111,40 @@ export default function Confession() {
   const totalChecked = Object.values(checked).reduce((sum, arr) => sum + arr.length, 0);
   const totalItems = TOPICS.reduce((sum, t) => sum + t.items.length, 0);
 
+  const increaseFont = () => setFontSize((p) => Math.min(p + 1, 3));
+  const decreaseFont = () => setFontSize((p) => Math.max(p - 1, 1));
+
   return (
     <section className="page-content">
-      <h2>Guia da Confissão</h2>
-      <p style={{ marginBottom: '1rem' }}>
-        Prepare-se para o sacramento da Penitência com este exame de consciência.
-      </p>
+      <div className="page-header">
+        <h1 className="page-title">Guia da Confissão</h1>
+        <p className="page-subtitle">
+          Prepare-se para o sacramento da Penitência com este exame de consciência.
+        </p>
+      </div>
 
-      <div style={{ marginBottom: '1rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+      <div style={{ marginBottom: '1rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
         {totalChecked}/{totalItems} itens assinalados
       </div>
 
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px' }}>
+        {TOPICS.map((topic) => (
+          <button
+            key={topic.id}
+            className={`pill-btn ${topic.id === 'active-topic' ? 'active' : ''}`}
+            style={{ cursor: 'default' }}
+            onClick={() => {}}
+          >
+            {topic.title}
+          </button>
+        ))}
+      </div>
+
       {TOPICS.map((topic) => (
-        <div key={topic.id} className="card" style={{ marginBottom: '1rem' }}>
-          <h3 style={{ margin: '0 0 10px 0', color: 'var(--accent)' }}>{topic.title}</h3>
+        <div key={topic.id} className="card" style={{ marginBottom: '20px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+            <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>{topic.title}</span>
+          </div>
           <div className="checkbox-list">
             {topic.items.map((item, i) => (
               <label key={i}>
@@ -137,23 +160,31 @@ export default function Confession() {
         </div>
       ))}
 
-      <div className="card" style={{ background: 'var(--accent-light)', borderColor: 'var(--border)' }}>
-        <h3 style={{ margin: '0 0 10px 0', color: 'var(--accent)' }}>Ato de Contrição</h3>
-        <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, marginBottom: '10px' }}>{ACTO_CONTRICAO}</p>
+      <div className="card" style={{ background: 'var(--accent-glow)', borderColor: 'var(--border)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--accent-start)' }}>Ato de Contrição</span>
+        </div>
+        <p style={{ whiteSpace: 'pre-line', lineHeight: 1.9, marginBottom: '14px', fontSize: `${px}px`, fontFamily: 'var(--font-serif)' }}>{ACTO_CONTRICAO}</p>
         <button
           onClick={() => setShowAbsolution((p) => !p)}
-          style={{ padding: '8px 16px', fontSize: '0.95rem' }}
+          className="btn-secondary"
         >
           {showAbsolution ? 'Ocultar absolvição' : 'Mostrar palavras do sacerdote'}
         </button>
         {showAbsolution && (
-          <div style={{ marginTop: '10px', padding: '12px', background: 'var(--card-bg)', color: 'var(--text)', borderLeft: '4px solid var(--accent)', borderRadius: '0 6px 6px 0' }}>
-            <p style={{ margin: 0, whiteSpace: 'pre-line', fontStyle: 'italic' }}>{ABSOLUTION}</p>
+          <div style={{ marginTop: '14px', padding: '16px', background: 'var(--card-bg)', color: 'var(--text)', borderLeft: '4px solid var(--accent-start)', borderRadius: '0 var(--radius-xl) var(--radius-xl) 0' }}>
+            <p style={{ margin: 0, whiteSpace: 'pre-line', fontStyle: 'italic', fontSize: `${px}px`, fontFamily: 'var(--font-serif)' }}>{ABSOLUTION}</p>
           </div>
         )}
       </div>
 
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1rem' }}>
+      <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginTop: '1rem', flexWrap: 'wrap' }}>
+        <button onClick={decreaseFont} className="font-btn">A−</button>
+        <span className="font-size-value">{fontSize === 1 ? 'Normal' : fontSize === 2 ? 'Grande' : 'Muito grande'}</span>
+        <button onClick={increaseFont} className="font-btn">A+</button>
+      </div>
+
+      <p className="page-footer-note">
         Marque os itens que deseja lembrar ao falar com o padre. Este guia é uma ajuda pessoal e não substitui a confissão sacramental.
       </p>
     </section>

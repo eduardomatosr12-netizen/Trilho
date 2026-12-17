@@ -110,7 +110,7 @@ export default function Prayers() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('Todas');
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [fontSize, setFontSize] = useState(1); // 1 normal, 2 grande, 3 muito grande
+  const [fontSize, setFontSize] = useState(1);
 
   const filtered = useMemo(() => {
     return PRAYERS.filter((p) => {
@@ -140,28 +140,28 @@ export default function Prayers() {
       </div>
 
       <div style={{ display: 'flex', gap: '10px', marginBottom: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          style={{ padding: '8px 12px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
-        >
+          <div className="pill-grid" style={{ marginBottom: 0, flex: 1, minWidth: '200px' }}>
           {CATEGORIES.map((c) => (
-            <option key={c} value={c}>
+            <button
+              key={c}
+              className={`pill-btn ${category === c ? 'active' : ''}`}
+              onClick={() => setCategory(c)}
+            >
               {c}
-            </option>
+            </button>
           ))}
-        </select>
+        </div>
         <input
           type="text"
           placeholder="Buscar oração..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          style={{ padding: '8px 12px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '200px' }}
+            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '200px' }}
         />
       </div>
 
       {filtered.length === 0 ? (
-        <p style={{ color: 'var(--text-muted)' }}>Nenhuma oração encontrada.</p>
+        <p style={{ color: 'var(--text-secondary)' }}>Nenhuma oração encontrada.</p>
       ) : (
         <div className="prayer-list">
           {filtered.map((p) => {
@@ -176,8 +176,8 @@ export default function Prayers() {
                   {isExpanded ? '▲' : '▼'}
                 </button>
                 {isExpanded && (
-                  <div className="reading-card" style={{ fontSize: `${px}px`, marginTop: '10px', padding: '20px 22px' }}>
-                    <p style={{ margin: '0 0 1.2rem 0', whiteSpace: 'pre-line' }}>{p.content}</p>
+                  <div className="reading-card" style={{ fontSize: `${px}px`, marginTop: '10px', padding: '24px 26px' }}>
+                    <p style={{ margin: '0 0 1.4rem 0', whiteSpace: 'pre-line' }}>{p.content}</p>
                   </div>
                 )}
               </div>
@@ -192,7 +192,7 @@ export default function Prayers() {
         <button onClick={increaseFont} className="font-btn">A+</button>
       </div>
 
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1rem' }}>
+      <p className="page-footer-note">
         Total: {filtered.length} oração(ões)
       </p>
     </section>

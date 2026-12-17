@@ -1,42 +1,60 @@
 /* ==========================================================================
-   Trilho — Design system "Missal Moderno"
+   Trilho — Design system "Missal Moderno" (Soft UI / Neumorfismo sutil)
    ========================================================================== */
 
-/* --- Variáveis de tema: Modo Claro (Pergaminho) --- */
+/* --- Variáveis de tema: Modo Claro (Papel Quente / Dia) --- */
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
 
   --bg: #FAF8F5;
   --sidebar-bg: #F2EFE9;
   --card-bg: #F2EFE9;
+  --card-secondary: #EAE5DC;
   --text: #2C2621;
-  --text-muted: #6B6358;
+  --text-secondary: #7A7067;
   --border: #E7E2DA;
-  --accent: #8B6F3E;
-  --accent-hover: #7B5E30;
-  --accent-light: #F3EBD6;
+  --accent-start: #9C7B43;
+  --accent-end: #B89352;
+  --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  --accent-glow: rgba(156, 123, 67, 0.35);
   --inverse: #FFFFFF;
+  --wine: #8C2D38;
 
-  --radius: 10px;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --transition: 0.25s ease;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --shadow-sm: 0 4px 12px rgba(44, 38, 33, 0.06);
+  --shadow-md: 0 10px 30px rgba(44, 38, 33, 0.06);
+  --shadow-lg: 0 20px 40px rgba(44, 38, 33, 0.08);
+  --shadow-inset: inset 0 2px 4px rgba(44, 38, 33, 0.04);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* --- Variáveis de tema: Modo Escuro (Vigília) --- */
+/* --- Variáveis de tema: Modo Escuro (Vigília / Noite) --- */
 .dark {
-  --bg: #121212;
-  --sidebar-bg: #1C1B19;
-  --card-bg: #1C1B19;
+  --bg: #121110;
+  --sidebar-bg: #1C1A18;
+  --card-bg: #1C1A18;
+  --card-secondary: #171614;
   --text: #EAE6DF;
-  --text-muted: #A9A296;
-  --border: #33312C;
-  --accent: #D4AF37;
-  --accent-hover: #E8C45A;
-  --accent-light: #2A2824;
-  --inverse: #121212;
+  --text-secondary: #8E877E;
+  --border: #2A2824;
+  --accent-start: #C89D4C;
+  --accent-end: #E0B866;
+  --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  --accent-glow: rgba(200, 157, 76, 0.35);
+  --inverse: #121110;
+  --wine: #B54A56;
 
-  --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.55);
+  --shadow-inset: inset 0 2px 4px rgba(255, 255, 255, 0.03);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* --- Base --- */
@@ -74,6 +92,7 @@ html, body, #root {
   padding: 0;
   transition: background-color var(--transition), border-color var(--transition);
   z-index: 20;
+  box-shadow: var(--shadow-md);
 }
 
 .sidebar-inner {
@@ -92,7 +111,7 @@ html, body, #root {
 .brand h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.01em;
@@ -100,10 +119,10 @@ html, body, #root {
 
 .brand p {
   margin: 4px 0 0;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
@@ -119,7 +138,7 @@ html, body, #root {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 }
 
 .nav-btn {
@@ -127,35 +146,30 @@ html, body, #root {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 16px;
+  padding: 12px 18px;
   background: transparent;
   border: none;
-  border-radius: 8px;
-  color: var(--text-muted);
+  border-radius: var(--radius-xl);
+  color: var(--text-secondary);
   font-family: var(--font-sans);
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  transition: all var(--transition);
+  box-shadow: var(--shadow-inset);
 }
 
 .nav-btn:hover {
-  background: var(--accent-light);
+  background: var(--card-secondary);
   color: var(--text);
 }
 
 .nav-btn.active {
-  background: var(--accent-light);
-  color: var(--accent);
-  font-weight: 600;
-  border-left: 3px solid var(--accent);
-  padding-left: 13px; /* compensate border */
-}
-
-.nav-btn.active::before {
-  content: "";
-  /* optional dot indicator handled by border-left */
+  background: var(--accent-gradient);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px var(--accent-glow);
 }
 
 /* --- Tema: toggle no rodapé da sidebar --- */
@@ -169,86 +183,89 @@ html, body, #root {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .theme-row span {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
 }
 
 .theme-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 10px;
+  padding: 10px 16px;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-xl);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition);
+  box-shadow: var(--shadow-inset);
 }
 
 .theme-toggle:hover {
-  border-color: var(--accent);
-  background: var(--accent-light);
+  border-color: var(--accent-start);
+  background: var(--card-secondary);
+  color: var(--accent-start);
 }
 
 .theme-kind {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 /* --- Card da citação do santo no rodapé --- */
 .saint-card {
-  background: var(--card-bg);
+  background: var(--card-secondary);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 16px;
+  border-radius: var(--radius-xl);
+  padding: 16px 18px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.92rem;
-  color: var(--text-muted);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
   line-height: 1.6;
   position: relative;
+  box-shadow: var(--shadow-inset);
 }
 
 .saint-card::before {
   content: "“";
   position: absolute;
-  top: 6px;
-  left: 10px;
+  top: 8px;
+  left: 12px;
   font-family: var(--font-serif);
-  font-size: 1.6rem;
-  color: var(--accent);
-  opacity: 0.5;
+  font-size: 1.8rem;
+  color: var(--accent-start);
+  opacity: 0.3;
 }
 
 .saint-author {
   display: block;
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: var(--font-sans);
   font-style: normal;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-start);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 /* --- Conteúdo principal --- */
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 28px 32px;
+  padding: 32px;
   overflow-y: auto;
   background-color: var(--bg);
   transition: background-color var(--transition);
@@ -260,84 +277,12 @@ html, body, #root {
 }
 
 .page-header {
-  margin-bottom: 24px;
-}
-
-.date-nav {
-  margin-bottom: 10px;
-  position: relative;
-  z-index: 5;
-}
-
-.date-input {
-  position: relative;
-  z-index: 5;
-}
-
-.date-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--text);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-.date-btn:hover {
-  background: var(--accent-light);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.date-btn.today-btn {
-  width: auto;
-  padding: 0 14px;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent);
-  border-color: var(--accent);
-  background: transparent;
-}
-
-.date-btn.today-btn:hover {
-  background: var(--accent);
-  color: #fff;
-}
-
-.date-input {
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--card-bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: border-color var(--transition);
-}
-
-.date-input::-webkit-calendar-picker-indicator {
-  filter: invert(0.4);
-  cursor: pointer;
-}
-
-.date-input:focus {
-  outline: none;
-  border-color: var(--accent);
+  margin-bottom: 32px;
 }
 
 .page-title {
   font-family: var(--font-serif);
-  font-size: 1.9rem;
+  font-size: 2.25rem;
   font-weight: 700;
   color: var(--text);
   margin: 0 0 8px;
@@ -346,8 +291,159 @@ html, body, #root {
 
 .page-subtitle {
   margin: 0;
-  font-size: 0.98rem;
-  color: var(--text-muted);
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* --- Botão primário (gradiente dourado) --- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--accent-gradient);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-xl);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--accent-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-inset);
+}
+
+.btn-secondary:hover {
+  background: var(--card-secondary);
+  border-color: var(--accent-start);
+}
+
+/* --- Cards elevados (neumorfismo sutil) --- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md), var(--shadow-inset);
+  transition: all var(--transition);
+}
+
+.card h2,
+.card h3 {
+  font-family: var(--font-serif);
+  color: var(--text);
+  margin-top: 0;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.card p {
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+/* Card ativo (selecionado com gradiente dourado) */
+.card.active {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-color: var(--accent-end);
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+
+.card.active h2,
+.card.active h3,
+.card.active p,
+.card.active span {
+  color: #fff !important;
+}
+
+/* Card secundário (inativo) */
+.card.secondary {
+  background: var(--card-secondary);
+}
+
+/* --- Controles de tamanho da fonte (A- / A+) --- */
+.font-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.font-controls label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.font-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-inset);
+}
+
+.font-btn:hover {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-color: var(--accent-start);
+}
+
+.font-size-value {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 48px;
+  text-align: center;
 }
 
 /* --- Coluna de leitura (Liturgia, Bíblia, Orações) --- */
@@ -360,35 +456,35 @@ html, body, #root {
 .reading-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 30px 32px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-2xl);
+  padding: 32px 36px;
+  box-shadow: var(--shadow-md), var(--shadow-inset);
   transition: all var(--transition);
   font-family: var(--font-serif);
   color: var(--text);
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
-.reading-card h3,
-.reading-card h2 {
+.reading-card h2,
+.reading-card h3 {
   font-family: var(--font-serif);
   color: var(--text);
   line-height: 1.3;
 }
 
 .reading-card p {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.4rem;
   font-size: 1.05rem;
 }
 
 .reading-card .reference {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-start);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 10px;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
   display: block;
 }
 
@@ -411,34 +507,34 @@ html, body, #root {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: var(--accent-light);
+  padding: 6px 14px;
+  border-radius: 24px;
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  color: var(--accent);
+  color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  box-shadow: var(--shadow-inset);
 }
 
 .lit-color-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-start);
   box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
 }
 
-/* --- Tabs --- */
+/* --- Tabs interativos (cards em pílulas) --- */
 .tab-list {
   display: flex;
-  gap: 6px;
-  margin: 20px 0;
-  border-bottom: 1px solid var(--border);
+  gap: 8px;
+  margin: 24px 0;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   position: relative;
   z-index: 10;
 }
@@ -446,18 +542,22 @@ html, body, #root {
 .tab-btn {
   position: relative;
   z-index: 10;
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
   font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
   cursor: pointer;
   white-space: nowrap;
   pointer-events: auto;
-  transition: color var(--transition), border-color var(--transition);
+  transition: all var(--transition);
+  box-shadow: var(--shadow-inset);
 }
 
 .tab-btn:active {
@@ -465,118 +565,88 @@ html, body, #root {
 }
 
 .tab-btn:hover {
-  color: var(--accent);
+  border-color: var(--accent-start);
+  color: var(--text);
+  background: var(--card-secondary);
 }
 
 .tab-btn.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  background: var(--accent-gradient);
+  color: #fff;
+  border-color: var(--accent-end);
+  box-shadow: 0 4px 12px var(--accent-glow);
 }
 
-/* --- Cards genéricos --- */
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-  transition: all var(--transition);
-}
-
-.card h2,
-.card h3 {
-  font-family: var(--font-serif);
-  color: var(--text);
-  margin-top: 0;
-}
-
-.card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 12px;
-}
-
-.card p {
-  margin: 0 0 12px;
-  color: var(--text);
-}
-
-/* --- Controles de tamanho da fonte (A- / A+) --- */
-.font-controls {
+/* --- Cards interativos (seleção estilo pílula) --- */
+.pill-grid {
   display: flex;
-  align-items: center;
   gap: 10px;
-  margin: 16px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
   flex-wrap: wrap;
+  margin: 20px 0;
 }
 
-.font-controls label {
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.font-btn {
+.pill-btn {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
+  gap: 8px;
+  padding: 12px 20px;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
+  border-radius: var(--radius-3xl);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all var(--transition);
+  box-shadow: var(--shadow-inset);
+  white-space: nowrap;
 }
 
-.font-btn:hover {
-  background: var(--accent-light);
-  border-color: var(--accent);
-  color: var(--accent);
+.pill-btn:hover {
+  border-color: var(--accent-start);
+  background: var(--card-secondary);
+  color: var(--text);
 }
 
-.font-size-value {
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  min-width: 48px;
-  text-align: center;
+.pill-btn.active {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-color: var(--accent-end);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.pill-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
 }
 
 /* --- Lista de orações --- */
 .prayer-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .prayer-item {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px 18px;
+  border-radius: var(--radius-xl);
+  padding: 18px 20px;
   cursor: pointer;
   transition: all var(--transition);
+  box-shadow: var(--shadow-inset);
 }
 
 .prayer-item:hover {
-  border-color: var(--accent);
-  background: var(--accent-light);
+  border-color: var(--accent-start);
+  background: var(--card-secondary);
 }
 
 .prayer-item.expanded {
-  border-color: var(--accent);
-  background: var(--accent-light);
+  border-color: var(--accent-start);
+  background: var(--accent-glow);
 }
 
 .prayer-head {
@@ -590,15 +660,15 @@ html, body, #root {
 .prayer-head h4 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   color: var(--text);
 }
 
 .prayer-category {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-start);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -607,7 +677,7 @@ html, body, #root {
   font-family: var(--font-serif);
   font-size: 1rem;
   color: var(--text);
-  line-height: 1.8;
+  line-height: 1.9;
   margin: 0;
   white-space: pre-line;
 }
@@ -616,12 +686,12 @@ html, body, #root {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text-muted);
+  border-radius: var(--radius-xl);
+  color: var(--text-secondary);
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
@@ -630,17 +700,17 @@ html, body, #root {
 }
 
 .prayer-toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-start);
+  color: var(--accent-start);
 }
 
-/* --- Contador do terço (central destacado) --- */
+/* --- Contador do terço (mostrador circular) --- */
 .rosary-center {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 30px 4px;
+  gap: 24px;
+  padding: 32px 4px;
 }
 
 .rosary-mystery {
@@ -651,19 +721,120 @@ html, body, #root {
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .rosary-mystery .mystery-name {
   font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-size: 2rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--wine);
   letter-spacing: -0.01em;
+}
+
+/* Mostrador circular (anel de progresso) */
+.circle-display {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.circle-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.circle-progress {
+  fill: none;
+  stroke: var(--accent-gradient);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 628;
+  stroke-dashoffset: 628;
+  transition: stroke-dashoffset 0.5s ease;
+  filter: drop-shadow(0 2px 4px var(--accent-glow));
+}
+
+.circle-text {
+  position: absolute;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.circle-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+.beads {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.bead {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: var(--card-bg);
+  transition: all var(--transition);
+  box-shadow: var(--shadow-inset);
+}
+
+.bead.active {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-color: var(--accent-end);
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.bead.passed {
+  background: var(--card-secondary);
+  color: var(--accent-start);
+  border-color: var(--accent-start);
+}
+
+.bead.gloria {
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
 }
 
 .rosary-prayer {
@@ -684,56 +855,11 @@ html, body, #root {
 
 .rosary-prayer .prayer-text {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   color: var(--text);
   line-height: 1.9;
   margin: 0;
   white-space: pre-line;
-}
-
-.beads {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 18px 0;
-}
-
-.bead {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--text);
-  background: var(--card-bg);
-  transition: all var(--transition);
-}
-
-.bead.active {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-  transform: scale(1.12);
-  box-shadow: 0 0 0 4px rgba(139, 111, 62, 0.35);
-}
-
-.bead.passed {
-  background: var(--accent-light);
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.bead.gloria {
-  width: 34px;
-  height: 34px;
-  font-size: 0.9rem;
 }
 
 .rosary-actions {
@@ -747,34 +873,35 @@ html, body, #root {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 12px 22px;
+  gap: 8px;
+  padding: 14px 28px;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-xl);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all var(--transition);
-  min-width: 110px;
+  min-width: 120px;
+  box-shadow: var(--shadow-inset);
 }
 
 .rosary-btn:hover {
-  background: var(--accent-light);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent-gradient);
+  color: #fff;
+  border-color: var(--accent-start);
 }
 
 .rosary-btn.primary {
-  background: var(--accent);
+  background: var(--accent-gradient);
   color: #fff;
-  border-color: var(--accent);
+  border-color: var(--accent-end);
 }
 
 .rosary-btn.primary:hover {
-  background: var(--accent-hover);
+  filter: brightness(1.05);
 }
 
 .rosary-btn:disabled {
@@ -786,103 +913,67 @@ html, body, #root {
   text-align: center;
   font-family: var(--font-sans);
   font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-top: 10px;
+  color: var(--text-secondary);
+  margin-top: 12px;
 }
 
 /* --- Checkbox list (Confissão) --- */
 .checkbox-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .checkbox-list label {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .checkbox-list input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
-  margin-top: 2px;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent-start);
+  margin-top: 4px;
   flex-shrink: 0;
 }
 
 /* --- Selects e inputs --- */
-select, input[type="text"], input[type="time"] {
+select, input[type="text"], input[type="time"], input[type="date"] {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-xl);
   color: var(--text);
-  padding: 8px 12px;
+  padding: 10px 14px;
   font-family: var(--font-sans);
   font-size: 0.95rem;
   transition: border-color var(--transition);
+  box-shadow: var(--shadow-inset);
 }
 
-select:focus, input[type="text"]:focus, input[type="time"]:focus {
+select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="date"]:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-start);
 }
 
-/* --- Botão primário genérico --- */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 18px;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-}
-
-.test-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-.test-btn.active {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
-
-.test-btn:hover {
-  border-color: var(--accent);
-  background: var(--accent-light);
+/* --- Rodapé da página --- */
+.page-footer-note {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-top: 2rem;
 }
 
 /* --- Responsividade --- */
 @media (max-width: 900px) {
+  .app {
+    flex-direction: column;
+  }
   .sidebar {
     width: 100%;
     height: auto;
@@ -893,11 +984,15 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus {
   .main-content {
     padding: 20px 16px;
   }
-  .app {
-    flex-direction: column;
+  .page-title {
+    font-size: 1.75rem;
   }
-  .nav-btn {
-    padding: 10px 16px;
+  .circle-display {
+    width: 180px;
+    height: 180px;
+  }
+  .circle-text {
+    font-size: 2rem;
   }
 }
 
@@ -909,16 +1004,19 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus {
     padding: 20px 20px;
   }
   .rosary-prayer .prayer-text {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
   .bead {
-    width: 34px;
-    height: 34px;
-    font-size: 0.95rem;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
   }
   .rosary-btn {
     min-width: auto;
-    padding: 10px 16px;
+    padding: 12px 20px;
     font-size: 0.9rem;
+  }
+  .nav-btn {
+    padding: 12px 16px;
   }
 }

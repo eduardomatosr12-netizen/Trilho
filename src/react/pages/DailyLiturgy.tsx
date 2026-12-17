@@ -152,7 +152,6 @@ export default function DailyLiturgy() {
     setLoading(true);
     setError(false);
 
-    // 1. Tenta cache local primeiro
     const cached = getCachedLiturgy(dateStr);
     if (cached) {
       const cor = cached.cor || defaultInfo.color;
@@ -178,7 +177,6 @@ export default function DailyLiturgy() {
       return;
     }
 
-    // 2. Tenta API pública
     try {
       const d = new Date(dateStr + 'T00:00:00');
       const dia = String(d.getDate()).padStart(2, '0');
@@ -215,7 +213,6 @@ export default function DailyLiturgy() {
       });
       setHasSegunda(Boolean(leituras.segundaLeitura?.length));
 
-      // Salva no cache para uso offline
       setCachedLiturgy(dateStr, data);
     } catch {
       setError(true);
@@ -303,9 +300,8 @@ export default function DailyLiturgy() {
         <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
       </div>
 
-      {/* Aviso de erro com botão Tentar novamente */}
       {error && (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '2rem 1rem', color: 'var(--text-muted)', background: 'var(--accent-light)', borderRadius: '10px', border: '1px solid var(--border)', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '2rem 1rem', color: 'var(--text-muted)', background: 'var(--accent-glow)', borderRadius: 'var(--radius-2xl)', border: '1px solid var(--border)', marginBottom: '1rem' }}>
           <p style={{ margin: 0, fontSize: '0.95rem' }}>
             Não foi possível carregar a liturgia online para esta data. Verifique sua conexão com a internet.
           </p>
@@ -321,13 +317,12 @@ export default function DailyLiturgy() {
         </div>
       )}
 
-      <div className="tab-list">
+      <div className="pill-grid">
         {visibleTabs.map((t) => (
           <button
             key={t.key}
-            className={`tab-btn ${t.key === activeTab ? 'active' : ''}`}
+            className={`pill-btn ${activeTab === t.key ? 'active' : ''}`}
             onClick={() => setActiveTab(t.key)}
-            disabled={t.key === 'segunda' && !hasSegunda}
           >
             {t.label}
           </button>
@@ -343,7 +338,7 @@ export default function DailyLiturgy() {
       </div>
 
       {!loading && !error && (
-        <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1.5rem' }}>
+        <p className="page-footer-note">
           Fonte: leituras do dia (com fallback para textos de exemplo).
         </p>
       )}

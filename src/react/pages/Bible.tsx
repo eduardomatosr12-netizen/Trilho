@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 
 /* ==========================================================================
    73 Livros da Bíblia Católica (46 AT + 27 NT) com contagem exata de capítulos
@@ -133,13 +133,11 @@ function setCachedChapter(bookId: string, chapter: number, data: ChapterData): v
   }
 }
 
-// Carrega o JSON bíblico dinamicamente (apenas quando necessário)
 async function loadBibleJson(): Promise<Record<string, any>> {
   const mod = await import(BIBLE_JSON_PATH);
   return mod.default || mod;
 }
 
-// Busca capítulo do JSON local
 async function getChapterFromJson(bookId: string, chapter: number): Promise<ChapterData | null> {
   try {
     const bible = await loadBibleJson();
@@ -167,7 +165,7 @@ export default function Bible() {
     return joao || CATHOLIC_BOOKS[0];
   });
   const [chapter, setChapter] = useState(1);
-  const [fontSize, setFontSize] = useState(1); // 1 normal, 2 grande, 3 muito grande
+  const [fontSize, setFontSize] = useState(1);
   const [chapterData, setChapterData] = useState<ChapterData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -176,7 +174,6 @@ export default function Bible() {
     setLoading(true);
     setError(false);
 
-    // 1. Tenta cache localStorage primeiro
     const cached = getCachedChapter(b.id, ch);
     if (cached) {
       setChapterData(cached);
@@ -184,7 +181,6 @@ export default function Bible() {
       return;
     }
 
-    // 2. Tenta JSON local (offline, sem API)
     try {
       const data = await getChapterFromJson(b.id, ch);
       if (data && data.verses.length > 0) {
@@ -194,7 +190,6 @@ export default function Bible() {
         throw new Error('Capítulo não encontrado no JSON local');
       }
     } catch {
-      // Fallback: texto de exemplo
       setError(true);
       setChapterData({
         book_id: b.id,
@@ -257,19 +252,19 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
       <div className="card" style={{ marginBottom: '1rem' }}>
         <div style={{ display: 'flex', gap: '10px', marginBottom: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
               Testamento
             </span>
             <div style={{ display: 'flex', gap: '6px' }}>
               <button
                 onClick={() => testamentFilter('AT')}
-                className={`test-btn ${book.testament === 'AT' ? 'active' : ''}`}
+                className={`pill-btn ${book.testament === 'AT' ? 'active' : ''}`}
               >
                 Antigo Testamento
               </button>
               <button
                 onClick={() => testamentFilter('NT')}
-                className={`test-btn ${book.testament === 'NT' ? 'active' : ''}`}
+                className={`pill-btn ${book.testament === 'NT' ? 'active' : ''}`}
               >
                 Novo Testamento
               </button>
@@ -277,7 +272,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginLeft: 'auto' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
               Livro
             </span>
             <select
@@ -289,7 +284,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
                   setChapter(1);
                 }
               }}
-              style={{ padding: '6px 10px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+              style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
             >
               {CATHOLIC_BOOKS.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -301,15 +296,14 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
         </div>
 
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
             Capítulo
           </span>
 
-          {/* Seletor direto de capítulo (dropdown) */}
           <select
             value={chapter}
             onChange={(e) => goToChapter(parseInt(e.target.value, 10))}
-            style={{ padding: '6px 10px', fontSize: '0.95rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', minWidth: '80px' }}
+            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', minWidth: '80px' }}
           >
             {chaptersRange.map((ch) => (
               <option key={ch} value={ch}>
@@ -322,17 +316,17 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
             <button
               onClick={() => goToChapter(chapter - 1)}
               disabled={chapter <= 1}
-              style={{ padding: '6px 12px', fontSize: '0.95rem', borderRadius: '6px' }}
+              style={{ padding: '10px 16px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)' }}
             >
               Anterior
             </button>
-            <span style={{ fontWeight: 600, color: 'var(--accent)', fontSize: '1.1rem', minWidth: '34px', textAlign: 'center', display: 'inline-block' }}>
+            <span style={{ fontWeight: 700, color: 'var(--accent-start)', fontSize: '1.1rem', minWidth: '34px', textAlign: 'center', display: 'inline-block' }}>
               {chapter}
             </span>
             <button
               onClick={() => goToChapter(chapter + 1)}
               disabled={chapter >= book.chapters}
-              style={{ padding: '6px 12px', fontSize: '0.95rem', borderRadius: '6px' }}
+              style={{ padding: '10px 16px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)' }}
             >
               Próximo
             </button>
@@ -340,7 +334,6 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
         </div>
       </div>
 
-      {/* Estado de erro com botão tentar novamente */}
       {error && !chapterData && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
           <p style={{ margin: 0, fontSize: '0.95rem' }}>
@@ -355,22 +348,20 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
         </div>
       )}
 
-      {/* Estado de carregamento */}
       {loading && !chapterData && !error && (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem 0', color: 'var(--text-muted)', fontStyle: 'italic' }}>
           Carregando capítulo…
         </div>
       )}
 
-      {/* Conteúdo do capítulo */}
       {chapterData && (
         <div className="reading-column">
           <div className="reading-card" style={{ fontSize: `${px}px`, lineHeight: 1.9 }}>
             {chapterData.verses.map((v) => (
-              <p key={`${chapterData.book_id}_${chapterData.chapter}_${v.verse}`} style={{ margin: '0 0 1.2rem 0', whiteSpace: 'pre-wrap' }}>
+              <p key={`${chapterData.book_id}_${chapterData.chapter}_${v.verse}`} style={{ margin: '0 0 1.4rem 0', whiteSpace: 'pre-wrap' }}>
                 <span
                   style={{
-                    color: 'var(--accent)',
+                    color: 'var(--accent-start)',
                     fontWeight: 700,
                     marginRight: '8px',
                     fontSize: '0.9em',
@@ -388,7 +379,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
         </div>
       )}
 
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1rem' }}>
+      <p className="page-footer-note">
         Fonte: arquivo local src/data/biblia-catolica.json (100% offline). Textos de exemplo usados como fallback.
       </p>
     </section>

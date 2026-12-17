@@ -138,6 +138,19 @@ export default function Rosary() {
     setBeadIndex(0);
   };
 
+  // Calcular progresso do anel (0 a 1)
+  // Cada década tem 11 contas (1 Pai Nosso + 10 Ave Marias + 1 Glória)
+  // Total: 5 décadas × 11 = 55 contas + oração inicial (1 credo) = 56 passos
+  const totalSteps = 56;
+  let currentStep = 0;
+  if (step === 'inicio') {
+    currentStep = 0;
+  } else {
+    currentStep = 1 + decadeIndex * 11 + beadIndex;
+  }
+  const progress = currentStep / totalSteps;
+  const strokeDashoffset = 628 - (628 * progress);
+
   let currentPrayer = '';
   let prayerLabel = '';
   let showBeads = false;
@@ -170,19 +183,38 @@ export default function Rosary() {
       </div>
 
       <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap' }}>
-        <span style={{ fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase' }}>Mistério do dia:</span>
+        <span style={{ fontWeight: 700, color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase' }}>Mistério do dia:</span>
         <span style={{ fontWeight: 700, color: mystery.color, fontSize: '1.15rem' }}>{mystery.label}</span>
         {isTodayMystery && (
-          <span style={{ fontSize: '0.8rem', color: '#27ae60', fontWeight: 600 }}> ● Hoje</span>
+          <span style={{ fontSize: '0.8rem', color: '#27ae60', fontWeight: 700 }}> ● Hoje</span>
         )}
       </div>
 
-      <div className="card" style={{ marginBottom: '1rem', padding: '24px 28px', textAlign: 'center' }}>
+      <div className="card" style={{ marginBottom: '1rem', padding: '28px 32px', textAlign: 'center' }}>
+        <div className="rosary-mystery">
+          <span className="mystery-label">{step === 'inicio' ? 'Oração Inicial' : 'Meditação'}</span>
+          <span className="mystery-name">{step === 'inicio' ? 'Credo' : mystery.decades[decadeIndex]}</span>
+        </div>
+
+        <div className="circle-display">
+          <svg className="circle-svg" viewBox="0 0 100 100">
+            <circle className="circle-bg" cx="50" cy="50" r="40" />
+            <circle
+              className="circle-progress"
+              cx="50"
+              cy="50"
+              r="40"
+              style={{ strokeDashoffset }}
+            />
+          </svg>
+          <div className="circle-text">{Math.round(progress * 100)}%</div>
+        </div>
+
         <div style={{ marginBottom: '16px' }}>
           <h3 style={{ margin: '0 0 8px 0', color: 'var(--text)', fontFamily: 'var(--font-serif)' }}>{prayerLabel}</h3>
           <p style={{ whiteSpace: 'pre-line', lineHeight: 1.9, fontSize: '1.15rem', fontFamily: 'var(--font-serif)', color: 'var(--text)', margin: 0 }}>{currentPrayer}</p>
           {step === 'decena' && (
-            <p style={{ fontWeight: 600, color: 'var(--text-muted)', marginTop: '10px', fontSize: '0.9rem', fontFamily: 'var(--font-sans)' }}>
+            <p style={{ fontWeight: 700, color: 'var(--text-secondary)', marginTop: '10px', fontSize: '0.9rem', fontFamily: 'var(--font-sans)' }}>
               Meditação: {mystery.decades[decadeIndex]}
             </p>
           )}
@@ -194,11 +226,11 @@ export default function Rosary() {
               {Array.from({ length: 10 }).map((_, i) => (
                 <div
                   key={i}
-                  className={`bead ${i === beadIndex ? 'active' : ''} ${i > 0 && i <= beadIndex ? 'passed' : ''} ${i > beadIndex ? '' : ''}`}
+                  className={`bead ${i === beadIndex ? 'active' : ''} ${i > 0 && i <= beadIndex ? 'passed' : ''}`}
                   style={{
-                    background: i < beadIndex ? 'var(--accent-light)' : i === beadIndex ? 'var(--accent)' : 'var(--card-bg)',
-                    color: i === beadIndex ? '#fff' : i < beadIndex ? 'var(--accent)' : 'var(--text)',
-                    borderColor: i === beadIndex ? 'var(--accent)' : 'var(--border)',
+                    background: i < beadIndex ? 'var(--card-secondary)' : i === beadIndex ? 'var(--accent-gradient)' : 'var(--card-bg)',
+                    color: i === beadIndex ? '#fff' : i < beadIndex ? 'var(--accent-start)' : 'var(--text)',
+                    borderColor: i === beadIndex ? 'var(--accent-end)' : 'var(--border)',
                   }}
                   aria-label={`Conta ${i + 1}`}
                 >
@@ -208,9 +240,9 @@ export default function Rosary() {
               <div
                 className="bead gloria"
                 style={{
-                  background: beadIndex >= 10 ? 'var(--accent)' : 'var(--card-bg)',
+                  background: beadIndex >= 10 ? 'var(--accent-gradient)' : 'var(--card-bg)',
                   color: beadIndex >= 10 ? '#fff' : 'var(--text)',
-                  borderColor: beadIndex >= 10 ? 'var(--accent)' : 'var(--border)',
+                  borderColor: beadIndex >= 10 ? 'var(--accent-end)' : 'var(--border)',
                 }}
                 aria-label="Glória"
               >
@@ -224,14 +256,14 @@ export default function Rosary() {
                 disabled={beadIndex === 0 && decadeIndex === 0}
                 className="rosary-btn"
               >
-                <span>◀</span> Anterior
+                <span>‹</span> Anterior
               </button>
               <button
                 onClick={nextBead}
                 disabled={beadIndex >= 10 && decadeIndex >= 4}
                 className="rosary-btn primary"
               >
-                Próxima <span>▶</span>
+                Próxima <span>›</span>
               </button>
             </div>
 
@@ -266,11 +298,11 @@ export default function Rosary() {
             style={{
               padding: '6px 12px',
               fontSize: '0.9rem',
-              borderRadius: '6px',
+              borderRadius: 'var(--radius-xl)',
               background: m.key === mystery.key ? m.color : 'var(--card-bg)',
               color: m.key === mystery.key ? '#fff' : 'var(--text)',
               border: `1px solid ${m.color}`,
-              fontWeight: 600,
+              fontWeight: 700,
               fontFamily: 'var(--font-sans)',
               cursor: 'pointer',
             }}

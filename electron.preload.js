@@ -1,6 +1,6 @@
-const { contextBridge, ipcRenderer } = require('electron')
+const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('catolicoAPI, {
+contextBridge.exposeInMainWorld('catolicoAPI', {
   // Leituras
   getReadings: (date) => ipcRenderer.invoke('catolico:getReadings', date),
   saveReading: (reading) => ipcRenderer.invoke('catolico:saveReading', reading),

@@ -53,26 +53,68 @@ const SAMPLE_READINGS = {
 };
 
 type ReadingItem = {
-  tipo?: string;
   referencia?: string;
+  titulo?: string;
   texto?: string;
-  reference?: string;
+  refrao?: string;
   content?: string;
+  reference?: string;
   title?: string;
 };
 
+type LeiturasApi = {
+  primeiraLeitura?: ReadingItem[];
+  salmo?: ReadingItem[];
+  segundaLeitura?: ReadingItem[];
+  evangelho?: ReadingItem[];
+};
+
 type LiturgyData = {
+  data?: string;
+  liturgia?: string;
   cor?: string;
-  celebracao?: string;
-  leituras?: ReadingItem[];
+  leituras?: LeiturasApi;
 };
 
 function mapApiReading(item: ReadingItem | undefined, fallback: { title: string; reference: string; content: string }) {
   if (!item) return fallback;
-  const title = item.tipo || item.title || fallback.title;
+  const title = item.titulo || item.title || fallback.title;
   const reference = item.referencia || item.reference || fallback.reference;
   const content = item.texto || item.content || fallback.content;
   return { title, reference, content };
+}
+
+function mapApiSalmo(item: ReadingItem | undefined, fallback: { title: string; reference: string; content: string }) {
+  if (!item) return fallback;
+  const title = item.titulo || item.title || fallback.title;
+  const reference = item.referencia || item.reference || fallback.reference;
+  const refrao = item.refrao ? `\nRefrão: ${item.refrao}\n` : '';
+  const content = (refrao + (item.texto || item.content || fallback.content)).trim();
+  return { title, reference, content };
+}
+
+const LITURGY_CACHE_PREFIX = 'trilho_liturgy_';
+
+function getCachedLiturgy(dateStr: string): LiturgyData | null {
+  try {
+    const raw = localStorage.getItem(`${LITURGY_CACHE_PREFIX}${dateStr}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.data) {
+      return parsed as LiturgyData;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function setCachedLiturgy(dateStr: string, data: LiturgyData): void {
+  try {
+    localStorage.setItem(`${LITURGY_CACHE_PREFIX}${dateStr}`, JSON.stringify(data));
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export default function DailyLiturgy() {
@@ -81,6 +123,7 @@ export default function DailyLiturgy() {
   const [readings, setReadings] = useState<Record<string, { title: string; reference: string; content: string }>>(SAMPLE_READINGS);
   const [liturgyInfo, setLiturgyInfo] = useState<{ color: string; label: string; season: string; hex: string } | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
   const [hasSegunda, setHasSegunda] = useState(true);
 
   const today = new Date();
@@ -96,7 +139,8 @@ export default function DailyLiturgy() {
   const dayName = WEEKDAYS_PT[selectedDate.getDay()];
   const fullDate = `${dayName}, ${selectedDate.getDate()} de ${MONTHS_PT[selectedDate.getMonth()]} de ${selectedDate.getFullYear()}`;
 
-  const currentInfo = useMemo(() => liturgyInfo || liturgicalColorFor(selectedDate), [selectedDateStr, liturgyInfo]);
+  const defaultInfo = useMemo(() => liturgicalColorFor(selectedDate), [selectedDateStr]);
+  const currentInfo = useMemo(() => liturgyInfo || defaultInfo, [selectedDateStr, liturgyInfo]);
 
   const changeDate = useCallback((offset: number) => {
     const d = new Date(selectedDate);
@@ -104,10 +148,37 @@ export default function DailyLiturgy() {
     setSelectedDateStr(d.toISOString().split('T')[0]);
   }, [selectedDate]);
 
-  const defaultInfo = useMemo(() => liturgicalColorFor(selectedDate), [selectedDateStr]);
-
   const fetchLiturgy = useCallback(async (dateStr: string) => {
     setLoading(true);
+    setError(false);
+
+    // 1. Tenta cache local primeiro
+    const cached = getCachedLiturgy(dateStr);
+    if (cached) {
+      const cor = cached.cor || defaultInfo.color;
+      const celebracao = cached.liturgia || defaultInfo.label;
+      let hex = defaultInfo.hex;
+      if (cor === 'Verde') hex = '#2ecc71';
+      else if (cor === 'Roxo') hex = '#8e44ad';
+      else if (cor === 'Branco') hex = '#f5f2ea';
+      else if (cor === 'Vermelho') hex = '#c0392b';
+      else if (cor === 'Rosa') hex = '#e84393';
+
+      setLiturgyInfo({ color: cor, label: celebracao, season: celebracao, hex });
+
+      const leituras = cached.leituras || {};
+      setReadings({
+        primeira: mapApiReading(leituras.primeiraLeitura?.[0], SAMPLE_READINGS.primeira),
+        salmo: mapApiSalmo(leituras.salmo?.[0], SAMPLE_READINGS.salmo),
+        segunda: mapApiReading(leituras.segundaLeitura?.[0], SAMPLE_READINGS.segunda),
+        evangelho: mapApiReading(leituras.evangelho?.[0], SAMPLE_READINGS.evangelho),
+      });
+      setHasSegunda(Boolean(leituras.segundaLeitura?.length));
+      setLoading(false);
+      return;
+    }
+
+    // 2. Tenta API pública
     try {
       const d = new Date(dateStr + 'T00:00:00');
       const dia = String(d.getDate()).padStart(2, '0');
@@ -125,9 +196,7 @@ export default function DailyLiturgy() {
       const data: LiturgyData = await res.json();
 
       const cor = data.cor || defaultInfo.color;
-      const celebracao = data.celebracao || defaultInfo.label;
-      const season = celebracao;
-
+      const celebracao = data.liturgia || defaultInfo.label;
       let hex = defaultInfo.hex;
       if (cor === 'Verde') hex = '#2ecc71';
       else if (cor === 'Roxo') hex = '#8e44ad';
@@ -135,17 +204,21 @@ export default function DailyLiturgy() {
       else if (cor === 'Vermelho') hex = '#c0392b';
       else if (cor === 'Rosa') hex = '#e84393';
 
-      setLiturgyInfo({ color: cor, label: celebracao, season, hex });
+      setLiturgyInfo({ color: cor, label: celebracao, season: celebracao, hex });
 
-      const leituras = data.leituras || [];
-      const primeira = mapApiReading(leituras.find((l) => l.tipo?.includes('Primeira')), SAMPLE_READINGS.primeira);
-      const salmo = mapApiReading(leituras.find((l) => l.tipo?.includes('Salmo')), SAMPLE_READINGS.salmo);
-      const segunda = mapApiReading(leituras.find((l) => l.tipo?.includes('Segunda')), SAMPLE_READINGS.segunda);
-      const evangelho = mapApiReading(leituras.find((l) => l.tipo?.includes('Evangelho')), SAMPLE_READINGS.evangelho);
+      const leituras = data.leituras || {};
+      setReadings({
+        primeira: mapApiReading(leituras.primeiraLeitura?.[0], SAMPLE_READINGS.primeira),
+        salmo: mapApiSalmo(leituras.salmo?.[0], SAMPLE_READINGS.salmo),
+        segunda: mapApiReading(leituras.segundaLeitura?.[0], SAMPLE_READINGS.segunda),
+        evangelho: mapApiReading(leituras.evangelho?.[0], SAMPLE_READINGS.evangelho),
+      });
+      setHasSegunda(Boolean(leituras.segundaLeitura?.length));
 
-      setReadings({ primeira, salmo, segunda, evangelho });
-      setHasSegunda(Boolean(leituras.find((l) => l.tipo?.includes('Segunda'))));
+      // Salva no cache para uso offline
+      setCachedLiturgy(dateStr, data);
     } catch {
+      setError(true);
       setLiturgyInfo(defaultInfo);
       setReadings(SAMPLE_READINGS);
       setHasSegunda(true);
@@ -176,6 +249,11 @@ export default function DailyLiturgy() {
   }, [activeTab, visibleTabs]);
 
   const reading = readings[activeTab];
+
+  const retry = useCallback(() => {
+    setError(false);
+    fetchLiturgy(selectedDateStr);
+  }, [selectedDateStr, fetchLiturgy]);
 
   return (
     <section className="page-content">
@@ -225,7 +303,19 @@ export default function DailyLiturgy() {
         <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
       </div>
 
-      {loading && (
+      {/* Aviso de erro com botão Tentar novamente */}
+      {error && (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '2rem 1rem', color: 'var(--text-muted)', background: 'var(--accent-light)', borderRadius: '10px', border: '1px solid var(--border)', marginBottom: '1rem' }}>
+          <p style={{ margin: 0, fontSize: '0.95rem' }}>
+            Não foi possível carregar a liturgia online para esta data. Verifique sua conexão com a internet.
+          </p>
+          <button onClick={retry} className="btn-primary">
+            Tentar novamente
+          </button>
+        </div>
+      )}
+
+      {loading && !error && (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '2rem 0', color: 'var(--text-muted)', fontStyle: 'italic' }}>
           Carregando leituras…
         </div>
@@ -252,7 +342,7 @@ export default function DailyLiturgy() {
         </div>
       </div>
 
-      {!loading && (
+      {!loading && !error && (
         <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1.5rem' }}>
           Fonte: leituras do dia (com fallback para textos de exemplo).
         </p>

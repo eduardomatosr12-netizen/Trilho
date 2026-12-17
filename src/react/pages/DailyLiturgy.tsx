@@ -230,17 +230,18 @@ export default function DailyLiturgy() {
     }
   }, [selectedDateStr, fetchLiturgy]);
 
-  const tabs = [
-    { key: 'primeira', label: 'Primeira Leitura' },
-    { key: 'salmo', label: 'Salmo' },
-    { key: 'segunda', label: 'Segunda Leitura' },
-    { key: 'evangelho', label: 'Evangelho' },
-  ];
-
-  const visibleTabs = tabs.filter((t) => t.key !== 'segunda' || hasSegunda);
+  const visibleTabs = useMemo(() => {
+    const tabs: { key: typeof activeTab; label: string }[] = [
+      { key: 'primeira', label: 'Primeira Leitura' },
+      { key: 'salmo', label: 'Salmo' },
+      { key: 'segunda', label: 'Segunda Leitura' },
+      { key: 'evangelho', label: 'Evangelho' },
+    ];
+    return tabs.filter((t) => t.key !== 'segunda' || hasSegunda);
+  }, [hasSegunda]);
 
   useEffect(() => {
-    if (!visibleTabs.includes(activeTab)) {
+    if (!visibleTabs.some((t) => t.key === activeTab)) {
       setActiveTab('primeira');
     }
   }, [activeTab, visibleTabs]);

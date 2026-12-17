@@ -38,6 +38,11 @@
   color: white;
 }
 
+.test-btn.active {
+  background: #2c5f8a;
+  color: #fff;
+}
+
 .reading-item {
   margin: 8px 0;
   padding: 6px 0;
@@ -58,6 +63,167 @@
   color: #1a4d8c;
 }
 
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: #f5f0e8;
+}
+
+.page-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-content h2 {
+  font-size: 1.75rem;
+  color: #2c5f8a;
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid #d0c8c0;
+  padding-bottom: 0.5rem;
+}
+
+.page-content h3 {
+  font-size: 1.25rem;
+  color: #2c5f8a;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.page-content p {
+  line-height: 1.6;
+  color: #444;
+}
+
+.page-content ul,
+.page-content ol {
+  line-height: 1.7;
+  padding-left: 1.25rem;
+}
+
+.page-content button {
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #d0c8c0;
+  background: #fff;
+  color: #333;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.page-content button:hover {
+  background: #f5f0e8;
+  border-color: #2c5f8a;
+}
+
+.page-content button.primary {
+  background: #2c5f8a;
+  color: #fff;
+  border-color: #2c5f8a;
+}
+
+.page-content button.primary:hover {
+  background: #3a7ab8;
+}
+
+.tab-list {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #d0c8c0;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  color: #666;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: #2c5f8a;
+  border-bottom-color: #2c5f8a;
+  font-weight: 600;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d0c8c0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.prayer-card {
+  background: #fff;
+  border: 1px solid #d0c8c0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.prayer-card h4 {
+  margin: 0 0 8px 0;
+  color: #2c5f8a;
+  font-size: 1.1rem;
+}
+
+.prayer-card p {
+  margin: 0 0 10px 0;
+  white-space: pre-line;
+}
+
+.bead-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.bead {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #2c5f8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #2c5f8a;
+  background: #fff;
+}
+
+.bead.active {
+  background: #2c5f8a;
+  color: #fff;
+}
+
+.checkbox-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.checkbox-list input[type="checkbox"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: #2c5f8a;
+}
+
 @media (max-width: 600px) {
   .sidebar {
     width: 100%;
@@ -67,5 +233,26 @@
   }
   .nav-btn {
     padding: 10px;
+  }
+  .app {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  .main-content {
+    padding: 16px;
+  }
+  .tab-list {
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .tab-btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .bead-row {
+    flex-wrap: wrap;
   }
 }

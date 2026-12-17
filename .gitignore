@@ -1,6 +1,24 @@
+# Dependências
 node_modules/
+package-lock.json
+
+# Build outputs
 dist/
 build/
+/electron.app
+
+# Banco de dados local (criado em tempo de execução)
+*.db
+
+# Executáveis do Electron (sistema operacional)
+# Windows:
+electron/dist/electron.exe
+# Mac:
+electron/dist/Electron.app
+# Linux:
+electron/dist/electron
+
+# Outros
 *.log
 .env
 .env.local

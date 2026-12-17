@@ -276,6 +276,11 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
     return Array.from({ length: book.chapters }, (_, i) => i + 1);
   }, [book.chapters]);
 
+  /* Livros do dropdown filtrados pelo testamento ativo */
+  const filteredBooks = useMemo(() => {
+    return CATHOLIC_BOOKS.filter((b) => b.testament === book.testament);
+  }, [book.testament]);
+
   return (
     <section className="page-content">
       <div className="page-header">
@@ -332,7 +337,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
               }}
               style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
             >
-              {CATHOLIC_BOOKS.map((b) => (
+              {filteredBooks.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
                 </option>

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 
+/* Único texto bíblico disponível no aplicativo: o JSON local
+   (src/data/biblia-catolica.json). As demais traduções (NVI, JFA,
+   Revisão Valera) foram removidas por não estarem no projeto. */
 const TRANSLATIONS = [
-  { value: 'cnbb', label: 'CNBB (Conferência Nacional dos Bispos do Brasil)' },
-  { value: 'nvi', label: 'Nova Versão Internacional (NVI)' },
-  { value: 'jfa', label: 'João Ferreira de Almeida (JFA)' },
-  { value: 'rvr', label: 'Revisão Valera (RVR)' },
+  { value: 'catolica', label: 'Bíblia Católica (texto local do aplicativo)' },
 ];
 
 const FONT_SIZES = [
@@ -13,9 +13,40 @@ const FONT_SIZES = [
   { value: '24', label: 'Grande (24px)' },
 ];
 
+const LINE_SPACING_OPTIONS = [
+  { value: 'compact', label: 'Compacto' },
+  { value: 'comfortable', label: 'Confortável' },
+];
+
+/* Chaves compartilhadas com a tela da Bíblia (localStorage) */
+const BIBLE_FONT_KEY = 'trilho_bible_font_size';
+const BIBLE_SPACING_KEY = 'trilho_bible_line_spacing';
+const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers';
+
 export default function Profile() {
-  const [fontSize, setFontSize] = useState('20');
-  const [translation, setTranslation] = useState('cnbb');
+  const [translation, setTranslation] = useState(TRANSLATIONS[0].value);
+  const [fontSize, setFontSize] = useState(() => {
+    try {
+      const saved = localStorage.getItem(BIBLE_FONT_KEY);
+      return saved === '16' || saved === '24' ? saved : '20';
+    } catch {
+      return '20';
+    }
+  });
+  const [lineSpacing, setLineSpacing] = useState(() => {
+    try {
+      return localStorage.getItem(BIBLE_SPACING_KEY) === 'compact' ? 'compact' : 'comfortable';
+    } catch {
+      return 'comfortable';
+    }
+  });
+  const [showVerseNumbers, setShowVerseNumbers] = useState(() => {
+    try {
+      return localStorage.getItem(BIBLE_VERSE_NUMBERS_KEY) !== '0';
+    } catch {
+      return true;
+    }
+  });
   const [reminderEnabled, setReminderEnabled] = useState(true);
   const [reminderTime, setReminderTime] = useState('08:00');
   const [readingsHistory, setReadingsHistory] = useState<string[]>([
@@ -23,6 +54,33 @@ export default function Profile() {
     'Salmos 23 - 16/12/2026',
     'Mateus 5 - 15/12/2026',
   ]);
+
+  const changeFontSize = (value: string) => {
+    setFontSize(value);
+    try {
+      localStorage.setItem(BIBLE_FONT_KEY, value);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const changeLineSpacing = (value: string) => {
+    setLineSpacing(value);
+    try {
+      localStorage.setItem(BIBLE_SPACING_KEY, value);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const changeVerseNumbers = (value: boolean) => {
+    setShowVerseNumbers(value);
+    try {
+      localStorage.setItem(BIBLE_VERSE_NUMBERS_KEY, value ? '1' : '0');
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const addReading = () => {
     const today = new Date().toLocaleDateString('pt-BR');
@@ -41,7 +99,7 @@ export default function Profile() {
         </p>
       </div>
 
-      <div className="card" style={{ marginBottom: '24px' }}>
+      <div className="card" style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Preferências de Leitura</span>
         </div>
@@ -54,7 +112,7 @@ export default function Profile() {
             {FONT_SIZES.map((fs) => (
               <button
                 key={fs.value}
-                onClick={() => setFontSize(fs.value)}
+                onClick={() => changeFontSize(fs.value)}
                 className={`pill-btn ${fontSize === fs.value ? 'active' : ''}`}
               >
                 {fs.label}
@@ -68,7 +126,34 @@ export default function Profile() {
 
         <div style={{ marginBottom: '16px' }}>
           <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-            Tradução bíblica preferida
+            Espaçamento entre linhas
+          </label>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {LINE_SPACING_OPTIONS.map((ls) => (
+              <button
+                key={ls.value}
+                onClick={() => changeLineSpacing(ls.value)}
+                className={`pill-btn ${lineSpacing === ls.value ? 'active' : ''}`}
+              >
+                {ls.label}
+              </button>
+            ))}
+          </div>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
+            Aplica-se à leitura da Bíblia Católica.
+          </p>
+        </div>
+
+      </div>
+
+      <div className="card" style={{ marginBottom: '32px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Tradução Bíblica Preferida</span>
+        </div>
+
+        <div style={{ marginBottom: '20px' }}>
+          <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+            Tradução carregada no aplicativo
           </label>
           <select
             value={translation}
@@ -81,10 +166,42 @@ export default function Profile() {
               </option>
             ))}
           </select>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px', marginBottom: 0 }}>
+            Texto local carregado no aplicativo (src/data/biblia-catolica.json), com leitura 100% offline.
+            Somente a tradução católica presente no projeto é exibida.
+          </p>
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '16px',
+            paddingTop: '16px',
+            borderTop: '1px solid var(--border)',
+          }}
+        >
+          <div>
+            <span style={{ display: 'block', fontWeight: 700, color: 'var(--text)', fontSize: '0.95rem' }}>
+              Exibir números dos versículos
+            </span>
+            <span style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+              Mostra o número de cada versículo na tela da Bíblia.
+            </span>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={showVerseNumbers}
+            aria-label="Exibir números dos versículos"
+            className={`toggle-switch ${showVerseNumbers ? 'on' : ''}`}
+            onClick={() => changeVerseNumbers(!showVerseNumbers)}
+          />
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: '24px' }}>
+      <div className="card" style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Lembrete Diário de Oração</span>
         </div>
@@ -111,7 +228,7 @@ export default function Profile() {
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: '24px' }}>
+      <div className="card" style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Histórico de Leitura</span>
         </div>
@@ -160,6 +277,14 @@ export default function Profile() {
           <div style={{ minWidth: '220px' }}>
             <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Tradução</p>
             <p style={{ margin: 0, fontWeight: 700 }}>{TRANSLATIONS.find((t) => t.value === translation)?.label}</p>
+          </div>
+          <div style={{ minWidth: '180px' }}>
+            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Espaçamento</p>
+            <p style={{ margin: 0, fontWeight: 700 }}>{lineSpacing === 'compact' ? 'Compacto' : 'Confortável'}</p>
+          </div>
+          <div style={{ minWidth: '180px' }}>
+            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Versículos</p>
+            <p style={{ margin: 0, fontWeight: 700 }}>{showVerseNumbers ? 'Com números' : 'Sem números'}</p>
           </div>
           <div style={{ minWidth: '180px' }}>
             <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Lembrete</p>

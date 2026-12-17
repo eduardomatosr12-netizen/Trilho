@@ -105,7 +105,19 @@ type ChapterData = {
 };
 
 const CACHE_PREFIX = 'trilho_bible_';
-const BIBLE_JSON_PATH = '@/data/biblia-catolica.json';
+const BIBLE_FONT_KEY = 'trilho_bible_font_size';
+const BIBLE_SPACING_KEY = 'trilho_bible_line_spacing';
+const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers';
+
+function fontLevelFromPx(px: string | null): number {
+  if (px === '16') return 1;
+  if (px === '24') return 3;
+  return 2;
+}
+
+function pxFromFontLevel(level: number): string {
+  return level === 1 ? '16' : level === 3 ? '24' : '20';
+}
 
 function cacheKey(bookId: string, chapter: number): string {
   return `${CACHE_PREFIX}${bookId}_${chapter}`;
@@ -134,8 +146,10 @@ function setCachedChapter(bookId: string, chapter: number, data: ChapterData): v
 }
 
 async function loadBibleJson(): Promise<Record<string, any>> {
-  const mod = await import(BIBLE_JSON_PATH);
-  return mod.default || mod;
+  /* Import literal: o Vite/Rollup só resolve o caminho quando é string fixa,
+     caso contrário o navegador tenta buscar "@/data/..." como URL e falha. */
+  const mod = await import('@/data/biblia-catolica.json');
+  return (mod as any).default || mod;
 }
 
 async function getChapterFromJson(bookId: string, chapter: number): Promise<ChapterData | null> {
@@ -165,7 +179,29 @@ export default function Bible() {
     return joao || CATHOLIC_BOOKS[0];
   });
   const [chapter, setChapter] = useState(1);
-  const [fontSize, setFontSize] = useState(1);
+  const [fontSize, setFontSize] = useState(() => {
+    try {
+      return fontLevelFromPx(localStorage.getItem(BIBLE_FONT_KEY));
+    } catch {
+      return 2;
+    }
+  });
+  const [lineSpacing, setLineSpacing] = useState<'compact' | 'comfortable'>(() => {
+    try {
+      return localStorage.getItem(BIBLE_SPACING_KEY) === 'compact' ? 'compact' : 'comfortable';
+    } catch {
+      return 'comfortable';
+    }
+  });
+  /* Lido ao montar: a tela da Bíblia é remontada a cada navegação,
+     então reflete a preferência salva no Perfil. */
+  const [showVerseNumbers] = useState(() => {
+    try {
+      return localStorage.getItem(BIBLE_VERSE_NUMBERS_KEY) !== '0';
+    } catch {
+      return true;
+    }
+  });
   const [chapterData, setChapterData] = useState<ChapterData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -212,9 +248,19 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
     loadChapter(book, chapter);
   }, [book, chapter, loadChapter]);
 
-  const increaseFont = () => setFontSize((p) => Math.min(p + 1, 3));
-  const decreaseFont = () => setFontSize((p) => Math.max(p - 1, 1));
+  const applyFontSize = useCallback((level: number) => {
+    setFontSize(level);
+    try {
+      localStorage.setItem(BIBLE_FONT_KEY, pxFromFontLevel(level));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const increaseFont = () => applyFontSize(Math.min(fontSize + 1, 3));
+  const decreaseFont = () => applyFontSize(Math.max(fontSize - 1, 1));
   const px = 16 + (fontSize - 1) * 4;
+  const lineHeight = lineSpacing === 'compact' ? 1.6 : 1.9;
 
   const testamentFilter = useCallback((t: Testament) => {
     const books = CATHOLIC_BOOKS.filter((b) => b.testament === t);
@@ -356,22 +402,24 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
 
       {chapterData && (
         <div className="reading-column">
-          <div className="reading-card" style={{ fontSize: `${px}px`, lineHeight: 1.9 }}>
+          <div className="reading-card" style={{ fontSize: `${px}px`, lineHeight }}>
             {chapterData.verses.map((v) => (
-              <p key={`${chapterData.book_id}_${chapterData.chapter}_${v.verse}`} style={{ margin: '0 0 1.4rem 0', whiteSpace: 'pre-wrap' }}>
-                <span
-                  style={{
-                    color: 'var(--accent-start)',
-                    fontWeight: 700,
-                    marginRight: '8px',
-                    fontSize: '0.9em',
-                    verticalAlign: 'top',
-                    display: 'inline-block',
-                    minWidth: '24px',
-                  }}
-                >
-                  {v.verse}
-                </span>
+              <p key={`${chapterData.book_id}_${chapterData.chapter}_${v.verse}`} style={{ margin: lineSpacing === 'compact' ? '0 0 0.9rem 0' : '0 0 1.4rem 0', whiteSpace: 'pre-wrap' }}>
+                {showVerseNumbers && (
+                  <span
+                    style={{
+                      color: 'var(--accent-start)',
+                      fontWeight: 700,
+                      marginRight: '8px',
+                      fontSize: '0.9em',
+                      verticalAlign: 'top',
+                      display: 'inline-block',
+                      minWidth: '24px',
+                    }}
+                  >
+                    {v.verse}
+                  </span>
+                )}
                 {v.text}
               </p>
             ))}

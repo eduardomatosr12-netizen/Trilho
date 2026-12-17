@@ -1,0 +1,817 @@
+{
+  "genesis": {
+    "name": "Gênesis",
+    "testament": "AT",
+    "chapters": 50,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "No princípio, Deus criou os céus e a terra."},
+        {"verse": 2, "text": "A terra estava informe e deserta, e havia trevas sobre o abismo, e o Espírito de Deus pairava sobre as águas."},
+        {"verse": 3, "text": "E disse Deus: Haja luz. E houve luz."},
+        {"verse": 4, "text": "E viu Deus que a luz era boa; e separou Deus a luz das trevas."},
+        {"verse": 5, "text": "E chamou Deus à luz Dia, e às trevas chamou Noite. E foi a tarde e foi a manhã: um dia."},
+        {"verse": 6, "text": "E disse Deus: Haja uma expansão no meio das águas, e separe as águas das águas."},
+        {"verse": 7, "text": "E fez Deus a expansão, e separou as águas que estavam debaixo da expansão das águas que estavam acima da expansão. E foi assim."},
+        {"verse": 8, "text": "E chamou Deus à expansão Céus. E foi a tarde e foi a manhã: o segundo dia."},
+        {"verse": 9, "text": "E disse Deus: Ajuntem-se as águas debaixo dos céus num só lugar, e apareça a parte seca. E foi assim."},
+        {"verse": 10, "text": "E chamou Deus à parte seca Terra, e à ajuntamento das águas chamou Mares. E viu Deus que era bom."},
+        {"verse": 11, "text": "E disse Deus: Produza a terra erva verde, erva que dê semente, árvore frutífera que dê fruto segundo a sua espécie, cuja semente está nela, sobre a terra. E foi assim."},
+        {"verse": 12, "text": "E a terra produziu erva verde, erva que dá semente segundo a sua espécie, e árvore que dá fruto, cuja semente está nela, segundo a sua espécie. E viu Deus que era bom."},
+        {"verse": 13, "text": "E foi a tarde e foi a manhã: o terceiro dia."},
+        {"verse": 14, "text": "E disse Deus: Haja luzes na expansão dos céus para separar o dia da noite; e sejam para sinais, e para estações, e para dias e anos."},
+        {"verse": 15, "text": "E sejam para luzes na expansão dos céus para alumiar a terra. E foi assim."},
+        {"verse": 16, "text": "E fez Deus as duas grandes luzes: a luz maior para governar o dia, e a luz menor para governar a noite; fez também as estrelas."},
+        {"verse": 17, "text": "E as pôs Deus na expansão dos céus para alumiar a terra,"},
+        {"verse": 18, "text": "E para governar o dia e a noite, e para separar a luz das trevas. E viu Deus que era bom."},
+        {"verse": 19, "text": "E foi a tarde e foi a manhã: o quarto dia."},
+        {"verse": 20, "text": "E disse Deus: Produzam as águas seres vivos em abundância, e aves que voem sobre a terra, na expansão dos céus."},
+        {"verse": 21, "text": "E criou Deus os grandes monstros marinhos, e todo ser vivo que se move, que as águas produziram em abundância, segundo a sua espécie, e toda ave alada segundo a sua espécie. E viu Deus que era bom."},
+        {"verse": 22, "text": "E abençoou-os Deus, dizendo: Frutificai e multiplicai-vos, e enchei as águas nos mares, e multipliquem as aves na terra."},
+        {"verse": 23, "text": "E foi a tarde e foi a manhã: o quinto dia."},
+        {"verse": 24, "text": "E disse Deus: Produza a terra seres vivos segundo a sua espécie: gado, répteis e animais da terra segundo a sua espécie. E foi assim."},
+        {"verse": 25, "text": "E fez Deus os animais da terra segundo a sua espécie, o gado segundo a sua espécie, e todo réptil da terra segundo a sua espécie. E viu Deus que era bom."},
+        {"verse": 26, "text": "E disse Deus: Façamos o homem à nossa imagem, conforme a nossa semelhança; e domine sobre os peixes do mar, sobre as aves dos céus, sobre o gado, sobre toda a terra, e sobre todo réptil que se move sobre a terra."},
+        {"verse": 27, "text": "E criou Deus o homem à sua imagem; à imagem de Deus o criou; macho e fêmea os criou."},
+        {"verse": 28, "text": "E abençoou-os Deus, e disse-lhes: Frutificai e multiplicai-vos, enchei a terra e sujeitai-a, e dominai sobre os peixes do mar, sobre as aves dos céus, e sobre todo animal que se move sobre a terra."},
+        {"verse": 29, "text": "E disse Deus: Eis que vos tenho dado toda erva que dá semente, que está sobre a face de toda a terra, e toda árvore em que há fruto de árvore que dá semente; para vós serão para mantimento."},
+        {"verse": 30, "text": "E a todo animal da terra, a toda ave dos céus, e a tudo o que se move sobre a terra, em que há vida, toda erva verde será para mantimento. E foi assim."},
+        {"verse": 31, "text": "E viu Deus tudo quanto tinha feito, e eis que era bom em muito. E foi a tarde e foi a manhã: o sexto dia."}
+      ]
+    }
+  },
+  "exodo": {
+    "name": "Êxodo",
+    "testament": "AT",
+    "chapters": 40,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Estes são os nomes dos filhos de Israel que entraram no Egito com Jacó; cada um entrou com a sua família:"},
+        {"verse": 2, "text": "Rúben, Simeão, Levi e Judá;"}
+      ]
+    }
+  },
+  "levitico": {
+    "name": "Levítico",
+    "testament": "AT",
+    "chapters": 27,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Chamou o Senhor a Moisés, e falou-lhe da tenda da congregação, dizendo:"}
+      ]
+    }
+  },
+  "numeros": {
+    "name": "Números",
+    "testament": "AT",
+    "chapters": 36,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Falou o Senhor a Moisés no deserto de Sinai, na tenda da congregação, no primeiro dia do segundo mês, no segundo ano depois que saíram da terra do Egito, dizendo:"}
+      ]
+    }
+  },
+  "deuteronomio": {
+    "name": "Deuteronômio",
+    "testament": "AT",
+    "chapters": 34,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Estas são as palavras que Moisés falou a todo o Israel, além do Jordão, no deserto, na planura, em frente de Sufim, entre Parã e Tofel, Labão, Hazerote e Dizabe."}
+      ]
+    }
+  },
+  "josue": {
+    "name": "Josué",
+    "testament": "AT",
+    "chapters": 24,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Depois da morte de Moisés, servo do Senhor, aconteceu que o Senhor falou a Josué, filho de Num, auxiliar de Moisés, dizendo:"}
+      ]
+    }
+  },
+  "juizes": {
+    "name": "Juízes",
+    "testament": "AT",
+    "chapters": 21,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Depois da morte de Josué, perguntaram os filhos de Israel ao Senhor, dizendo: Quem de nós subirá primeiro contra os cananeus, para pelejar contra eles?"}
+      ]
+    }
+  },
+  "rute": {
+    "name": "Rute",
+    "testament": "AT",
+    "chapters": 4,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Nos dias em que os juízes governavam, houve fome na terra. E saiu um homem de Belém de Judá, para peregrinar nos campos de Moabe, ele, sua mulher e seus dois filhos."},
+        {"verse": 2, "text": "Chamava-se esse homem Elimeleque, e sua mulher, Noemi, e seus dois filhos, Malom e Quiliom, efrateus de Belém de Judá. E vieram aos campos de Moabe e permaneceram ali."},
+        {"verse": 3, "text": "E morreu Elimeleque, marido de Noemi, e ela ficou com seus dois filhos."},
+        {"verse": 4, "text": "E tomaram para si mulheres moabitas: uma se chamava Orfa, e a outra Rute. E habitaram ali cerca de dez anos."},
+        {"verse": 5, "text": "E morreram também ambos, Malom e Quiliom, e a mulher ficou desamparada de seus dois filhos e de seu marido."},
+        {"verse": 6, "text": "Então se levantou ela com suas noras, para voltar da terra de Moabe; porque ouvira na terra de Moabe que o Senhor havia visitado o seu povo, dando-lhe pão."},
+        {"verse": 7, "text": "Saiu, portanto, do lugar onde estava, com suas duas noras, e seguiram o caminho para voltar à terra de Judá."},
+        {"verse": 8, "text": "Disse Noemi a suas duas noras: Ide, voltai cada uma à casa de sua mãe. Faça o Senhor convosco beneficência, como fostes beneficentes com os mortos e comigo."},
+        {"verse": 9, "text": "O Senhor vos conceda que acheis repouso, cada uma na casa de seu marido. E beijou-as. E elas alçaram a voz e choraram."},
+        {"verse": 10, "text": "E lhe disseram: Não, mas contigo voltaremos ao teu povo."},
+        {"verse": 11, "text": "Disse Noemi: Voltai, minhas filhas. Por que haveis de vir comigo? Tenho ainda filhos no meu ventre, para que vos sejam maridos?"},
+        {"verse": 12, "text": "Voltai, minhas filhas, ide; porque já sou velha para ter marido. Se eu dissesse: Tenho esperança; ainda esta noite eu tivesse marido, e também houvesse filhos,"},
+        {"verse": 13, "text": "Esperaríeis vós até que eles crescessem? Privaríeis vós de ter marido? Não, minhas filhas; porque muito me amarga a causa por vosso respeito, porquanto a mão do Senhor se tem me oposto."},
+        {"verse": 14, "text": "E alçaram a voz e choraram novamente; e Orfa beijou sua sogra, mas Rute se apegou a ela."},
+        {"verse": 15, "text": "Disse Noemi: Eis que tua cunhada voltou para o seu povo e para os seus deuses; volta tu também após a tua cunhada."},
+        {"verse": 16, "text": "Mas Rute respondeu: Não me instes para que te deixe e volte sem ti, porque aonde fores irei eu, e onde alojares me alojarei; o teu povo será o meu povo, e o teu Deus será o meu Deus."},
+        {"verse": 17, "text": "Onde morreres, morrerei eu, e ali serei sepultada. Faça-me o Senhor assim e ainda mais, se outra coisa que não a morte me separar de ti."},
+        {"verse": 18, "text": "Vendo Noemi que Rute estava resolvida a ir com ela, deixou de lhe falar."},
+        {"verse": 19, "text": "Foram, pois, ambas até que entraram em Belém. E, entrando elas em Belém, toda a cidade se comoveu por causa delas, e diziam: Será esta Noemi?"},
+        {"verse": 20, "text": "Mas ela lhes disse: Não me chameis Noemi; chamai-me Mara, porque o Todo-Poderoso me encheu de amargura."},
+        {"verse": 21, "text": "Eu saí cheia, e o Senhor me trouxe de volta vazia. Por que me chamareis Noemi, visto que o Senhor se opôs a mim e o Todo-Poderoso me tem afligido?"},
+        {"verse": 22, "text": "Assim voltou Noemi, e com ela Rute, a moabita, sua nora, que voltou dos campos de Moabe. E entraram em Belém no começo da ceifa da cevada."}
+      ]
+    }
+  },
+  "1-samuel": {
+    "name": "1 Samuel",
+    "testament": "AT",
+    "chapters": 31,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Havia um homem de Ramataim-Zofim, da região montanhosa de Efraim, chamado Elcana, filho de Jeroão, filho de Eliú, filho de Tohu, filho de Zufe, efrateu,"}
+      ]
+    }
+  },
+  "2-samuel": {
+    "name": "2 Samuel",
+    "testament": "AT",
+    "chapters": 24,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Sucedeu que, depois da morte de Saul, tendo Davi voltado de ferir os amalequitas, ficou ele dois dias em Ziclague."}
+      ]
+    }
+  },
+  "1-reis": {
+    "name": "1 Reis",
+    "testament": "AT",
+    "chapters": 22,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "O rei Davi era já velho e avançado em idade; e se cobriam-lhe de roupas, mas não se aquecia."}
+      ]
+    }
+  },
+  "2-reis": {
+    "name": "2 Reis",
+    "testament": "AT",
+    "chapters": 25,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Ora, Moabe se rebelou contra Israel, depois da morte de Acabe."}
+      ]
+    }
+  },
+  "1-cronicas": {
+    "name": "1 Crônicas",
+    "testament": "AT",
+    "chapters": 29,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Adão, Sete, Enos,"}
+      ]
+    }
+  },
+  "2-cronicas": {
+    "name": "2 Crônicas",
+    "testament": "AT",
+    "chapters": 36,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Fortaleceu-se Salomão, filho de Davi, no seu reino, e o Senhor seu Deus era com ele e o engrandeceu mui sobremaneira."}
+      ]
+    }
+  },
+  "esdras": {
+    "name": "Esdras",
+    "testament": "AT",
+    "chapters": 10,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "No primeiro ano de Ciro, rei da Pérsia, para cumprir-se a palavra do Senhor, profetizada por Jeremias, despertou o Senhor o espírito de Ciro, rei da Pérsia, que fez proclamar por todo o seu reino, e também por escrito, dizendo:"}
+      ]
+    }
+  },
+  "neemias": {
+    "name": "Neemias",
+    "testament": "AT",
+    "chapters": 13,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Palavras de Neemias, filho de Hacalias. Sucedeu que, no mês de Quisleu, no ano vinte, estando eu na cidade de Susã,"}
+      ]
+    }
+  },
+  "tobias": {
+    "name": "Tobias",
+    "testament": "AT",
+    "chapters": 14,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Tobias, filho de Tobi, filho de Ananiel, filho de Aduel, filho de Gabra, filho de Rafael, da linhagem de Asael, da tribo de Neftali,"}
+      ]
+    }
+  },
+  "judite": {
+    "name": "Judite",
+    "testament": "AT",
+    "chapters": 16,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "No ano décimo segundo do reinado de Nabucodonosor, que reinava em Nínive, na grande cidade, no tempo em que Arfaxad reinava sobre os medos em Ecbatana,"}
+      ]
+    }
+  },
+  "ester": {
+    "name": "Ester",
+    "testament": "AT",
+    "chapters": 10,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Sucedeu que, nos dias de Assuero (que reinava desde a Índia até a Etiópia, sobre cento e vinte e sete províncias),"}
+      ]
+    }
+  },
+  "1-macabeus": {
+    "name": "1 Macabeus",
+    "testament": "AT",
+    "chapters": 16,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Depois de Alexandre, filho de Filipe, o macedônio, que primeiro reinou na Grécia, ter saído da terra de Quitim, e ferido a Dario, rei dos persas e medos, que reinou em seu lugar, o que ele já havia vencido,"}
+      ]
+    }
+  },
+  "2-macabeus": {
+    "name": "2 Macabeus",
+    "testament": "AT",
+    "chapters": 15,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Aos irmãos, os judeus que estão por toda a terra do Egito, os judeus em Jerusalém e na Judéia desejam paz e boa saúde."}
+      ]
+    }
+  },
+  "jo": {
+    "name": "Jó",
+    "testament": "AT",
+    "chapters": 42,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Havia um homem na terra de Uz, chamado Jó, que era íntegro e reto, temia a Deus e se desviava do mal."}
+      ]
+    }
+  },
+  "salmos": {
+    "name": "Salmos",
+    "testament": "AT",
+    "chapters": 150,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Bem-aventurado o homem que não anda segundo o conselho dos ímpios, nem se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores."},
+        {"verse": 2, "text": "Antes tem o seu prazer na lei do Senhor, e na sua lei medita de dia e de noite."},
+        {"verse": 3, "text": "Porque será como árvore plantada junto a ribeiros de águas, que dá o seu fruto na sua estação, e cujas folhas não caem; e tudo quanto fizer prosperará."},
+        {"verse": 4, "text": "Não são assim os ímpios; antes são como a moinha que o vento disperge."},
+        {"verse": 5, "text": "Portanto, os ímpios não subsistirão no juízo, nem os pecadores na congregação dos justos."},
+        {"verse": 6, "text": "Porque o Senhor conhece o caminho dos justos, mas o caminho dos ímpios perecerá."}
+      ],
+      "23": [
+        {"verse": 1, "text": "O Senhor é o meu pastor; nada me faltará."},
+        {"verse": 2, "text": "Em verdes pastagens me faz repousar; leva-me tranqüilo às águas de descanso; refrigera a minha alma."},
+        {"verse": 3, "text": "Guia-me pelas veredas da justiça, por amor do seu nome."},
+        {"verse": 4, "text": "Andando eu também pelo vale da sombra da morte, não temerei mal algum, porque tu estás comigo; a tua vara e o teu cajado me dão consolação."},
+        {"verse": 5, "text": "Preparas uma mesa diante de mim na presença dos meus adversários; unges a minha cabeça com óleo; o meu cálice transborda."},
+        {"verse": 6, "text": "Certamente que a bondade e a misericórdia me seguirão todos os dias da minha vida; e habitarei na casa do Senhor por longos dias."}
+      ]
+    }
+  },
+  "proverbios": {
+    "name": "Provérbios",
+    "testament": "AT",
+    "chapters": 31,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Provérbios de Salomão, filho de Davi, rei de Israel;"}
+      ]
+    }
+  },
+  "eclesiastes": {
+    "name": "Eclesiastes",
+    "testament": "AT",
+    "chapters": 12,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Palavras do Pregador, filho de Davi, rei em Jerusalém."}
+      ]
+    }
+  },
+  "cantares": {
+    "name": "Cantares",
+    "testament": "AT",
+    "chapters": 8,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "O cântico dos cânticos, de Salomão."}
+      ]
+    }
+  },
+  "sabedoria": {
+    "name": "Sabedoria",
+    "testament": "AT",
+    "chapters": 19,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Amai, portanto, a justiça, vós que governais a terra; pensai retamente do Senhor, e buscai-o com simplicidade de coração;"}
+      ]
+    }
+  },
+  "eclesiastico": {
+    "name": "Eclesiástico",
+    "testament": "AT",
+    "chapters": 51,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Toda a sabedoria vem do Senhor e está com ele para sempre."}
+      ]
+    }
+  },
+  "isaias": {
+    "name": "Isaías",
+    "testament": "AT",
+    "chapters": 66,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Visão de Isaías, filho de Amoz, acerca de Judá e Jerusalém, nos dias de Uzias, Jotão, Acaz e Ezequias, reis de Judá."}
+      ]
+    }
+  },
+  "jeremias": {
+    "name": "Jeremias",
+    "testament": "AT",
+    "chapters": 52,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Palavras de Jeremias, filho de Hilquias, um dos sacerdotes que estavam em Anatote, na terra de Benjamim;"}
+      ]
+    }
+  },
+  "lamentacoes": {
+    "name": "Lamentações",
+    "testament": "AT",
+    "chapters": 5,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Como está sentada solitária a cidade que era populosa! Tornou-se como viúva a que era grande entre as nações; princesa entre as províncias, está agora tributária."}
+      ]
+    }
+  },
+  "baruc": {
+    "name": "Baruc",
+    "testament": "AT",
+    "chapters": 6,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "E estas são as palavras do livro que escreveu Baruque, filho de Nerias, filho de Maaséias, filho de Sedecias, filho de Asadias, filho de Quilquias,"}
+      ]
+    }
+  },
+  "ezequiel": {
+    "name": "Ezequiel",
+    "testament": "AT",
+    "chapters": 48,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Sucedeu que, no ano trinta, no quarto mês, no quinto dia do mês, estando eu no meio dos cativos, junto ao rio Quebar, se abriram os céus, e tive visões de Deus."}
+      ]
+    }
+  },
+  "oseias": {
+    "name": "Oseias",
+    "testament": "AT",
+    "chapters": 14,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Palavra do Senhor, que veio a Oseias, filho de Beeri, nos dias de Uzias, Jotão, Acaz e Ezequias, reis de Judá, e nos dias de Jeroboão, filho de Joás, rei de Israel."}
+      ]
+    }
+  },
+  "joel": {
+    "name": "Joel",
+    "testament": "AT",
+    "chapters": 3,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Palavra do Senhor, que veio a Joel, filho de Petuel."}
+      ]
+    }
+  },
+  "amos": {
+    "name": "Amós",
+    "testament": "AT",
+    "chapters": 9,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "As palavras de Amós, que foi dos pastores de Tecoa, as quais teve a visão acerca de Israel, nos dias de Uzias, rei de Judá, e nos dias de Jeroboão, filho de Joás, rei de Israel, dois anos antes do terremoto."}
+      ]
+    }
+  },
+  "obadias": {
+    "name": "Obadias",
+    "testament": "AT",
+    "chapters": 1,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Assim diz o Senhor Jeová a respeito de Edom: Temos ouvido uma mensagem do Senhor, e um embaixador foi enviado entre as nações, dizendo: Levantai-vos, e levantemo-nos contra ela para a batalha."}
+      ]
+    }
+  },
+  "jonas": {
+    "name": "Jonas",
+    "testament": "AT",
+    "chapters": 4,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Veio a palavra do Senhor a Jonas, filho de Amitai, dizendo:"},
+        {"verse": 2, "text": "Levanta-te, vai a Nínive, aquela grande cidade, e clama contra ela, porque a sua maldade subiu diante de mim."},
+        {"verse": 3, "text": "Mas Jonas se levantou para fugir para Társis, de diante do Senhor; e desceu a Jope, e achou um navio que ia para Társis; e pagou a sua passagem, e desceu nele para ir com eles para Társis, de diante do Senhor."}
+      ]
+    }
+  },
+  "miqueias": {
+    "name": "Miqueias",
+    "testament": "AT",
+    "chapters": 7,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Palavra do Senhor que veio a Miqueias, morastita, nos dias de Jotão, Acaz e Ezequias, reis de Judá, a respeito de Samaria e Jerusalém."}
+      ]
+    }
+  },
+  "naum": {
+    "name": "Naum",
+    "testament": "AT",
+    "chapters": 3,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "O livro da visão de Naum, elcosita. O livro do peso de Nínive."}
+      ]
+    }
+  },
+  "habacuque": {
+    "name": "Habacuque",
+    "testament": "AT",
+    "chapters": 3,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "O peso que viu o profeta Habacuque."}
+      ]
+    }
+  },
+  "sofonias": {
+    "name": "Sofonias",
+    "testament": "AT",
+    "chapters": 3,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Palavra do Senhor, que veio a Sofonias, filho de Cusi, filho de Gedalias, filho de Amarias, filho de Ezequias, nos dias de Josias, filho de Amom, rei de Judá."}
+      ]
+    }
+  },
+  "ageu": {
+    "name": "Ageu",
+    "testament": "AT",
+    "chapters": 2,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "No segundo ano de Dario, o rei, no sexto mês, no primeiro dia do mês, veio a palavra do Senhor pelo profeta Ageu, a Zorobabel, filho de Salatiel, governador de Judá, e a Josué, filho de Jeozadaque, sumo sacerdote, dizendo:"}
+      ]
+    }
+  },
+  "zacarias": {
+    "name": "Zacarias",
+    "testament": "AT",
+    "chapters": 14,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "No oitavo mês, no segundo ano de Dario, veio a palavra do Senhor ao profeta Zacarias, filho de Beraquias, filho de Ido, dizendo:"}
+      ]
+    }
+  },
+  "malaquias": {
+    "name": "Malaquias",
+    "testament": "AT",
+    "chapters": 3,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "O peso da palavra do Senhor a Israel, por intermédio de Malaquias."}
+      ]
+    }
+  },
+  "mateus": {
+    "name": "Mateus",
+    "testament": "NT",
+    "chapters": 28,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Livro da genealogia de Jesus Cristo, filho de Davi, filho de Abraão."},
+        {"verse": 2, "text": "Abraão gerou Isaque, Isaque gerou Jacó, Jacó gerou Judá e seus irmãos,"}
+      ],
+      "5": [
+        {"verse": 1, "text": "Vendo as multidões, Jesus subiu ao monte; e, sentando-se, aproximaram-se dele os seus discípulos."},
+        {"verse": 2, "text": "E, abrindo a sua boca, os ensinava, dizendo:"},
+        {"verse": 3, "text": "Bem-aventurados os pobres em espírito, porque deles é o reino dos céus."},
+        {"verse": 4, "text": "Bem-aventurados os que choram, porque serão consolados."},
+        {"verse": 5, "text": "Bem-aventurados os mansos, porque herdarão a terra."},
+        {"verse": 6, "text": "Bem-aventurados os que têm fome e sede de justiça, porque serão fartos."},
+        {"verse": 7, "text": "Bem-aventurados os misericordiosos, porque alcançarão misericórdia."},
+        {"verse": 8, "text": "Bem-aventurados os puros de coração, porque verão a Deus."},
+        {"verse": 9, "text": "Bem-aventurados os pacificadores, porque serão chamados filhos de Deus."},
+        {"verse": 10, "text": "Bem-aventurados os que sofrem perseguição por causa da justiça, porque deles é o reino dos céus."}
+      ]
+    }
+  },
+  "marcos": {
+    "name": "Marcos",
+    "testament": "NT",
+    "chapters": 16,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "O princípio do evangelho de Jesus Cristo, Filho de Deus."},
+        {"verse": 2, "text": "Como está escrito no profeta Isaías: Eis que envio o meu anão diante da tua face, o qual preparará o teu caminho."}
+      ]
+    }
+  },
+  "lucas": {
+    "name": "Lucas",
+    "testament": "NT",
+    "chapters": 24,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Já que muitos empreenderam compor uma narração acerca dos fatos que entre nós se confirmaram,"}
+      ]
+    }
+  },
+  "joao": {
+    "name": "João",
+    "testament": "NT",
+    "chapters": 21,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus."},
+        {"verse": 2, "text": "Este estava no princípio com Deus."},
+        {"verse": 3, "text": "Todas as coisas foram feitas por intermédio dele, e sem ele nada do que foi feito se fez."},
+        {"verse": 4, "text": "Nele estava a vida, e a vida era a luz dos homens."},
+        {"verse": 5, "text": "E a luz brilha nas trevas, e as trevas não prevaleceram contra ela."},
+        {"verse": 6, "text": "Houve um homem enviado por Deus, cujo nome era João."},
+        {"verse": 7, "text": "Este veio para dar testemunho, para testemunhar acerca da luz, para que todos creissem por meio dele."},
+        {"verse": 8, "text": "Não era ele a luz, mas para dar testemunho acerca da luz."},
+        {"verse": 9, "text": "Era a verdadeira luz, que ilumina todo homem, vindo ao mundo."},
+        {"verse": 10, "text": "Estava no mundo, e o mundo foi feito por intermédio dele, mas o mundo não o reconheceu."},
+        {"verse": 11, "text": "Veio para o que era seu, e os seus não o receberam."},
+        {"verse": 12, "text": "Mas a todos quantos o receberam, aos que crêem no seu nome, deu-lhes o poder de se tornarem filhos de Deus;"}
+      ],
+      "3": [
+        {"verse": 16, "text": "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna."}
+      ]
+    }
+  },
+  "atos": {
+    "name": "Atos dos Apóstolos",
+    "testament": "NT",
+    "chapters": 28,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Primeiro discurso fiz, ó Teófilo, acerca de tudo o que Jesus começou a fazer e a ensinar,"}
+      ]
+    }
+  },
+  "romanos": {
+    "name": "Romanos",
+    "testament": "NT",
+    "chapters": 16,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, servo de Jesus Cristo, chamado para ser apóstolo, separado para o evangelho de Deus,"}
+      ]
+    }
+  },
+  "1-corintios": {
+    "name": "1 Coríntios",
+    "testament": "NT",
+    "chapters": 16,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, chamado para ser apóstolo de Jesus Cristo pela vontade de Deus, e o irmão Sóstenes,"}
+      ]
+    }
+  },
+  "2-corintios": {
+    "name": "2 Coríntios",
+    "testament": "NT",
+    "chapters": 13,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, apóstolo de Jesus Cristo pela vontade de Deus, e o irmão Timóteo, à igreja de Deus que está em Corinto, com todos os santos que estão em toda a Acaia;"}
+      ]
+    }
+  },
+  "galatas": {
+    "name": "Gálatas",
+    "testament": "NT",
+    "chapters": 6,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, apóstolo, não de homens nem por intermédio de homem, mas por Jesus Cristo e Deus Pai, que o ressuscitou dentre os mortos,"}
+      ]
+    }
+  },
+  "efesios": {
+    "name": "Efésios",
+    "testament": "NT",
+    "chapters": 6,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, apóstolo de Jesus Cristo pela vontade de Deus, aos santos que estão em Éfeso, e fiéis em Cristo Jesus;"}
+      ]
+    }
+  },
+  "filipenses": {
+    "name": "Filipenses",
+    "testament": "NT",
+    "chapters": 4,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo e Timóteo, servos de Jesus Cristo, a todos os santos em Cristo Jesus que estão em Filipos, com os bispos e diáconos;"}
+      ]
+    }
+  },
+  "colossenses": {
+    "name": "Colossenses",
+    "testament": "NT",
+    "chapters": 4,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, apóstolo de Jesus Cristo pela vontade de Deus, e o irmão Timóteo,"}
+      ]
+    }
+  },
+  "1-tessalonicenses": {
+    "name": "1 Tessalonicenses",
+    "testament": "NT",
+    "chapters": 5,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, Silvano e Timóteo, à igreja dos tessalonicenses em Deus Pai e no Senhor Jesus Cristo: Graça e paz vos sejam dadas."}
+      ]
+    }
+  },
+  "2-tessalonicenses": {
+    "name": "2 Tessalonicenses",
+    "testament": "NT",
+    "chapters": 3,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, Silvano e Timóteo, à igreja dos tessalonicenses em Deus nosso Pai, e no Senhor Jesus Cristo;"}
+      ]
+    }
+  },
+  "1-timoteo": {
+    "name": "1 Timóteo",
+    "testament": "NT",
+    "chapters": 6,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, apóstolo de Jesus Cristo, segundo o mandamento de Deus nosso Salvador e de Cristo Jesus nossa esperança,"}
+      ]
+    }
+  },
+  "2-timoteo": {
+    "name": "2 Timóteo",
+    "testament": "NT",
+    "chapters": 4,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, apóstolo de Jesus Cristo pela vontade de Deus, segundo a promessa da vida que está em Cristo Jesus,"}
+      ]
+    }
+  },
+  "tito": {
+    "name": "Tito",
+    "testament": "NT",
+    "chapters": 3,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, servo de Deus e apóstolo de Jesus Cristo, segundo a fé dos eleitos de Deus e o conhecimento da verdade que é segundo a piedade,"}
+      ]
+    }
+  },
+  "filemon": {
+    "name": "Filemom",
+    "testament": "NT",
+    "chapters": 1,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Paulo, prisioneiro de Jesus Cristo, e o irmão Timóteo, ao amado Filemom, nosso cooperador,"}
+      ]
+    }
+  },
+  "hebreus": {
+    "name": "Hebreus",
+    "testament": "NT",
+    "chapters": 13,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Deus, tendo outrora falado muitas vezes, e de muitas maneiras, aos pais, pelos profetas,"}
+      ]
+    }
+  },
+  "tiago": {
+    "name": "Tiago",
+    "testament": "NT",
+    "chapters": 5,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Tiago, servo de Deus e do Senhor Jesus Cristo, às doze tribos que estão na dispersão: Saudações."}
+      ]
+    }
+  },
+  "1-pedro": {
+    "name": "1 Pedro",
+    "testament": "NT",
+    "chapters": 5,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Pedro, apóstolo de Jesus Cristo, aos estrangeiros da dispersão do Ponto, Gálatas, Capadócia, Ásia e Bitínia,"}
+      ]
+    }
+  },
+  "2-pedro": {
+    "name": "2 Pedro",
+    "testament": "NT",
+    "chapters": 3,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Esta é já, amados, a segunda carta que vos escrevo, em ambas as quais desperto, com lembrança, o vosso ânimo sincero;"}
+      ]
+    }
+  },
+  "1-joao": {
+    "name": "1 João",
+    "testament": "NT",
+    "chapters": 5,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Aquilo que era desde o princípio, que ouvimos, que vimos com os nossos olhos, que contemplamos e que as nossas mãos apalparam a respeito do Verbo da vida,"}
+      ]
+    }
+  },
+  "2-joao": {
+    "name": "2 João",
+    "testament": "NT",
+    "chapters": 1,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "O ancião, à senhora eleita e aos seus filhos, a quem amo em verdade, e não só eu, mas também todos os que conhecem a verdade,"}
+      ]
+    }
+  },
+  "3-joao": {
+    "name": "3 João",
+    "testament": "NT",
+    "chapters": 1,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "O ancião, ao amado Gaio, a quem amo em verdade."}
+      ]
+    }
+  },
+  "judas": {
+    "name": "Judas",
+    "testament": "NT",
+    "chapters": 1,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Judas, servo de Jesus Cristo e irmão de Tiago, aos chamados, santificados em Deus Pai e guardados em Jesus Cristo:"}
+      ]
+    }
+  },
+  "apocalipse": {
+    "name": "Apocalipse",
+    "testament": "NT",
+    "chapters": 22,
+    "chapters_data": {
+      "1": [
+        {"verse": 1, "text": "Revelação de Jesus Cristo, que Deus lhe deu para mostrar a seus servos as coisas que brevemente devem acontecer; e enviou o seu anjo e as notificou a seu servo João,"}
+      ]
+    }
+  }
+}

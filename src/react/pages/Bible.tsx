@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useMemo } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 
 /* ==========================================================================
    73 Livros da Bíblia Católica (46 AT + 27 NT) com contagem exata de capítulos
@@ -11,89 +11,87 @@ interface BibleBook {
   name: string;
   testament: Testament;
   chapters: number;
-  apiName?: string; // nome usado na API (ex: genesis, john)
 }
 
 const CATHOLIC_BOOKS: BibleBook[] = [
   /* Antigo Testamento - 46 livros */
-  { id: 'genesis', name: 'Gênesis', testament: 'AT', chapters: 50, apiName: 'genesis' },
-  { id: 'exodo', name: 'Êxodo', testament: 'AT', chapters: 40, apiName: 'exodus' },
-  { id: 'levitico', name: 'Levítico', testament: 'AT', chapters: 27, apiName: 'leviticus' },
-  { id: 'numeros', name: 'Números', testament: 'AT', chapters: 36, apiName: 'numbers' },
-  { id: 'deuteronomio', name: 'Deuteronômio', testament: 'AT', chapters: 34, apiName: 'deuteronomy' },
-  { id: 'josue', name: 'Josué', testament: 'AT', chapters: 24, apiName: 'joshua' },
-  { id: 'juizes', name: 'Juízes', testament: 'AT', chapters: 21, apiName: 'judges' },
-  { id: 'rute', name: 'Rute', testament: 'AT', chapters: 4, apiName: 'ruth' },
-  { id: '1-samuel', name: '1 Samuel', testament: 'AT', chapters: 31, apiName: '1-samuel' },
-  { id: '2-samuel', name: '2 Samuel', testament: 'AT', chapters: 24, apiName: '2-samuel' },
-  { id: '1-reis', name: '1 Reis', testament: 'AT', chapters: 22, apiName: '1-kings' },
-  { id: '2-reis', name: '2 Reis', testament: 'AT', chapters: 25, apiName: '2-kings' },
-  { id: '1-cronicas', name: '1 Crônicas', testament: 'AT', chapters: 29, apiName: '1-chronicles' },
-  { id: '2-cronicas', name: '2 Crônicas', testament: 'AT', chapters: 36, apiName: '2-chronicles' },
-  { id: 'esdras', name: 'Esdras', testament: 'AT', chapters: 10, apiName: 'ezra' },
-  { id: 'neemias', name: 'Neemias', testament: 'AT', chapters: 13, apiName: 'nehemiah' },
-  { id: 'tobias', name: 'Tobias', testament: 'AT', chapters: 14, apiName: 'tobit' },
-  { id: 'judite', name: 'Judite', testament: 'AT', chapters: 16, apiName: 'judith' },
-  { id: 'ester', name: 'Ester', testament: 'AT', chapters: 10, apiName: 'esther' },
-  { id: '1-macabeus', name: '1 Macabeus', testament: 'AT', chapters: 16, apiName: '1-maccabees' },
-  { id: '2-macabeus', name: '2 Macabeus', testament: 'AT', chapters: 15, apiName: '2-maccabees' },
-  { id: 'jo', name: 'Jó', testament: 'AT', chapters: 42, apiName: 'job' },
-  { id: 'salmos', name: 'Salmos', testament: 'AT', chapters: 150, apiName: 'psalms' },
-  { id: 'proverbios', name: 'Provérbios', testament: 'AT', chapters: 31, apiName: 'proverbs' },
-  { id: 'eclesiastes', name: 'Eclesiastes', testament: 'AT', chapters: 12, apiName: 'ecclesiastes' },
-  { id: 'cantares', name: 'Cantares', testament: 'AT', chapters: 8, apiName: 'song-of-solomon' },
-  { id: 'sabedoria', name: 'Sabedoria', testament: 'AT', chapters: 19, apiName: 'wisdom' },
-  { id: 'eclesiastico', name: 'Eclesiástico', testament: 'AT', chapters: 51, apiName: 'sirach' },
-  { id: 'isaias', name: 'Isaías', testament: 'AT', chapters: 66, apiName: 'isaiah' },
-  { id: 'jeremias', name: 'Jeremias', testament: 'AT', chapters: 52, apiName: 'jeremiah' },
-  { id: 'lamentacoes', name: 'Lamentações', testament: 'AT', chapters: 5, apiName: 'lamentations' },
-  { id: 'baruc', name: 'Baruc', testament: 'AT', chapters: 6, apiName: 'baruch' },
-  { id: 'ezequiel', name: 'Ezequiel', testament: 'AT', chapters: 48, apiName: 'ezekiel' },
-  { id: 'oseias', name: 'Oseias', testament: 'AT', chapters: 14, apiName: 'hosea' },
-  { id: 'joel', name: 'Joel', testament: 'AT', chapters: 3, apiName: 'joel' },
-  { id: 'amos', name: 'Amós', testament: 'AT', chapters: 9, apiName: 'amos' },
-  { id: 'obadias', name: 'Obadias', testament: 'AT', chapters: 1, apiName: 'obadiah' },
-  { id: 'jonas', name: 'Jonas', testament: 'AT', chapters: 4, apiName: 'jonah' },
-  { id: 'miqueias', name: 'Miqueias', testament: 'AT', chapters: 7, apiName: 'micah' },
-  { id: 'naum', name: 'Naum', testament: 'AT', chapters: 3, apiName: 'nahum' },
-  { id: 'habacuque', name: 'Habacuque', testament: 'AT', chapters: 3, apiName: 'habakkuk' },
-  { id: 'sofonias', name: 'Sofonias', testament: 'AT', chapters: 3, apiName: 'zephaniah' },
-  { id: 'ageu', name: 'Ageu', testament: 'AT', chapters: 2, apiName: 'haggai' },
-  { id: 'zacarias', name: 'Zacarias', testament: 'AT', chapters: 14, apiName: 'zechariah' },
-  { id: 'malaquias', name: 'Malaquias', testament: 'AT', chapters: 3, apiName: 'malachi' },
+  { id: 'genesis', name: 'Gênesis', testament: 'AT', chapters: 50 },
+  { id: 'exodo', name: 'Êxodo', testament: 'AT', chapters: 40 },
+  { id: 'levitico', name: 'Levítico', testament: 'AT', chapters: 27 },
+  { id: 'numeros', name: 'Números', testament: 'AT', chapters: 36 },
+  { id: 'deuteronomio', name: 'Deuteronômio', testament: 'AT', chapters: 34 },
+  { id: 'josue', name: 'Josué', testament: 'AT', chapters: 24 },
+  { id: 'juizes', name: 'Juízes', testament: 'AT', chapters: 21 },
+  { id: 'rute', name: 'Rute', testament: 'AT', chapters: 4 },
+  { id: '1-samuel', name: '1 Samuel', testament: 'AT', chapters: 31 },
+  { id: '2-samuel', name: '2 Samuel', testament: 'AT', chapters: 24 },
+  { id: '1-reis', name: '1 Reis', testament: 'AT', chapters: 22 },
+  { id: '2-reis', name: '2 Reis', testament: 'AT', chapters: 25 },
+  { id: '1-cronicas', name: '1 Crônicas', testament: 'AT', chapters: 29 },
+  { id: '2-cronicas', name: '2 Crônicas', testament: 'AT', chapters: 36 },
+  { id: 'esdras', name: 'Esdras', testament: 'AT', chapters: 10 },
+  { id: 'neemias', name: 'Neemias', testament: 'AT', chapters: 13 },
+  { id: 'tobias', name: 'Tobias', testament: 'AT', chapters: 14 },
+  { id: 'judite', name: 'Judite', testament: 'AT', chapters: 16 },
+  { id: 'ester', name: 'Ester', testament: 'AT', chapters: 10 },
+  { id: '1-macabeus', name: '1 Macabeus', testament: 'AT', chapters: 16 },
+  { id: '2-macabeus', name: '2 Macabeus', testament: 'AT', chapters: 15 },
+  { id: 'jo', name: 'Jó', testament: 'AT', chapters: 42 },
+  { id: 'salmos', name: 'Salmos', testament: 'AT', chapters: 150 },
+  { id: 'proverbios', name: 'Provérbios', testament: 'AT', chapters: 31 },
+  { id: 'eclesiastes', name: 'Eclesiastes', testament: 'AT', chapters: 12 },
+  { id: 'cantares', name: 'Cantares', testament: 'AT', chapters: 8 },
+  { id: 'sabedoria', name: 'Sabedoria', testament: 'AT', chapters: 19 },
+  { id: 'eclesiastico', name: 'Eclesiástico', testament: 'AT', chapters: 51 },
+  { id: 'isaias', name: 'Isaías', testament: 'AT', chapters: 66 },
+  { id: 'jeremias', name: 'Jeremias', testament: 'AT', chapters: 52 },
+  { id: 'lamentacoes', name: 'Lamentações', testament: 'AT', chapters: 5 },
+  { id: 'baruc', name: 'Baruc', testament: 'AT', chapters: 6 },
+  { id: 'ezequiel', name: 'Ezequiel', testament: 'AT', chapters: 48 },
+  { id: 'oseias', name: 'Oseias', testament: 'AT', chapters: 14 },
+  { id: 'joel', name: 'Joel', testament: 'AT', chapters: 3 },
+  { id: 'amos', name: 'Amós', testament: 'AT', chapters: 9 },
+  { id: 'obadias', name: 'Obadias', testament: 'AT', chapters: 1 },
+  { id: 'jonas', name: 'Jonas', testament: 'AT', chapters: 4 },
+  { id: 'miqueias', name: 'Miqueias', testament: 'AT', chapters: 7 },
+  { id: 'naum', name: 'Naum', testament: 'AT', chapters: 3 },
+  { id: 'habacuque', name: 'Habacuque', testament: 'AT', chapters: 3 },
+  { id: 'sofonias', name: 'Sofonias', testament: 'AT', chapters: 3 },
+  { id: 'ageu', name: 'Ageu', testament: 'AT', chapters: 2 },
+  { id: 'zacarias', name: 'Zacarias', testament: 'AT', chapters: 14 },
+  { id: 'malaquias', name: 'Malaquias', testament: 'AT', chapters: 3 },
 
   /* Novo Testamento - 27 livros */
-  { id: 'mateus', name: 'Mateus', testament: 'NT', chapters: 28, apiName: 'matthew' },
-  { id: 'marcos', name: 'Marcos', testament: 'NT', chapters: 16, apiName: 'mark' },
-  { id: 'lucas', name: 'Lucas', testament: 'NT', chapters: 24, apiName: 'luke' },
-  { id: 'joao', name: 'João', testament: 'NT', chapters: 21, apiName: 'john' },
-  { id: 'atos', name: 'Atos dos Apóstolos', testament: 'NT', chapters: 28, apiName: 'acts' },
-  { id: 'romanos', name: 'Romanos', testament: 'NT', chapters: 16, apiName: 'romans' },
-  { id: '1-corintios', name: '1 Coríntios', testament: 'NT', chapters: 16, apiName: '1-corinthians' },
-  { id: '2-corintios', name: '2 Coríntios', testament: 'NT', chapters: 13, apiName: '2-corinthians' },
-  { id: 'galatas', name: 'Gálatas', testament: 'NT', chapters: 6, apiName: 'galatians' },
-  { id: 'efesios', name: 'Efésios', testament: 'NT', chapters: 6, apiName: 'ephesians' },
-  { id: 'filipenses', name: 'Filipenses', testament: 'NT', chapters: 4, apiName: 'philippians' },
-  { id: 'colossenses', name: 'Colossenses', testament: 'NT', chapters: 4, apiName: 'colossians' },
-  { id: '1-tessalonicenses', name: '1 Tessalonicenses', testament: 'NT', chapters: 5, apiName: '1-thessalonians' },
-  { id: '2-tessalonicenses', name: '2 Tessalonicenses', testament: 'NT', chapters: 3, apiName: '2-thessalonians' },
-  { id: '1-timoteo', name: '1 Timóteo', testament: 'NT', chapters: 6, apiName: '1-timothy' },
-  { id: '2-timoteo', name: '2 Timóteo', testament: 'NT', chapters: 4, apiName: '2-timothy' },
-  { id: 'tito', name: 'Tito', testament: 'NT', chapters: 3, apiName: 'titus' },
-  { id: 'filemon', name: 'Filemom', testament: 'NT', chapters: 1, apiName: 'philemon' },
-  { id: 'hebreus', name: 'Hebreus', testament: 'NT', chapters: 13, apiName: 'hebrews' },
-  { id: 'tiago', name: 'Tiago', testament: 'NT', chapters: 5, apiName: 'james' },
-  { id: '1-pedro', name: '1 Pedro', testament: 'NT', chapters: 5, apiName: '1-peter' },
-  { id: '2-pedro', name: '2 Pedro', testament: 'NT', chapters: 3, apiName: '2-peter' },
-  { id: '1-joao', name: '1 João', testament: 'NT', chapters: 5, apiName: '1-john' },
-  { id: '2-joao', name: '2 João', testament: 'NT', chapters: 1, apiName: '2-john' },
-  { id: '3-joao', name: '3 João', testament: 'NT', chapters: 1, apiName: '3-john' },
-  { id: 'judas', name: 'Judas', testament: 'NT', chapters: 1, apiName: 'jude' },
-  { id: 'apocalipse', name: 'Apocalipse', testament: 'NT', chapters: 22, apiName: 'revelation' },
+  { id: 'mateus', name: 'Mateus', testament: 'NT', chapters: 28 },
+  { id: 'marcos', name: 'Marcos', testament: 'NT', chapters: 16 },
+  { id: 'lucas', name: 'Lucas', testament: 'NT', chapters: 24 },
+  { id: 'joao', name: 'João', testament: 'NT', chapters: 21 },
+  { id: 'atos', name: 'Atos dos Apóstolos', testament: 'NT', chapters: 28 },
+  { id: 'romanos', name: 'Romanos', testament: 'NT', chapters: 16 },
+  { id: '1-corintios', name: '1 Coríntios', testament: 'NT', chapters: 16 },
+  { id: '2-corintios', name: '2 Coríntios', testament: 'NT', chapters: 13 },
+  { id: 'galatas', name: 'Gálatas', testament: 'NT', chapters: 6 },
+  { id: 'efesios', name: 'Efésios', testament: 'NT', chapters: 6 },
+  { id: 'filipenses', name: 'Filipenses', testament: 'NT', chapters: 4 },
+  { id: 'colossenses', name: 'Colossenses', testament: 'NT', chapters: 4 },
+  { id: '1-tessalonicenses', name: '1 Tessalonicenses', testament: 'NT', chapters: 5 },
+  { id: '2-tessalonicenses', name: '2 Tessalonicenses', testament: 'NT', chapters: 3 },
+  { id: '1-timoteo', name: '1 Timóteo', testament: 'NT', chapters: 6 },
+  { id: '2-timoteo', name: '2 Timóteo', testament: 'NT', chapters: 4 },
+  { id: 'tito', name: 'Tito', testament: 'NT', chapters: 3 },
+  { id: 'filemon', name: 'Filemom', testament: 'NT', chapters: 1 },
+  { id: 'hebreus', name: 'Hebreus', testament: 'NT', chapters: 13 },
+  { id: 'tiago', name: 'Tiago', testament: 'NT', chapters: 5 },
+  { id: '1-pedro', name: '1 Pedro', testament: 'NT', chapters: 5 },
+  { id: '2-pedro', name: '2 Pedro', testament: 'NT', chapters: 3 },
+  { id: '1-joao', name: '1 João', testament: 'NT', chapters: 5 },
+  { id: '2-joao', name: '2 João', testament: 'NT', chapters: 1 },
+  { id: '3-joao', name: '3 João', testament: 'NT', chapters: 1 },
+  { id: 'judas', name: 'Judas', testament: 'NT', chapters: 1 },
+  { id: 'apocalipse', name: 'Apocalipse', testament: 'NT', chapters: 22 },
 ];
 
 const BOOKS_BY_ID = new Map(CATHOLIC_BOOKS.map((b) => [b.id, b]));
-const BOOKS_BY_API = new Map(CATHOLIC_BOOKS.map((b) => [b.apiName, b]));
 
 type Verse = {
   verse: number;
@@ -107,6 +105,7 @@ type ChapterData = {
 };
 
 const CACHE_PREFIX = 'trilho_bible_';
+const BIBLE_JSON_PATH = '@/data/biblia-catolica.json';
 
 function cacheKey(bookId: string, chapter: number): string {
   return `${CACHE_PREFIX}${bookId}_${chapter}`;
@@ -134,24 +133,32 @@ function setCachedChapter(bookId: string, chapter: number, data: ChapterData): v
   }
 }
 
-function mapApiVerses(rawVerses: any[]): Verse[] {
-  return (rawVerses || []).map((v: any) => ({
-    verse: v.verse || v.v || 0,
-    text: v.text || v.t || '',
-  }));
+// Carrega o JSON bíblico dinamicamente (apenas quando necessário)
+async function loadBibleJson(): Promise<Record<string, any>> {
+  const mod = await import(BIBLE_JSON_PATH);
+  return mod.default || mod;
 }
 
-async function fetchChapterFromApi(apiName: string, chapter: number): Promise<ChapterData> {
-  const url = `https://bible-api.com/${encodeURIComponent(apiName)}+${chapter}?translation=almeida`;
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error('API indisponível');
-  const json = await res.json();
-  const verses = mapApiVerses(json.verses);
-  return {
-    book_id: json.book_id || apiName,
-    chapter: json.chapter || chapter,
-    verses,
-  };
+// Busca capítulo do JSON local
+async function getChapterFromJson(bookId: string, chapter: number): Promise<ChapterData | null> {
+  try {
+    const bible = await loadBibleJson();
+    const bookData = bible[bookId];
+    if (!bookData || !bookData.chapters_data) return null;
+
+    const chapterKey = String(chapter);
+    const versesRaw = bookData.chapters_data[chapterKey];
+    if (!versesRaw || !Array.isArray(versesRaw)) return null;
+
+    const verses: Verse[] = versesRaw.map((v: any) => ({
+      verse: v.verse || 0,
+      text: v.text || '',
+    }));
+
+    return { book_id: bookId, chapter, verses };
+  } catch {
+    return null;
+  }
 }
 
 export default function Bible() {
@@ -169,7 +176,7 @@ export default function Bible() {
     setLoading(true);
     setError(false);
 
-    // 1. Tenta cache local primeiro
+    // 1. Tenta cache localStorage primeiro
     const cached = getCachedChapter(b.id, ch);
     if (cached) {
       setChapterData(cached);
@@ -177,14 +184,17 @@ export default function Bible() {
       return;
     }
 
-    // 2. Tenta API pública
+    // 2. Tenta JSON local (offline, sem API)
     try {
-      const apiName = b.apiName || b.id;
-      const data = await fetchChapterFromApi(apiName, ch);
-      setChapterData(data);
-      setCachedChapter(b.id, ch, data);
+      const data = await getChapterFromJson(b.id, ch);
+      if (data && data.verses.length > 0) {
+        setChapterData(data);
+        setCachedChapter(b.id, ch, data);
+      } else {
+        throw new Error('Capítulo não encontrado no JSON local');
+      }
     } catch {
-      // 3. Fallback: texto de exemplo por livro
+      // Fallback: texto de exemplo
       setError(true);
       setChapterData({
         book_id: b.id,
@@ -194,9 +204,7 @@ export default function Bible() {
             verse: 1,
             text: `Texto de exemplo — ${b.name}, capítulo ${ch}.
 
-Este capítulo ainda não possui texto bíblico completo carregado. A API externa pode estar indisponível ou o livro (especialmente deuterocanônicos) pode não estar disponível na fonte utilizada.
-
-Verifique sua conexão e tente novamente, ou selecione outro capítulo.`,
+Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique se o arquivo src/data/biblia-catolica.json está presente e contém este livro e capítulo.`,
           },
         ],
       });
@@ -232,7 +240,7 @@ Verifique sua conexão e tente novamente, ou selecione outro capítulo.`,
       <div className="page-header">
         <h1 className="page-title">Bíblia Católica</h1>
         <p className="page-subtitle">
-          73 livros (46 Antigo Testamento + 27 Novo Testamento) — leitura por capítulo e versículo.
+          73 livros (46 Antigo Testamento + 27 Novo Testamento) — leitura por capítulo e versículo. Offline.
         </p>
       </div>
 
@@ -336,7 +344,7 @@ Verifique sua conexão e tente novamente, ou selecione outro capítulo.`,
       {error && !chapterData && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
           <p style={{ margin: 0, fontSize: '0.95rem' }}>
-            Não foi possível carregar este capítulo. Verifique sua conexão com a internet.
+            Não foi possível carregar este capítulo do arquivo local da Bíblia.
           </p>
           <button
             onClick={() => loadChapter(book, chapter)}
@@ -381,7 +389,7 @@ Verifique sua conexão e tente novamente, ou selecione outro capítulo.`,
       )}
 
       <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1rem' }}>
-        Fontes: API pública de Bíblia + cache local (funciona offline após leitura). Textos de exemplo usados como fallback.
+        Fonte: arquivo local src/data/biblia-catolica.json (100% offline). Textos de exemplo usados como fallback.
       </p>
     </section>
   );

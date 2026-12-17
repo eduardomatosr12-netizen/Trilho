@@ -54,26 +54,58 @@ const ACTO_CONTRICAO = `Meu Deus, arrependo-me de todo o coração de todos os m
 const ABSOLUTION = `Deus, Pai de misericórdias, que reconciliou o mundo consigo por meio da morte e ressurreição de seu Filho e enviou o Espírito Santo para a remissão dos pecados, por meio do ministério da Igreja vos conceda o perdão e a paz. E eu, por ministério deste mesmo Senhor, vos absolvo dos vossos pecados, em nome do Pai, e do Filho, e do Espírito Santo. Amém.`;
 
 export default function Confession() {
-  const [checked, setChecked] = useState<Record<string, Set<number>>>({});
+  const [checked, setChecked] = useState<Record<string, number[]>>({});
   const [showAbsolution, setShowAbsolution] = useState(false);
+
+  // Carrega estado salvo no localStorage com validação defensiva
+  React.useEffect(() => {
+    try {
+      const raw = localStorage.getItem('trilho_confession');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const safe: Record<string, number[]> = {};
+          for (const [key, value] of Object.entries(parsed)) {
+            safe[key] = Array.isArray(value) ? value : [];
+          }
+          setChecked(safe);
+        }
+      }
+    } catch {
+      // Ignora dados corrompidos e inicia vazio
+    }
+  }, []);
+
+  // Persiste alterações no localStorage
+  React.useEffect(() => {
+    try {
+      localStorage.setItem('trilho_confession', JSON.stringify(checked));
+    } catch {
+      // Ignora falha de armazenamento
+    }
+  }, [checked]);
 
   const toggleItem = (topicId: string, itemIndex: number) => {
     setChecked((prev) => {
-      const topicSet = new Set(prev[topicId] || []);
-      if (topicSet.has(itemIndex)) {
-        topicSet.delete(itemIndex);
-      } else {
-        topicSet.add(itemIndex);
+      const current = prev[topicId] || [];
+      if (current.includes(itemIndex)) {
+        return {
+          ...prev,
+          [topicId]: current.filter((idx) => idx !== itemIndex),
+        };
       }
-      return { ...prev, [topicId]: topicSet };
+      return {
+        ...prev,
+        [topicId]: [...current, itemIndex],
+      };
     });
   };
 
   const isChecked = (topicId: string, itemIndex: number) => {
-    return (checked[topicId] || []).has(itemIndex);
+    return (checked[topicId] || []).includes(itemIndex);
   };
 
-  const totalChecked = Object.values(checked).reduce((sum, s) => sum + s.size, 0);
+  const totalChecked = Object.values(checked).reduce((sum, arr) => sum + arr.length, 0);
   const totalItems = TOPICS.reduce((sum, t) => sum + t.items.length, 0);
 
   return (
@@ -121,7 +153,7 @@ export default function Confession() {
         )}
       </div>
 
-      <p style={{ fontSize: '0.85rem', color: '#888', fontStyle: 'italic', marginTop: '1rem' }}>
+      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1rem' }}>
         Marque os itens que deseja lembrar ao falar com o padre. Este guia é uma ajuda pessoal e não substitui a confissão sacramental.
       </p>
     </section>

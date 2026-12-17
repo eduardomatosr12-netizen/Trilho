@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
 const MONTHS_PT = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -52,10 +52,111 @@ const SAMPLE_READINGS = {
   },
 };
 
+type ReadingItem = {
+  tipo?: string;
+  referencia?: string;
+  texto?: string;
+  reference?: string;
+  content?: string;
+  title?: string;
+};
+
+type LiturgyData = {
+  cor?: string;
+  celebracao?: string;
+  leituras?: ReadingItem[];
+};
+
+function mapApiReading(item: ReadingItem | undefined, fallback: { title: string; reference: string; content: string }) {
+  if (!item) return fallback;
+  const title = item.tipo || item.title || fallback.title;
+  const reference = item.referencia || item.reference || fallback.reference;
+  const content = item.texto || item.content || fallback.content;
+  return { title, reference, content };
+}
+
 export default function DailyLiturgy() {
+  const [selectedDateStr, setSelectedDateStr] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'primeira' | 'salmo' | 'segunda' | 'evangelho'>('primeira');
+  const [readings, setReadings] = useState<Record<string, { title: string; reference: string; content: string }>>(SAMPLE_READINGS);
+  const [liturgyInfo, setLiturgyInfo] = useState<{ color: string; label: string; season: string; hex: string } | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [hasSegunda, setHasSegunda] = useState(true);
+
   const today = new Date();
-  const { color, label, season, hex } = liturgicalColorFor(today);
+  const todayStr = today.toISOString().split('T')[0];
+
+  useEffect(() => {
+    setSelectedDateStr(todayStr);
+  }, []);
+
+  const selectedDate = selectedDateStr ? new Date(selectedDateStr + 'T00:00:00') : today;
+  const isToday = selectedDateStr === todayStr;
+
+  const dayName = WEEKDAYS_PT[selectedDate.getDay()];
+  const fullDate = `${dayName}, ${selectedDate.getDate()} de ${MONTHS_PT[selectedDate.getMonth()]} de ${selectedDate.getFullYear()}`;
+
+  const currentInfo = liturgyInfo || liturgicalColorFor(selectedDate);
+
+  const changeDate = useCallback((offset: number) => {
+    const d = new Date(selectedDate);
+    d.setDate(d.getDate() + offset);
+    setSelectedDateStr(d.toISOString().split('T')[0]);
+  }, [selectedDate]);
+
+  const fetchLiturgy = useCallback(async (dateStr: string) => {
+    setLoading(true);
+    try {
+      const d = new Date(dateStr + 'T00:00:00');
+      const dia = String(d.getDate()).padStart(2, '0');
+      const mes = String(d.getMonth() + 1).padStart(2, '0');
+      const ano = String(d.getFullYear());
+
+      const res = await fetch(`https://liturgia.up.railway.app/v2/?dia=${dia}&mes=${mes}&ano=${ano}`, {
+        cache: 'no-store',
+      });
+
+      if (!res.ok) {
+        throw new Error('API indisponível');
+      }
+
+      const data: LiturgyData = await res.json();
+
+      const cor = data.cor || currentInfo.color;
+      const celebracao = data.celebracao || currentInfo.label;
+      const season = celebracao;
+
+      let hex = currentInfo.hex;
+      if (cor === 'Verde') hex = '#2ecc71';
+      else if (cor === 'Roxo') hex = '#8e44ad';
+      else if (cor === 'Branco') hex = '#f5f2ea';
+      else if (cor === 'Vermelho') hex = '#c0392b';
+      else if (cor === 'Rosa') hex = '#e84393';
+
+      setLiturgyInfo({ color: cor, label: celebracao, season, hex });
+
+      const leituras = data.leituras || [];
+      const primeira = mapApiReading(leituras.find((l) => l.tipo?.includes('Primeira')), SAMPLE_READINGS.primeira);
+      const salmo = mapApiReading(leituras.find((l) => l.tipo?.includes('Salmo')), SAMPLE_READINGS.salmo);
+      const segunda = mapApiReading(leituras.find((l) => l.tipo?.includes('Segunda')), SAMPLE_READINGS.segunda);
+      const evangelho = mapApiReading(leituras.find((l) => l.tipo?.includes('Evangelho')), SAMPLE_READINGS.evangelho);
+
+      setReadings({ primeira, salmo, segunda, evangelho });
+      setHasSegunda(Boolean(leituras.find((l) => l.tipo?.includes('Segunda'))));
+    } catch {
+      setLiturgyInfo(liturgicalColorFor(selectedDate));
+      setReadings(SAMPLE_READINGS);
+      setHasSegunda(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [selectedDate, currentInfo]);
+
+  useEffect(() => {
+    if (selectedDateStr) {
+      fetchLiturgy(selectedDateStr);
+    }
+  }, [selectedDateStr, fetchLiturgy]);
 
   const tabs = [
     { key: 'primeira', label: 'Primeira Leitura' },
@@ -64,30 +165,74 @@ export default function DailyLiturgy() {
     { key: 'evangelho', label: 'Evangelho' },
   ];
 
-  const reading = SAMPLE_READINGS[activeTab];
-  const dayName = WEEKDAYS_PT[today.getDay()];
-  const fullDate = `${dayName}, ${today.getDate()} de ${MONTHS_PT[today.getMonth()]} de ${today.getFullYear()}`;
+  const visibleTabs = tabs.filter((t) => t.key !== 'segunda' || hasSegunda);
+  if (!visibleTabs.includes(activeTab)) {
+    setActiveTab('primeira');
+  }
+
+  const reading = readings[activeTab];
 
   return (
     <section className="page-content">
       <div className="page-header">
+        <div className="date-nav" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px', flexWrap: 'wrap' }}>
+          <button
+            onClick={() => changeDate(-1)}
+            className="date-btn"
+            aria-label="Dia anterior"
+          >
+            <span>‹</span>
+          </button>
+          <input
+            type="date"
+            value={selectedDateStr}
+            onChange={(e) => setSelectedDateStr(e.target.value)}
+            className="date-input"
+            aria-label="Escolher data"
+          />
+          <button
+            onClick={() => changeDate(1)}
+            className="date-btn"
+            aria-label="Próximo dia"
+          >
+            <span>›</span>
+          </button>
+          {!isToday && (
+            <button
+              onClick={() => {
+                setSelectedDateStr(todayStr);
+              }}
+              className="date-btn today-btn"
+              aria-label="Voltar para hoje"
+            >
+              Hoje
+            </button>
+          )}
+        </div>
         <div className="lit-day">
           <span className="lit-date">{fullDate}</span>
           <span className="lit-color-badge">
-            <span className="lit-color-dot" style={{ backgroundColor: hex }}></span>
-            {color} — {label}
+            <span className="lit-color-dot" style={{ backgroundColor: currentInfo.hex }}></span>
+            {currentInfo.color} — {currentInfo.label}
           </span>
         </div>
         <h1 className="page-title">Liturgia do Dia</h1>
-        <p className="page-subtitle">{season} • Leitura segundo o calendário litúrgico católico.</p>
+        <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
       </div>
 
+      {loading && (
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '2rem 0', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+          Carregando leituras…
+        </div>
+      )}
+
       <div className="tab-list">
-        {tabs.map((t) => (
+        {visibleTabs.map((t) => (
           <button
             key={t.key}
             className={`tab-btn ${t.key === activeTab ? 'active' : ''}`}
             onClick={() => setActiveTab(t.key)}
+            disabled={t.key === 'segunda' && !hasSegunda}
           >
             {t.label}
           </button>
@@ -102,9 +247,11 @@ export default function DailyLiturgy() {
         </div>
       </div>
 
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1.5rem' }}>
-        Textos litúrgicos de exemplo. Em breve: integração com leituras do dia.
-      </p>
+      {!loading && (
+        <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginTop: '1.5rem' }}>
+          Fonte: leituras do dia (com fallback para textos de exemplo).
+        </p>
+      )}
     </section>
   );
 }

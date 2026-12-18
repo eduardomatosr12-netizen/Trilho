@@ -20,30 +20,47 @@ const pages: Record<string, React.ComponentType> = {
 
 export default function App() {
   const [activePage, setActivePage] = useState<Page>('liturgy')
-  const [theme, setTheme] = useState<'light' | 'dark'>('light')
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('trilho_theme')
+    return saved === 'dark' ? 'dark' : 'light'
+  })
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  /* O tema já foi aplicado no <head> antes do React montar (index.html).
+     Aqui apenas mantém a classe 'dark' no <html> sincronizada com o estado. */
 
   useEffect(() => {
-    const saved = localStorage.getItem('trilho_theme') as 'light' | 'dark' | null
-    if (saved) {
-      setTheme(saved)
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
     }
-  }, [])
-
-  useEffect(() => {
-    document.documentElement.classList.remove('light', 'dark')
-    document.documentElement.classList.add(theme)
-    localStorage.setItem('trilho_theme', theme)
+    try {
+      localStorage.setItem('trilho_theme', theme)
+    } catch {
+      // ignore storage errors
+    }
   }, [theme])
 
   const handlePageClick = (page: string) => {
     setActivePage(page as Page)
+    if (mobileOpen) {
+      setMobileOpen(false)
+    }
   }
 
   const Page = pages[activePage]
 
   return (
     <div className="app">
-      <Sidebar activePage={activePage} onPageClick={handlePageClick} theme={theme} setTheme={setTheme} />
+      <Sidebar
+        activePage={activePage}
+        onPageClick={handlePageClick}
+        theme={theme}
+        setTheme={setTheme}
+        mobileOpen={mobileOpen}
+        onToggleMobile={() => setMobileOpen((p) => !p)}
+      />
       <main className="main-content">
         <Page />
       </main>

@@ -73,12 +73,14 @@ html, body, #root {
   font-size: 16px;
   line-height: 1.6;
   transition: background-color var(--transition), color var(--transition);
+  overflow-x: hidden;
 }
 
 .app {
   display: flex;
   flex-direction: row;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 /* --- Sidebar --- */
@@ -156,7 +158,7 @@ html, body, #root {
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
 }
 
@@ -207,7 +209,7 @@ html, body, #root {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
 }
 
@@ -309,7 +311,7 @@ html, body, #root {
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: 0 4px 12px var(--accent-glow);
 }
 
@@ -336,7 +338,7 @@ html, body, #root {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
 }
 
@@ -353,7 +355,7 @@ html, body, #root {
   padding: 24px;
   margin-bottom: 20px;
   box-shadow: var(--shadow-md), var(--shadow-inset);
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .card h2,
@@ -427,7 +429,7 @@ html, body, #root {
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
 }
 
@@ -459,7 +461,7 @@ html, body, #root {
   border-radius: var(--radius-2xl);
   padding: 32px 36px;
   box-shadow: var(--shadow-md), var(--shadow-inset);
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   font-family: var(--font-serif);
   color: var(--text);
   line-height: 1.9;
@@ -556,7 +558,7 @@ html, body, #root {
   cursor: pointer;
   white-space: nowrap;
   pointer-events: auto;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
 }
 
@@ -598,7 +600,7 @@ html, body, #root {
   font-weight: 700;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
   white-space: nowrap;
 }
@@ -634,7 +636,7 @@ html, body, #root {
   background: var(--card-secondary);
   box-shadow: var(--shadow-inset);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .toggle-switch::after {
@@ -647,7 +649,7 @@ html, body, #root {
   border-radius: 50%;
   background: #FAF8F5;
   box-shadow: 0 2px 4px rgba(44, 38, 33, 0.25);
-  transition: all var(--transition);
+  transition: left var(--transition), box-shadow var(--transition);
 }
 
 .toggle-switch.on {
@@ -678,7 +680,7 @@ html, body, #root {
   border-radius: var(--radius-xl);
   padding: 18px 20px;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
 }
 
@@ -738,7 +740,7 @@ html, body, #root {
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   flex-shrink: 0;
 }
 
@@ -856,7 +858,7 @@ html, body, #root {
   font-size: 1.1rem;
   color: var(--text);
   background: var(--card-bg);
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
 }
 
@@ -926,7 +928,7 @@ html, body, #root {
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   min-width: 120px;
   box-shadow: var(--shadow-inset);
 }
@@ -1012,39 +1014,227 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   margin-top: 2rem;
 }
 
+/* --- Cabeçalho e drawer móveis (base: ocultos em desktop) --- */
+.mobile-header,
+.mobile-drawer,
+.mobile-backdrop {
+  display: none;
+}
+
+.mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mobile-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mobile-brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-brand-sub {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.mobile-menu-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.mobile-menu-btn:hover {
+  background: var(--card-secondary);
+  border-color: var(--accent-start);
+}
+
+.theme-toggle-mobile {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--text);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.theme-toggle-mobile:hover {
+  background: var(--card-secondary);
+  border-color: var(--accent-start);
+}
+
 /* --- Responsividade --- */
-@media (max-width: 900px) {
+
+/* Desktop (≥768px): sidebar fixa à esquerda, layout em linha */
+@media (min-width: 768px) {
+  .app {
+    flex-direction: row;
+  }
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+  }
+  .main-content {
+    padding: 32px;
+  }
+  .page-title {
+    font-size: 2.25rem;
+  }
+  .circle-display {
+    width: 220px;
+    height: 220px;
+  }
+  .circle-text {
+    font-size: 2.5rem;
+  }
+  .mobile-header,
+  .mobile-drawer,
+  .mobile-backdrop {
+    display: none !important;
+  }
+}
+
+/* Mobile (<768px): cabeçalho superior com hambúrguer + drawer deslizante */
+@media (max-width: 767px) {
   .app {
     flex-direction: column;
   }
   .sidebar {
-    width: 100%;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
+    display: none;
   }
+  .mobile-header {
+    display: flex;
+  }
+  .mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(44, 38, 33, 0.4);
+    z-index: 40;
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+  .mobile-backdrop:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(280px, 88vw);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    z-index: 45;
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+  }
+  .mobile-drawer:not(.hidden) {
+    transform: translateX(0);
+  }
+  .mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--text);
+    cursor: pointer;
+    padding: 6px;
+    line-height: 1;
+  }
+  .mobile-drawer .nav-list {
+    padding: 16px 18px;
+    gap: 8px;
+  }
+  .mobile-drawer .nav-btn {
+    width: auto;
+    padding: 12px 16px;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .mobile-drawer .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 18px 24px;
+  }
+  .mobile-drawer .theme-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 0;
+    width: 100%;
+  }
+  .mobile-drawer .theme-row span {
+    margin-bottom: 2px;
+  }
+  .mobile-drawer .theme-toggle {
+    width: 100%;
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+
+  /* Padding confortável e tipografia legível em telas estreitas */
   .main-content {
-    padding: 20px 16px;
+    padding: 16px 12px;
+  }
+  .page-content {
+    max-width: 100%;
   }
   .page-title {
     font-size: 1.75rem;
   }
-  .circle-display {
-    width: 180px;
-    height: 180px;
-  }
-  .circle-text {
-    font-size: 2rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .page-title {
-    font-size: 1.5rem;
-  }
   .reading-card {
-    padding: 20px 20px;
+    padding: 20px 22px;
   }
   .rosary-prayer .prayer-text {
     font-size: 1.15rem;
@@ -1061,6 +1251,13 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
   .nav-btn {
     padding: 12px 16px;
+  }
+  .circle-display {
+    width: 160px;
+    height: 160px;
+  }
+  .circle-text {
+    font-size: 1.75rem;
   }
 }
 

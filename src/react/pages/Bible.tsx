@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useMemo, useEffect } from 'react';
+import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext';
 
 /* ==========================================================================
    73 Livros da Bíblia Católica (46 AT + 27 NT) com contagem exata de capítulos
@@ -106,19 +107,7 @@ type ChapterData = {
 };
 
 const CACHE_PREFIX = 'trilho_bible_';
-const BIBLE_FONT_KEY = 'trilho_bible_font_size';
-const BIBLE_SPACING_KEY = 'trilho_bible_line_spacing';
 const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers';
-
-function fontLevelFromPx(px: string | null): number {
-  if (px === '16') return 1;
-  if (px === '24') return 3;
-  return 2;
-}
-
-function pxFromFontLevel(level: number): string {
-  return level === 1 ? '16' : level === 3 ? '24' : '20';
-}
 
 function cacheKey(bookId: string, chapter: number): string {
   return `${CACHE_PREFIX}${bookId}_${chapter}`;
@@ -180,20 +169,8 @@ export default function Bible() {
     return joao || CATHOLIC_BOOKS[0];
   });
   const [chapter, setChapter] = useState(1);
-  const [fontSize, setFontSize] = useState(() => {
-    try {
-      return fontLevelFromPx(localStorage.getItem(BIBLE_FONT_KEY));
-    } catch {
-      return 2;
-    }
-  });
-  const [lineSpacing, setLineSpacing] = useState<'compact' | 'comfortable'>(() => {
-    try {
-      return localStorage.getItem(BIBLE_SPACING_KEY) === 'compact' ? 'compact' : 'comfortable';
-    } catch {
-      return 'comfortable';
-    }
-  });
+  const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } =
+    useReadingSettings();
   /* Lido ao montar: a tela da Bíblia é remontada a cada navegação,
      então reflete a preferência salva no Perfil. */
   const [showVerseNumbers] = useState(() => {
@@ -249,19 +226,17 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
     loadChapter(book, chapter);
   }, [book, chapter, loadChapter]);
 
-  const applyFontSize = useCallback((level: number) => {
-    setFontSize(level);
-    try {
-      localStorage.setItem(BIBLE_FONT_KEY, pxFromFontLevel(level));
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+  const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large'];
 
-  const increaseFont = () => applyFontSize(Math.min(fontSize + 1, 3));
-  const decreaseFont = () => applyFontSize(Math.max(fontSize - 1, 1));
-  const px = 16 + (fontSize - 1) * 4;
-  const lineHeight = lineSpacing === 'compact' ? 1.6 : 1.9;
+  const increaseFont = () => {
+    const i = FONT_ORDER.indexOf(fontSize);
+    setFontSize(FONT_ORDER[Math.min(i + 1, FONT_ORDER.length - 1)]);
+  };
+
+  const decreaseFont = () => {
+    const i = FONT_ORDER.indexOf(fontSize);
+    setFontSize(FONT_ORDER[Math.max(i - 1, 0)]);
+  };
 
   const testamentFilter = useCallback((t: Testament) => {
     const books = CATHOLIC_BOOKS.filter((b) => b.testament === t);
@@ -295,7 +270,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
         <div className="font-row">
           <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
           <span className="font-size-value">
-            {fontSize === 1 ? 'Normal' : fontSize === 2 ? 'Grande' : 'Muito grande'}
+            {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
           </span>
           <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
         </div>
@@ -404,9 +379,9 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
 
       {chapterData && (
         <div className="reading-column">
-          <div className="reading-card" style={{ fontSize: `${px}px`, lineHeight }}>
+          <div className="reading-card">
             {chapterData.verses.map((v) => (
-              <p key={`${chapterData.book_id}_${chapterData.chapter}_${v.verse}`} style={{ margin: lineSpacing === 'compact' ? '0 0 0.9rem 0' : '0 0 1.4rem 0', whiteSpace: 'pre-wrap' }}>
+              <p key={`${chapterData.book_id}_${chapterData.chapter}_${v.verse}`} style={{ fontSize: `${fontSizePx}px`, lineHeight, margin: `0 0 ${lineSpacing === 'compact' ? '0.6rem' : '1.2rem'} 0`, whiteSpace: 'pre-wrap' }}>
                 {showVerseNumbers && (
                   <span
                     style={{

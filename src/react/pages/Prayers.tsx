@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext';
 
 interface Prayer {
   id: string;
@@ -110,7 +111,8 @@ export default function Prayers() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('Todas');
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [fontSize, setFontSize] = useState(1);
+  const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } =
+    useReadingSettings();
 
   const filtered = useMemo(() => {
     return PRAYERS.filter((p) => {
@@ -126,9 +128,17 @@ export default function Prayers() {
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
-  const increaseFont = () => setFontSize((p) => Math.min(p + 1, 3));
-  const decreaseFont = () => setFontSize((p) => Math.max(p - 1, 1));
-  const px = 16 + (fontSize - 1) * 4;
+  const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large'];
+
+  const increaseFont = () => {
+    const i = FONT_ORDER.indexOf(fontSize);
+    setFontSize(FONT_ORDER[Math.min(i + 1, FONT_ORDER.length - 1)]);
+  };
+
+  const decreaseFont = () => {
+    const i = FONT_ORDER.indexOf(fontSize);
+    setFontSize(FONT_ORDER[Math.max(i - 1, 0)]);
+  };
 
   return (
     <section className="page-content">
@@ -177,8 +187,8 @@ export default function Prayers() {
                   {isExpanded ? '▲' : '▼'}
                 </button>
                 {isExpanded && (
-                  <div className="reading-card" style={{ fontSize: `${px}px`, marginTop: '10px', padding: '24px 26px' }}>
-                    <p style={{ margin: '0 0 1.4rem 0', whiteSpace: 'pre-line' }}>{p.content}</p>
+                  <div className="reading-card" style={{ lineHeight, marginTop: '10px', padding: '24px 26px' }}>
+                    <p style={{ fontSize: `${fontSizePx}px`, lineHeight, margin: `0 0 ${lineSpacing === 'compact' ? '0.6rem' : '1.2rem'} 0`, whiteSpace: 'pre-line' }}>{p.content}</p>
                   </div>
                 )}
               </div>
@@ -189,7 +199,7 @@ export default function Prayers() {
 
       <div className="font-controls" style={{ marginTop: '1rem' }}>
         <button onClick={decreaseFont} className="font-btn">A−</button>
-        <span className="font-size-value">{fontSize === 1 ? 'Normal' : fontSize === 2 ? 'Grande' : 'Muito grande'}</span>
+        <span className="font-size-value">{fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}</span>
         <button onClick={increaseFont} className="font-btn">A+</button>
       </div>
 

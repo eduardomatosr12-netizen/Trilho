@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext';
 
 const MONTHS_PT = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -166,6 +167,20 @@ export default function DailyLiturgy() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [hasSegunda, setHasSegunda] = useState(true);
+  const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } =
+    useReadingSettings();
+
+  const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large'];
+
+  const increaseFont = () => {
+    const i = FONT_ORDER.indexOf(fontSize);
+    setFontSize(FONT_ORDER[Math.min(i + 1, FONT_ORDER.length - 1)]);
+  };
+
+  const decreaseFont = () => {
+    const i = FONT_ORDER.indexOf(fontSize);
+    setFontSize(FONT_ORDER[Math.max(i - 1, 0)]);
+  };
 
   const today = new Date();
   const todayStr = today.toISOString().split('T')[0];
@@ -387,6 +402,14 @@ export default function DailyLiturgy() {
         <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
       </div>
 
+      <div className="font-controls" style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '1rem' }}>
+        <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
+        <span className="font-size-value">
+          {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
+        </span>
+        <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+      </div>
+
       {error && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '2rem 1rem', color: 'var(--text-muted)', background: 'var(--accent-glow)', borderRadius: 'var(--radius-2xl)', border: '1px solid var(--border)', marginBottom: '1rem' }}>
           <p style={{ margin: 0, fontSize: '0.95rem' }}>
@@ -425,18 +448,18 @@ export default function DailyLiturgy() {
               {salmoParsed.refrao && (
                 <div className="salmo-refrao">
                   <span className="refrao-label">R.</span>
-                  <span className="refrao-text">{salmoParsed.refrao}</span>
+                  <span className="refrao-text" style={{ fontSize: `${fontSizePx}px`, lineHeight }}>{salmoParsed.refrao}</span>
                 </div>
               )}
               {salmoParsed.stanzas.map((stanza, i) => (
                 <div key={i} className="salmo-stanza">
                   <div className="stanza-text">
                     {stanzaLines(stanza).map((line, j) => (
-                      <div key={j} className="stanza-verse">{line}</div>
+                      <div key={j} className="stanza-verse" style={{ fontSize: `${fontSizePx}px`, lineHeight, marginBottom: lineSpacing === 'compact' ? '0.5rem' : '1rem' }}>{line}</div>
                     ))}
                   </div>
                   {salmoParsed.refrao && (
-                    <p className="stanza-refrao">
+                    <p className="stanza-refrao" style={{ fontSize: `${fontSizePx}px`, lineHeight, margin: 0 }}>
                       <span className="refrao-label">R.</span>{' '}
                       {salmoParsed.refrao}
                     </p>
@@ -445,7 +468,7 @@ export default function DailyLiturgy() {
               ))}
             </>
           ) : (
-            <p>{reading.content}</p>
+            <p style={{ fontSize: `${fontSizePx}px`, lineHeight, margin: `0 0 ${lineSpacing === 'compact' ? '0.6rem' : '1.2rem'} 0`, whiteSpace: 'pre-wrap' }}>{reading.content}</p>
           )}
         </div>
       </div>

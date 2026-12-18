@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useReadingSettings } from '@/context/ReadingSettingsContext';
 
 /* Único texto bíblico disponível no aplicativo: o JSON local
    (src/data/biblia-catolica.json). As demais traduções (NVI, JFA,
@@ -8,9 +9,9 @@ const TRANSLATIONS = [
 ];
 
 const FONT_SIZES = [
-  { value: '16', label: 'Pequena (16px)' },
-  { value: '20', label: 'Média (20px)' },
-  { value: '24', label: 'Grande (24px)' },
+  { value: 'small', label: 'Pequena (16px)' },
+  { value: 'medium', label: 'Média (20px)' },
+  { value: 'large', label: 'Grande (24px)' },
 ];
 
 const LINE_SPACING_OPTIONS = [
@@ -18,28 +19,12 @@ const LINE_SPACING_OPTIONS = [
   { value: 'comfortable', label: 'Confortável' },
 ];
 
-/* Chaves compartilhadas com a tela da Bíblia (localStorage) */
-const BIBLE_FONT_KEY = 'trilho_bible_font_size';
-const BIBLE_SPACING_KEY = 'trilho_bible_line_spacing';
 const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers';
 
 export default function Profile() {
   const [translation, setTranslation] = useState(TRANSLATIONS[0].value);
-  const [fontSize, setFontSize] = useState(() => {
-    try {
-      const saved = localStorage.getItem(BIBLE_FONT_KEY);
-      return saved === '16' || saved === '24' ? saved : '20';
-    } catch {
-      return '20';
-    }
-  });
-  const [lineSpacing, setLineSpacing] = useState(() => {
-    try {
-      return localStorage.getItem(BIBLE_SPACING_KEY) === 'compact' ? 'compact' : 'comfortable';
-    } catch {
-      return 'comfortable';
-    }
-  });
+  const { fontSize, lineSpacing, fontSizePx, setFontSize, setLineSpacing } =
+    useReadingSettings();
   const [showVerseNumbers, setShowVerseNumbers] = useState(() => {
     try {
       return localStorage.getItem(BIBLE_VERSE_NUMBERS_KEY) !== '0';
@@ -54,24 +39,6 @@ export default function Profile() {
     'Salmos 23 - 16/12/2026',
     'Mateus 5 - 15/12/2026',
   ]);
-
-  const changeFontSize = (value: string) => {
-    setFontSize(value);
-    try {
-      localStorage.setItem(BIBLE_FONT_KEY, value);
-    } catch {
-      // ignore storage errors
-    }
-  };
-
-  const changeLineSpacing = (value: string) => {
-    setLineSpacing(value);
-    try {
-      localStorage.setItem(BIBLE_SPACING_KEY, value);
-    } catch {
-      // ignore storage errors
-    }
-  };
 
   const changeVerseNumbers = (value: boolean) => {
     setShowVerseNumbers(value);
@@ -112,7 +79,7 @@ export default function Profile() {
             {FONT_SIZES.map((fs) => (
               <button
                 key={fs.value}
-                onClick={() => changeFontSize(fs.value)}
+                onClick={() => setFontSize(fs.value)}
                 className={`pill-btn ${fontSize === fs.value ? 'active' : ''}`}
               >
                 {fs.label}
@@ -132,7 +99,7 @@ export default function Profile() {
             {LINE_SPACING_OPTIONS.map((ls) => (
               <button
                 key={ls.value}
-                onClick={() => changeLineSpacing(ls.value)}
+                onClick={() => setLineSpacing(ls.value)}
                 className={`pill-btn ${lineSpacing === ls.value ? 'active' : ''}`}
               >
                 {ls.label}
@@ -272,7 +239,7 @@ export default function Profile() {
         <div className="summary-grid" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
           <div style={{ minWidth: '160px' }}>
             <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Fonte</p>
-            <p style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem' }}>{fontSize}px</p>
+            <p style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem' }}>{fontSizePx}px</p>
           </div>
           <div style={{ minWidth: '220px' }}>
             <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Tradução</p>

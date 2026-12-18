@@ -288,10 +288,8 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
       <div className="card">
         <div className="controls-group">
           <div className="testament-row">
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-              Testamento
-            </span>
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <span style={FILTER_LABEL_STYLE}>Testamento</span>
+            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
               <button
                 onClick={() => testamentFilter('AT')}
                 className={`pill-btn ${book.testament === 'AT' ? 'active' : ''}`}
@@ -307,10 +305,8 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
             </div>
           </div>
 
-          <div className="book-row" style={{ marginTop: '12px' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-              Livro
-            </span>
+          <div className="book-row">
+            <span style={FILTER_LABEL_STYLE}>Livro</span>
             <select
               value={book.id}
               onChange={(e) => {
@@ -329,40 +325,36 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
               ))}
             </select>
           </div>
-          <div className="chapter-row" style={{ marginTop: '12px' }}>
-          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-            Capítulo
-          </span>
-
-          <div style={{ display: 'flex', gap: '6px', alignItems: 'center', minWidth: 0 }}>
-            <button
-              onClick={() => goToChapter(chapter - 1)}
-              disabled={chapter <= 1}
-              className="bible-nav-btn"
-            >
-              Anterior
-            </button>
-            <select
-              value={chapter}
-              onChange={(e) => goToChapter(parseInt(e.target.value, 10))}
-              className="bible-chapter-select"
-              style={{ flex: 1, minWidth: 0 }}
-            >
-              {chaptersRange.map((ch) => (
-                <option key={ch} value={ch}>
-                  {ch}
-                </option>
-              ))}
-            </select>
-            <button
-              onClick={() => goToChapter(chapter + 1)}
-              disabled={chapter >= book.chapters}
-              className="bible-nav-btn"
-            >
-              Próximo
-            </button>
+          <div className="chapter-row">
+            <span style={FILTER_LABEL_STYLE}>Capítulo</span>
+            <div className="chapter-controls">
+              <button
+                onClick={() => goToChapter(chapter - 1)}
+                disabled={chapter <= 1}
+                className="bible-nav-btn"
+              >
+                Anterior
+              </button>
+              <select
+                value={chapter}
+                onChange={(e) => goToChapter(parseInt(e.target.value, 10))}
+                className="bible-chapter-select"
+              >
+                {chaptersRange.map((ch) => (
+                  <option key={ch} value={ch}>
+                    {ch}
+                  </option>
+                ))}
+              </select>
+              <button
+                onClick={() => goToChapter(chapter + 1)}
+                disabled={chapter >= book.chapters}
+                className="bible-nav-btn"
+              >
+                Próximo
+              </button>
+            </div>
           </div>
-        </div>
         </div>
       </div>
 

@@ -4,8 +4,8 @@
 
 /* --- Variáveis de tema: Modo Claro (Papel Quente / Dia) --- */
 :root {
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
 
   --bg: #FAF8F5;
   --sidebar-bg: #F2EFE9;
@@ -1071,7 +1071,8 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   border: 1px solid var(--border);
   background: var(--card-bg);
   color: var(--text);
-  min-width: 70px;
+  min-width: 64px;
+  text-align: center;
   cursor: pointer;
   transition: border-color var(--transition);
   box-shadow: var(--shadow-inset);
@@ -1389,7 +1390,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
 }
 
-/* --- Bíblia: controles empilhados em largura total no mobile --- */
+/* --- Bíblia: barra de filtros (Testamento · Livro · Capítulo) --- */
 .bible-controls {
   display: flex;
   flex-direction: column;
@@ -1399,19 +1400,34 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
 .controls-group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
+  padding: 16px;
 }
 .controls-group > div {
   width: 100%;
 }
 .testament-row {
   display: flex;
-  gap: 6px;
   align-items: center;
+  gap: 8px;
   width: 100%;
+  flex-wrap: wrap;
 }
 .testament-row > span {
+  flex-shrink: 0;
+}
+.testament-row > div {
+  display: flex;
+  gap: 6px;
+}
+.book-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.book-row > span {
   flex-shrink: 0;
 }
 .book-row select {
@@ -1419,28 +1435,27 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
 }
 .chapter-row {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   width: 100%;
 }
 .chapter-row > span {
   flex-shrink: 0;
 }
-.chapter-row > div {
+.chapter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.chapter-controls .bible-nav-btn {
+  flex: 0 0 auto;
+}
+.chapter-controls .bible-chapter-select {
   flex: 1;
   min-width: 0;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.font-row {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  justify-content: flex-end;
-  width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -1451,11 +1466,32 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
   .controls-group {
     flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 16px;
     width: auto;
+    padding: 16px 24px;
   }
   .controls-group > div {
     width: auto;
+  }
+  .book-row {
+    flex: 1;
+    min-width: 0;
+  }
+  .chapter-row {
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+  .chapter-controls {
+    width: auto;
+    flex-shrink: 0;
+  }
+  .chapter-controls .bible-chapter-select {
+    flex: 0 0 auto;
+    width: 64px;
+    min-width: 64px;
   }
   .font-row {
     justify-content: flex-end;

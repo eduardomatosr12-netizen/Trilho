@@ -351,33 +351,29 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
             Capítulo
           </span>
 
-          <select
-            value={chapter}
-            onChange={(e) => goToChapter(parseInt(e.target.value, 10))}
-            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', minWidth: '80px' }}
-          >
-            {chaptersRange.map((ch) => (
-              <option key={ch} value={ch}>
-                {ch}
-              </option>
-            ))}
-          </select>
-
-          <div style={{ display: 'flex', gap: '6px' }}>
+          <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
             <button
               onClick={() => goToChapter(chapter - 1)}
               disabled={chapter <= 1}
-              style={{ padding: '10px 16px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)' }}
+              className="bible-nav-btn"
             >
               Anterior
             </button>
-            <span style={{ fontWeight: 700, color: 'var(--accent-start)', fontSize: '1.1rem', minWidth: '34px', textAlign: 'center', display: 'inline-block' }}>
-              {chapter}
-            </span>
+            <select
+              value={chapter}
+              onChange={(e) => goToChapter(parseInt(e.target.value, 10))}
+              className="bible-chapter-select"
+            >
+              {chaptersRange.map((ch) => (
+                <option key={ch} value={ch}>
+                  {ch}
+                </option>
+              ))}
+            </select>
             <button
               onClick={() => goToChapter(chapter + 1)}
               disabled={chapter >= book.chapters}
-              style={{ padding: '10px 16px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)' }}
+              className="bible-nav-btn"
             >
               Próximo
             </button>

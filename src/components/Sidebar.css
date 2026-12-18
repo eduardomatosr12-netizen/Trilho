@@ -1014,6 +1014,57 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   margin-top: 2rem;
 }
 
+/* --- Bíblia: controles de navegação de capítulo (Anterior / capítulo / Próximo) --- */
+.bible-nav-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: 1px solid;
+  border-color: var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  box-shadow: var(--shadow-inset);
+  white-space: nowrap;
+}
+
+.bible-nav-btn:hover:not(:disabled) {
+  background: var(--card-secondary);
+  border-color: var(--accent-start);
+}
+
+.bible-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bible-chapter-select {
+  appearance: none;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  min-width: 70px;
+  cursor: pointer;
+  transition: border-color var(--transition);
+  box-shadow: var(--shadow-inset);
+}
+
+.bible-chapter-select:focus {
+  outline: none;
+  border-color: var(--accent-start);
+}
+
 /* --- Cabeçalho e drawer móveis (base: ocultos em desktop) --- */
 .mobile-header,
 .mobile-drawer,

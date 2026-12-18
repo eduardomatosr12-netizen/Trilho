@@ -317,8 +317,9 @@ export default function DailyLiturgy() {
   return (
     <section className="page-content">
       <div className="page-header">
-        <div className="date-nav">
-          <div className="date-capsule">
+        <div className="header-top">
+          <div className="date-nav">
+            <div className="date-capsule">
             <button
               type="button"
               onClick={() => changeDate(-1)}
@@ -382,6 +383,7 @@ export default function DailyLiturgy() {
           </span>
         </div>
         <h1 className="page-title">Liturgia do Dia</h1>
+        </div>
         <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
       </div>
 

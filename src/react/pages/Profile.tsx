@@ -269,7 +269,7 @@ export default function Profile() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Resumo</span>
         </div>
-        <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+        <div className="summary-grid" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
           <div style={{ minWidth: '160px' }}>
             <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Fonte</p>
             <p style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem' }}>{fontSize}px</p>

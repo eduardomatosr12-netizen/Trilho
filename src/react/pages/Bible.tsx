@@ -48,6 +48,7 @@ const CATHOLIC_BOOKS: BibleBook[] = [
   { id: 'lamentacoes', name: 'Lamentações', testament: 'AT', chapters: 5 },
   { id: 'baruc', name: 'Baruc', testament: 'AT', chapters: 6 },
   { id: 'ezequiel', name: 'Ezequiel', testament: 'AT', chapters: 48 },
+  { id: 'daniel', name: 'Daniel', testament: 'AT', chapters: 14 },
   { id: 'oseias', name: 'Oseias', testament: 'AT', chapters: 14 },
   { id: 'joel', name: 'Joel', testament: 'AT', chapters: 3 },
   { id: 'amos', name: 'Amós', testament: 'AT', chapters: 9 },
@@ -290,8 +291,8 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
         </p>
       </div>
 
-      <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', marginBottom: '1rem', flexWrap: 'wrap' }}>
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: '6px', alignItems: 'center' }}>
+      <div className="bible-controls" style={{ marginBottom: '1rem' }}>
+        <div className="font-row">
           <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
           <span className="font-size-value">
             {fontSize === 1 ? 'Normal' : fontSize === 2 ? 'Grande' : 'Muito grande'}
@@ -300,9 +301,9 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: '1rem' }}>
-        <div style={{ display: 'flex', gap: '10px', marginBottom: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <div className="card">
+        <div className="controls-group">
+          <div className="testament-row">
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
               Testamento
             </span>
@@ -322,7 +323,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginLeft: 'auto' }}>
+          <div className="book-row" style={{ marginTop: '12px' }}>
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
               Livro
             </span>
@@ -335,7 +336,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
                   setChapter(1);
                 }
               }}
-              style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+              style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
             >
               {filteredBooks.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -344,14 +345,12 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
               ))}
             </select>
           </div>
-        </div>
-
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div className="chapter-row" style={{ marginTop: '12px' }}>
           <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
             Capítulo
           </span>
 
-          <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '6px', alignItems: 'center', minWidth: 0 }}>
             <button
               onClick={() => goToChapter(chapter - 1)}
               disabled={chapter <= 1}
@@ -363,6 +362,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
               value={chapter}
               onChange={(e) => goToChapter(parseInt(e.target.value, 10))}
               className="bible-chapter-select"
+              style={{ flex: 1, minWidth: 0 }}
             >
               {chaptersRange.map((ch) => (
                 <option key={ch} value={ch}>
@@ -378,6 +378,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
               Próximo
             </button>
           </div>
+        </div>
         </div>
       </div>
 

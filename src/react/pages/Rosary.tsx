@@ -370,7 +370,7 @@ export default function Rosary() {
         )}
       </div>
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+      <div className="mystery-pills" style={{ gap: '8px', marginTop: '8px' }}>
         {MYSTERIES.map((m) => (
           <button
             key={m.key}

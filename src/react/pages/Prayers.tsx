@@ -139,8 +139,8 @@ export default function Prayers() {
         </p>
       </div>
 
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <div className="pill-grid" style={{ marginBottom: 0, flex: 1, minWidth: '200px' }}>
+      <div className="prayer-toolbar" style={{ marginBottom: '1rem' }}>
+        <div className="pill-grid" style={{ marginBottom: 0 }}>
           {CATEGORIES.map((c) => (
             <button
               key={c}
@@ -156,7 +156,8 @@ export default function Prayers() {
           placeholder="Buscar oração..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '200px' }}
+          className="prayer-search"
+          style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '200px' }}
         />
       </div>
 

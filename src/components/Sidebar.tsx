@@ -1,13 +1,13 @@
-import React from 'react';
-import './Sidebar.css';
+import React from 'react'
+import './Sidebar.css'
 
 interface SidebarProps {
-  activePage: string;
-  onPageClick: (page: string) => void;
-  theme: 'light' | 'dark';
-  setTheme: (theme: 'light' | 'dark') => void;
-  mobileOpen: boolean;
-  onToggleMobile: () => void;
+  activePage: string
+  onPageClick: (page: string) => void
+  theme: 'light' | 'dark'
+  setTheme: (theme: 'light' | 'dark') => void
+  mobileOpen: boolean
+  onToggleMobile: () => void
 }
 
 const pages = [
@@ -17,10 +17,10 @@ const pages = [
   { key: 'rosary', label: 'Terço' },
   { key: 'confession', label: 'Confissão' },
   { key: 'profile', label: 'Perfil' },
-];
+]
 
-const SAINT_QUOTE = 'A oração é a elevação da alma a Deus.';
-const SAINT_AUTHOR = 'Santo Afonso Maria de Ligório';
+const SAINT_QUOTE = 'A oração é a elevação da alma a Deus.'
+const SAINT_AUTHOR = 'Santo Afonso Maria de Ligório'
 
 function NavList({ activePage, onPageClick }: { activePage: string; onPageClick: (page: string) => void }) {
   return (
@@ -76,7 +76,7 @@ function SaintCard() {
 export default function Sidebar({ activePage, onPageClick, theme, setTheme, mobileOpen, onToggleMobile }: SidebarProps) {
   return (
     <>
-      {/* --- Cabeçalho móvel (visível apenas em telas pequenas) --- */}
+      {/* --- Cabeçalho móvel fixo (título, alternância de tema, hambúrguer) --- */}
       <header className="mobile-header">
         <div className="mobile-brand">
           <span className="mobile-brand-name">Trilho</span>
@@ -118,7 +118,7 @@ export default function Sidebar({ activePage, onPageClick, theme, setTheme, mobi
         </div>
       </nav>
 
-      {/* --- Drawer slide-over móvel + backdrop (sempre no DOM, animado via classe) --- */}
+      {/* --- Drawer slide-over móvel + backdrop escuro (fecha ao clicar fora e ao selecionar um item) --- */}
       <div
         className={`mobile-backdrop ${mobileOpen ? '' : 'hidden'}`}
         onClick={onToggleMobile}

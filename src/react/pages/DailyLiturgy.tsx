@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext';
+import { getLiturgyForDate, LiturgyDay } from '@/data/liturgia-offline';
 
 const MONTHS_PT = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -11,24 +12,20 @@ const WEEKDAYS_PT = [
   'Quinta-feira', 'Sexta-feira', 'Sábado',
 ];
 
-function liturgicalColorFor(date: Date): { color: string; label: string; season: string; hex: string } {
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-
-  if ((month === 12 && day >= 17) || (month === 1 && day <= 13)) {
-    return { color: 'Roxo', label: 'Advento', season: 'Tempo de Advento', hex: '#8e44ad' };
+function hexForColor(color: string): string {
+  switch (color) {
+    case 'Verde': return '#2ecc71';
+    case 'Roxo': return '#8e44ad';
+    case 'Branco': return '#f5f2ea';
+    case 'Vermelho': return '#c0392b';
+    case 'Rosa': return '#e84393';
+    default: return '#2ecc71';
   }
-  if ((month === 12 && day >= 24) || (month === 1 && day <= 8)) {
-    return { color: 'Branco', label: 'Natal', season: 'Tempo de Natal', hex: '#f5f2ea' };
-  }
-  if (month === 2 || (month === 3 && day <= 5)) {
-    return { color: 'Roxo', label: 'Quaresma', season: 'Tempo da Quaresma', hex: '#8e44ad' };
-  }
-  if (month === 3 && day >= 6) {
-    return { color: 'Branco', label: 'Páscoa', season: 'Tempo Pascal', hex: '#f5f2ea' };
-  }
-  return { color: 'Verde', label: 'Comum', season: 'Tempo Comum', hex: '#2ecc71' };
 }
+
+/* ------------------------------------------------------------------ */
+/* Leituras off-line (fonte primária — funciona sem qualquer rede)     */
+/* ------------------------------------------------------------------ */
 
 const SAMPLE_READINGS = {
   primeira: {
@@ -92,6 +89,19 @@ function mapApiSalmo(item: ReadingItem | undefined, fallback: { title: string; r
   const refrao = item.refrao ? `\nRefrão: ${item.refrao}\n` : '';
   const content = (refrao + (item.texto || item.content || fallback.content)).trim();
   return { title, reference, content };
+}
+
+/* Mapeia uma leitura do dataset off-line para o formato de exibição. */
+function mapOfflineReading(item: { title: string; reference: string; content: string } | undefined, fallback: { title: string; reference: string; content: string }) {
+  if (!item) return fallback;
+  return { title: item.title, reference: item.reference, content: item.content };
+}
+
+function mapOfflineSalmo(item: { title: string; reference: string; content: string; refrao?: string } | undefined, fallback: { title: string; reference: string; content: string }) {
+  if (!item) return fallback;
+  const refrao = item.refrao ? `\nRefrão: ${item.refrao}\n` : '';
+  const content = (refrao + item.content).trim();
+  return { title: item.title, reference: item.reference, content };
 }
 
 /* Extrai o Refrão e divide o restante em estrofes */
@@ -159,6 +169,29 @@ function setCachedLiturgy(dateStr: string, data: LiturgyData): void {
   }
 }
 
+/* Converte uma LiturgyDay do dataset off-line para LiturgyData (formato do cache). */
+function toLiturgyData(day: LiturgyDay): LiturgyData {
+  const leituras: LeiturasApi = {};
+  if (day.leituras.primeiraLeitura) {
+    leituras.primeiraLeitura = [{ titulo: day.leituras.primeiraLeitura.title, referencia: day.leituras.primeiraLeitura.reference, texto: day.leituras.primeiraLeitura.content }];
+  }
+  if (day.leituras.salmo) {
+    leituras.salmo = [{
+      titulo: day.leituras.salmo.title,
+      referencia: day.leituras.salmo.reference,
+      texto: day.leituras.salmo.content,
+      refrao: day.leituras.salmo.refrao,
+    }];
+  }
+  if (day.leituras.segundaLeitura) {
+    leituras.segundaLeitura = [{ titulo: day.leituras.segundaLeitura.title, referencia: day.leituras.segundaLeitura.reference, texto: day.leituras.segundaLeitura.content }];
+  }
+  if (day.leituras.evangelho) {
+    leituras.evangelho = [{ titulo: day.leituras.evangelho.title, referencia: day.leituras.evangelho.reference, texto: day.leituras.evangelho.content }];
+  }
+  return { data: day.date, liturgia: day.celebration, cor: day.color, leituras };
+}
+
 export default function DailyLiturgy() {
   const [selectedDateStr, setSelectedDateStr] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'primeira' | 'salmo' | 'segunda' | 'evangelho'>('primeira');
@@ -167,8 +200,6 @@ export default function DailyLiturgy() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [hasSegunda, setHasSegunda] = useState(true);
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
-  const [offlineNotice, setOfflineNotice] = useState(false);
   const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } =
     useReadingSettings();
 
@@ -215,7 +246,16 @@ export default function DailyLiturgy() {
     ? selectedDateStr.split('-').reverse().join('/')
     : todayStr.split('-').reverse().join('/');
 
-  const defaultInfo = useMemo(() => liturgicalColorFor(selectedDate), [selectedDateStr]);
+  const defaultInfo = useMemo(() => {
+    const day = getLiturgyForDate(selectedDateStr);
+    return {
+      color: day.color,
+      label: day.celebration,
+      season: day.season,
+      hex: hexForColor(day.color),
+    };
+  }, [selectedDateStr]);
+
   const currentInfo = useMemo(() => liturgyInfo || defaultInfo, [selectedDateStr, liturgyInfo]);
 
   const changeDate = useCallback((offset: number) => {
@@ -224,45 +264,33 @@ export default function DailyLiturgy() {
     setSelectedDateStr(d.toISOString().split('T')[0]);
   }, [selectedDate]);
 
-  const fetchLiturgy = useCallback(async (dateStr: string) => {
-    setLoading(true);
-    setError(false);
+  /* Carrega a liturgia do dia a partir do dataset off-line (fonte primária). */
+  const loadOfflineLiturgy = useCallback((dateStr: string) => {
+    const day = getLiturgyForDate(dateStr);
+    const data = toLiturgyData(day);
 
-    const cached = getCachedLiturgy(dateStr);
-    if (cached) {
-      const cor = cached.cor || defaultInfo.color;
-      const celebracao = cached.liturgia || defaultInfo.label;
-      let hex = defaultInfo.hex;
-      if (cor === 'Verde') hex = '#2ecc71';
-      else if (cor === 'Roxo') hex = '#8e44ad';
-      else if (cor === 'Branco') hex = '#f5f2ea';
-      else if (cor === 'Vermelho') hex = '#c0392b';
-      else if (cor === 'Rosa') hex = '#e84393';
+    setLiturgyInfo({
+      color: data.cor || defaultInfo.color,
+      label: data.liturgia || defaultInfo.label,
+      season: day.season,
+      hex: hexForColor(data.cor || defaultInfo.color),
+    });
 
-      setLiturgyInfo({ color: cor, label: celebracao, season: celebracao, hex });
+    const leituras = data.leituras || {};
+    setReadings({
+      primeira: mapOfflineReading(leituras.primeiraLeitura?.[0], SAMPLE_READINGS.primeira),
+      salmo: mapOfflineSalmo(leituras.salmo?.[0], SAMPLE_READINGS.salmo),
+      segunda: mapOfflineReading(leituras.segundaLeitura?.[0], SAMPLE_READINGS.segunda),
+      evangelho: mapOfflineReading(leituras.evangelho?.[0], SAMPLE_READINGS.evangelho),
+    });
+    setHasSegunda(Boolean(leituras.segundaLeitura?.length));
 
-      const leituras = cached.leituras || {};
-      setReadings({
-        primeira: mapApiReading(leituras.primeiraLeitura?.[0], SAMPLE_READINGS.primeira),
-        salmo: mapApiSalmo(leituras.salmo?.[0], SAMPLE_READINGS.salmo),
-        segunda: mapApiReading(leituras.segundaLeitura?.[0], SAMPLE_READINGS.segunda),
-        evangelho: mapApiReading(leituras.evangelho?.[0], SAMPLE_READINGS.evangelho),
-      });
-      setHasSegunda(Boolean(leituras.segundaLeitura?.length));
-      setLoading(false);
-      return;
-    }
+    // Persiste no cache local para consistência com o fluxo antigo.
+    setCachedLiturgy(dateStr, data);
+  }, [defaultInfo]);
 
-    if (!isOnline) {
-      setError(false);
-      setOfflineNotice(true);
-      setLiturgyInfo(defaultInfo);
-      setReadings(SAMPLE_READINGS);
-      setHasSegunda(true);
-      setLoading(false);
-      return;
-    }
-
+  /* Sincronização silenciosa com a API online (apenas aprimoramento, nunca bloqueia). */
+  const syncOnlineLiturgy = useCallback(async (dateStr: string) => {
     try {
       const d = new Date(dateStr + 'T00:00:00');
       const dia = String(d.getDate()).padStart(2, '0');
@@ -273,22 +301,12 @@ export default function DailyLiturgy() {
         cache: 'no-store',
       });
 
-      if (!res.ok) {
-        throw new Error('API indisponível');
-      }
+      if (!res.ok) return;
 
       const data: LiturgyData = await res.json();
-
       const cor = data.cor || defaultInfo.color;
       const celebracao = data.liturgia || defaultInfo.label;
-      let hex = defaultInfo.hex;
-      if (cor === 'Verde') hex = '#2ecc71';
-      else if (cor === 'Roxo') hex = '#8e44ad';
-      else if (cor === 'Branco') hex = '#f5f2ea';
-      else if (cor === 'Vermelho') hex = '#c0392b';
-      else if (cor === 'Rosa') hex = '#e84393';
-
-      setLiturgyInfo({ color: cor, label: celebracao, season: celebracao, hex });
+      setLiturgyInfo({ color: cor, label: celebracao, season: celebracao, hex: hexForColor(cor) });
 
       const leituras = data.leituras || {};
       setReadings({
@@ -298,40 +316,32 @@ export default function DailyLiturgy() {
         evangelho: mapApiReading(leituras.evangelho?.[0], SAMPLE_READINGS.evangelho),
       });
       setHasSegunda(Boolean(leituras.segundaLeitura?.length));
-
       setCachedLiturgy(dateStr, data);
     } catch {
-      setError(true);
-      setLiturgyInfo(defaultInfo);
-      setReadings(SAMPLE_READINGS);
-      setHasSegunda(true);
-    } finally {
-      setLoading(false);
+      // Silencioso: a API online é um aprimoramento opcional. Nunca exibe erro nem bloqueia a UI.
     }
-  }, [selectedDateStr, defaultInfo]);
+  }, [defaultInfo]);
 
   useEffect(() => {
     if (selectedDateStr) {
-      fetchLiturgy(selectedDateStr);
+      // 1. Fonte primária: dataset off-line (sempre disponível, sem rede).
+      loadOfflineLiturgy(selectedDateStr);
+      // 2. Aprimoramento opcional: tenta atualizar com a API online em segundo plano.
+      syncOnlineLiturgy(selectedDateStr);
     }
-  }, [selectedDateStr, fetchLiturgy]);
+  }, [selectedDateStr, loadOfflineLiturgy, syncOnlineLiturgy]);
 
   useEffect(() => {
     const onOnline = () => {
-      setIsOnline(true);
-      setOfflineNotice(false);
       if (selectedDateStr) {
-        fetchLiturgy(selectedDateStr);
+        syncOnlineLiturgy(selectedDateStr);
       }
     };
-    const onOffline = () => setIsOnline(false);
     window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
     return () => {
       window.removeEventListener('online', onOnline);
-      window.removeEventListener('offline', onOffline);
     };
-  }, [selectedDateStr, fetchLiturgy]);
+  }, [selectedDateStr, syncOnlineLiturgy]);
 
   const visibleTabs = useMemo(() => {
     const tabs: { key: typeof activeTab; label: string }[] = [
@@ -355,8 +365,9 @@ export default function DailyLiturgy() {
 
   const retry = useCallback(() => {
     setError(false);
-    fetchLiturgy(selectedDateStr);
-  }, [selectedDateStr, fetchLiturgy]);
+    loadOfflineLiturgy(selectedDateStr);
+    syncOnlineLiturgy(selectedDateStr);
+  }, [selectedDateStr, loadOfflineLiturgy, syncOnlineLiturgy]);
 
   return (
     <section className="page-content">
@@ -439,21 +450,10 @@ export default function DailyLiturgy() {
         <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
       </div>
 
-      {offlineNotice && (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '2rem 1rem', color: 'var(--text-secondary)', background: 'var(--card-secondary)', borderRadius: 'var(--radius-2xl)', border: '1px solid var(--border)', marginBottom: '1rem' }}>
-          <p style={{ margin: 0, fontSize: '0.95rem' }}>
-            Você está off-line. Exibindo leituras de exemplo para esta data.
-          </p>
-          <p style={{ margin: 0, fontSize: '0.85rem', fontStyle: 'italic' }}>
-            As liturgias já acessadas anteriormente permanecem disponíveis em cache.
-          </p>
-        </div>
-      )}
-
       {error && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '2rem 1rem', color: 'var(--text-muted)', background: 'var(--accent-glow)', borderRadius: 'var(--radius-2xl)', border: '1px solid var(--border)', marginBottom: '1rem' }}>
           <p style={{ margin: 0, fontSize: '0.95rem' }}>
-            Não foi possível carregar a liturgia online para esta data. Verifique sua conexão com a internet.
+            Não foi possível sincronizar com a fonte online. As leituras off-line continuam disponíveis.
           </p>
           <button onClick={retry} className="btn-primary">
             Tentar novamente
@@ -515,7 +515,7 @@ export default function DailyLiturgy() {
 
       {!loading && !error && (
         <p className="page-footer-note">
-          Fonte: leituras do dia (com fallback para textos de exemplo).
+          Fonte: calendário litúrgico off-line (disponível sem conexão com a internet).
         </p>
       )}
     </section>

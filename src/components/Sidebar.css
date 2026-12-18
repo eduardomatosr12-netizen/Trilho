@@ -1261,6 +1261,73 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
 }
 
+/* --- Salmo Responsorial: formatação litúrgica (refrão + estrofes) --- */
+.salmo-refrao {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 20px;
+  background: var(--accent-glow);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-start);
+  border-radius: var(--radius-xl);
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text);
+  line-height: 1.7;
+  box-shadow: var(--shadow-inset);
+}
+
+.refrao-label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-start);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.refrao-text {
+  font-weight: 700;
+}
+
+.salmo-stanza {
+  margin: 0 0 18px;
+}
+
+.stanza-text {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.stanza-verse {
+  display: block;
+  margin: 0 0 5px;
+  padding-left: 10px;
+  border-left: 2px solid var(--accent-start);
+}
+
+.stanza-refrao {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--card-secondary);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--accent-start);
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-shadow: var(--shadow-inset);
+}
+
 /* --- Liturgia: seletor de data em cápsula unificada --- */
 .date-nav {
   display: flex;

@@ -93,6 +93,47 @@ function mapApiSalmo(item: ReadingItem | undefined, fallback: { title: string; r
   return { title, reference, content };
 }
 
+/* Extrai o Refrão e divide o restante em estrofes */
+function parseSalmo(content: string): { refrao: string | null; stanzas: string[] } {
+  let refrao: string | null = null;
+  let rest = content;
+
+  const refraoMatch = content.match(/^(?:Refrão:\s*|R\.\s*)(.+?)(?:\n|$)/i);
+  if (refraoMatch) {
+    refrao = refraoMatch[1].trim();
+    rest = content.slice(refraoMatch[0].length).trim();
+  }
+
+  const stanzas = rest
+    .split(/\s*-\s*|\n+/)
+    .map((s) => s.trim())
+    .filter(
+      (s) =>
+        Boolean(s) &&
+        !s.startsWith('R.') &&
+        !s.startsWith('Refrão:') &&
+        s !== refrao,
+    );
+
+  return { refrao, stanzas };
+}
+
+/* Quebra uma estrofe em linhas nos finais de sentença (. ! ?) */
+function stanzaLines(text: string): string[] {
+  return text
+    .split(/([.!?]+)/)
+    .reduce<string[]>((lines, part, i, arr) => {
+      if (i % 2 === 0) {
+        const sentence = part.trim();
+        const punct = (arr[i + 1] || '').trim();
+        if (sentence) {
+          lines.push(sentence + punct);
+        }
+      }
+      return lines;
+    }, []);
+}
+
 const LITURGY_CACHE_PREFIX = 'trilho_liturgy_';
 
 function getCachedLiturgy(dateStr: string): LiturgyData | null {
@@ -265,6 +306,8 @@ export default function DailyLiturgy() {
   }, [activeTab, visibleTabs]);
 
   const reading = readings[activeTab];
+  const salmoParsed =
+    activeTab === 'salmo' ? parseSalmo(reading.content) : { refrao: null, stanzas: [] };
 
   const retry = useCallback(() => {
     setError(false);
@@ -375,7 +418,33 @@ export default function DailyLiturgy() {
         <div className="reading-card">
           <span className="reference">{reading.reference}</span>
           <h2>{reading.title}</h2>
-          <p>{reading.content}</p>
+          {activeTab === 'salmo' ? (
+            <>
+              {salmoParsed.refrao && (
+                <div className="salmo-refrao">
+                  <span className="refrao-label">R.</span>
+                  <span className="refrao-text">{salmoParsed.refrao}</span>
+                </div>
+              )}
+              {salmoParsed.stanzas.map((stanza, i) => (
+                <div key={i} className="salmo-stanza">
+                  <div className="stanza-text">
+                    {stanzaLines(stanza).map((line, j) => (
+                      <div key={j} className="stanza-verse">{line}</div>
+                    ))}
+                  </div>
+                  {salmoParsed.refrao && (
+                    <p className="stanza-refrao">
+                      <span className="refrao-label">R.</span>{' '}
+                      {salmoParsed.refrao}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </>
+          ) : (
+            <p>{reading.content}</p>
+          )}
         </div>
       </div>
 

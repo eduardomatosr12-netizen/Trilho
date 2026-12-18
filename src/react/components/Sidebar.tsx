@@ -1,9 +1,12 @@
 import React from 'react'
 import './Sidebar.css'
+import { getSaintQuoteForToday } from '@/data/frases-santos'
 
 interface SidebarProps {
   activePage: string
   onPageClick: (page: string) => void
+  theme: 'light' | 'dark'
+  setTheme: (theme: 'light' | 'dark') => void
 }
 
 const pages = [
@@ -15,18 +18,40 @@ const pages = [
   { key: 'profile', label: 'Perfil' },
 ]
 
-export default function Sidebar({ onPageClick }: SidebarProps) {
+export default function Sidebar({ activePage, onPageClick, theme, setTheme }: SidebarProps) {
+  const saint = getSaintQuoteForToday()
+
   return (
     <nav className="sidebar">
-      {pages.map((p) => (
-        <button
-          key={p.key}
-          className={`nav-btn ${p.key === props.activePage ? 'active' : ''}`}
-          onClick={() => onPageClick(p.key)}
-        >
-          {p.label}
-        </button>
-      ))}
+      <div className="sidebar-inner">
+        {pages.map((p) => (
+          <button
+            key={p.key}
+            className={`nav-btn ${p.key === activePage ? 'active' : ''}`}
+            onClick={() => onPageClick(p.key)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="sidebar-footer">
+        <div className="theme-row">
+          <span>Tema</span>
+          <button
+            className="theme-toggle"
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+          >
+            {theme === 'light' ? '☀️ Luz' : '🌙 Noite'}
+            <span className="theme-kind">{theme === 'light' ? 'Claro' : 'Escuro'}</span>
+          </button>
+        </div>
+
+        <div className="saint-card">
+          {saint.quote}
+          <span className="saint-author">— {saint.saint}</span>
+        </div>
+      </div>
     </nav>
   )
 }

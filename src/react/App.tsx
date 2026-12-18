@@ -25,6 +25,7 @@ export default function App() {
     return saved === 'dark' ? 'dark' : 'light'
   })
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [isOnline, setIsOnline] = useState(navigator.onLine)
 
   /* O tema já foi aplicado no <head> antes do React montar (index.html).
      Aqui apenas mantém a classe 'dark' no <html> sincronizada com o estado. */
@@ -42,6 +43,17 @@ export default function App() {
     }
   }, [theme])
 
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true)
+    const onOffline = () => setIsOnline(false)
+    window.addEventListener('online', onOnline)
+    window.addEventListener('offline', onOffline)
+    return () => {
+      window.removeEventListener('online', onOnline)
+      window.removeEventListener('offline', onOffline)
+    }
+  }, [])
+
   const handlePageClick = (page: string) => {
     setActivePage(page as Page)
     if (mobileOpen) {
@@ -53,13 +65,17 @@ export default function App() {
 
   return (
     <div className="app">
+      {!isOnline && (
+        <div className="offline-banner" role="status" aria-label="Modo off-line">
+          <span>📱</span>
+          <span>Você está off-line — o app funciona com os dados em cache.</span>
+        </div>
+      )}
       <Sidebar
         activePage={activePage}
         onPageClick={handlePageClick}
         theme={theme}
         setTheme={setTheme}
-        mobileOpen={mobileOpen}
-        onToggleMobile={() => setMobileOpen((p) => !p)}
       />
       <main className="main-content">
         <Page />

@@ -227,6 +227,18 @@ html, body, #root {
   letter-spacing: 0.08em;
 }
 
+/* --- Animação de entrada do toast/card --- */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* --- Card da citação do santo no rodapé --- */
 .saint-card {
   background: var(--card-secondary);
@@ -1652,4 +1664,22 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
 .date-today-btn:hover {
   color: var(--accent-start);
   border-color: var(--accent-start);
+}
+
+/* --- Banner indicador de modo off-line --- */
+.offline-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--accent-glow);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.offline-banner span:first-child {
+  font-size: 1.1rem;
 }

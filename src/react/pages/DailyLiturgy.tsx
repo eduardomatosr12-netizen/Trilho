@@ -167,6 +167,8 @@ export default function DailyLiturgy() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [hasSegunda, setHasSegunda] = useState(true);
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [offlineNotice, setOfflineNotice] = useState(false);
   const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } =
     useReadingSettings();
 
@@ -251,6 +253,16 @@ export default function DailyLiturgy() {
       return;
     }
 
+    if (!isOnline) {
+      setError(false);
+      setOfflineNotice(true);
+      setLiturgyInfo(defaultInfo);
+      setReadings(SAMPLE_READINGS);
+      setHasSegunda(true);
+      setLoading(false);
+      return;
+    }
+
     try {
       const d = new Date(dateStr + 'T00:00:00');
       const dia = String(d.getDate()).padStart(2, '0');
@@ -302,6 +314,23 @@ export default function DailyLiturgy() {
     if (selectedDateStr) {
       fetchLiturgy(selectedDateStr);
     }
+  }, [selectedDateStr, fetchLiturgy]);
+
+  useEffect(() => {
+    const onOnline = () => {
+      setIsOnline(true);
+      setOfflineNotice(false);
+      if (selectedDateStr) {
+        fetchLiturgy(selectedDateStr);
+      }
+    };
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
   }, [selectedDateStr, fetchLiturgy]);
 
   const visibleTabs = useMemo(() => {
@@ -409,6 +438,17 @@ export default function DailyLiturgy() {
         </span>
         <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
       </div>
+
+      {offlineNotice && (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '2rem 1rem', color: 'var(--text-secondary)', background: 'var(--card-secondary)', borderRadius: 'var(--radius-2xl)', border: '1px solid var(--border)', marginBottom: '1rem' }}>
+          <p style={{ margin: 0, fontSize: '0.95rem' }}>
+            Você está off-line. Exibindo leituras de exemplo para esta data.
+          </p>
+          <p style={{ margin: 0, fontSize: '0.85rem', fontStyle: 'italic' }}>
+            As liturgias já acessadas anteriormente permanecem disponíveis em cache.
+          </p>
+        </div>
+      )}
 
       {error && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '2rem 1rem', color: 'var(--text-muted)', background: 'var(--accent-glow)', borderRadius: 'var(--radius-2xl)', border: '1px solid var(--border)', marginBottom: '1rem' }}>

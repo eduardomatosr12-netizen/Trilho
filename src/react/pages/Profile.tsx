@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useReadingSettings } from '@/context/ReadingSettingsContext';
+import { useSaintNotifications } from '@/hooks/useSaintNotifications';
 
 /* Único texto bíblico disponível no aplicativo: o JSON local
    (src/data/biblia-catolica.json). As demais traduções (NVI, JFA,
@@ -25,6 +26,8 @@ export default function Profile() {
   const [translation, setTranslation] = useState(TRANSLATIONS[0].value);
   const { fontSize, lineSpacing, fontSizePx, setFontSize, setLineSpacing } =
     useReadingSettings();
+
+  const saintNotifications = useSaintNotifications();
   const [showVerseNumbers, setShowVerseNumbers] = useState(() => {
     try {
       return localStorage.getItem(BIBLE_VERSE_NUMBERS_KEY) !== '0';
@@ -59,6 +62,47 @@ export default function Profile() {
 
   return (
     <section className="page-content">
+      {saintNotifications.toast.visible && saintNotifications.toast.quote && (
+        <div
+          style={{
+            position: 'fixed',
+            top: 24,
+            right: 24,
+            zIndex: 50,
+            minWidth: 260,
+            maxWidth: 360,
+            background: 'var(--card-bg)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius-2xl)',
+            padding: '16px 18px',
+            boxShadow: 'var(--shadow-lg)',
+            color: 'var(--text)',
+            animation: 'slideIn 0.3s ease-out',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '8px' }}>
+            <span style={{ fontSize: '1.4rem' }}>🔔</span>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-start)' }}>
+                Frase do Dia — {saintNotifications.toast.quote.saint}
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                {saintNotifications.toast.quote.titleOrFeast}
+              </div>
+            </div>
+          </div>
+          <p style={{ margin: '0 0 10px 0', fontFamily: 'var(--font-serif)', fontStyle: 'italic', lineHeight: 1.5 }}>
+            “{saintNotifications.toast.quote.quote}”
+          </p>
+          <button
+            type="button"
+            onClick={() => saintNotifications.hideToast()}
+            style={{ padding: '6px 12px', fontSize: '0.85rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer' }}
+          >
+            Dispensar
+          </button>
+        </div>
+      )}
       <div className="page-header">
         <h1 className="page-title">Perfil do Usuário</h1>
         <p className="page-subtitle">
@@ -193,6 +237,90 @@ export default function Profile() {
             style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)' }}
           />
         </div>
+      </div>
+
+      <div className="card" style={{ marginBottom: '32px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Frases dos Santos (Notificações)</span>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+          <input
+            type="checkbox"
+            checked={saintNotifications.settings.enabled}
+            onChange={() => saintNotifications.toggleEnabled(!saintNotifications.settings.enabled)}
+            style={{ width: '20px', height: '20px', accentColor: 'var(--accent-start)' }}
+          />
+          <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar frases dos santos</label>
+        </div>
+
+        <div style={{ marginBottom: '10px' }}>
+          <span style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+            Permissão do dispositivo
+          </span>
+          <span style={{ display: 'inline-block', marginLeft: '10px', fontSize: '0.85rem', fontWeight: 700, color: saintNotifications.permission === 'granted' ? 'var(--accent-start)' : 'var(--text-secondary)' }}>
+            {saintNotifications.permission === 'granted' ? 'Ativada' : saintNotifications.permission === 'denied' ? 'Bloqueada' : 'Não definida'}
+          </span>
+          <button
+            type="button"
+            onClick={() => saintNotifications.requestPermission()}
+            disabled={saintNotifications.permission === 'granted'}
+            style={{ marginLeft: '12px', padding: '8px 14px', fontSize: '0.85rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer' }}
+          >
+            Ativar Notificações no Dispositivo
+          </button>
+        </div>
+
+        <div style={{ marginBottom: '10px' }}>
+          <span style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+            Frequência
+          </span>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {(['1x', '2x'] as const).map((f) => (
+              <button
+                key={f}
+                onClick={() => saintNotifications.setFrequency(f)}
+                className={`pill-btn ${saintNotifications.settings.frequency === f ? 'active' : ''}`}
+              >
+                {f === '1x' ? '1x ao dia' : '2x ao dia'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ marginBottom: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+            <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>1ª notificação (Manhã)</label>
+            <input
+              type="time"
+              value={saintNotifications.settings.morningTime}
+              onChange={(e) => saintNotifications.setMorningTime(e.target.value)}
+              disabled={!saintNotifications.settings.enabled}
+              style={{ padding: '8px 12px', fontSize: '0.9rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '140px' }}
+            />
+          </div>
+          {saintNotifications.settings.frequency === '2x' && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>2ª notificação (Noite)</label>
+              <input
+                type="time"
+                value={saintNotifications.settings.eveningTime}
+                onChange={(e) => saintNotifications.setEveningTime(e.target.value)}
+                disabled={!saintNotifications.settings.enabled}
+                style={{ padding: '8px 12px', fontSize: '0.9rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '140px' }}
+              />
+            </div>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => saintNotifications.testNotification()}
+          disabled={!saintNotifications.settings.enabled}
+          style={{ marginTop: '8px', padding: '10px 16px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer' }}
+        >
+          Testar Notificação Agora
+        </button>
       </div>
 
       <div className="card" style={{ marginBottom: '32px' }}>

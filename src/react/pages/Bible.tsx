@@ -228,6 +228,15 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
 
   const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large'];
 
+  /* Estilo idêntico para os rótulos TESTAMENTO, LIVRO e CAPÍTULO, de modo
+     que fiquem com o mesmo alinhamento vertical na barra de filtros. */
+  const FILTER_LABEL_STYLE = {
+    fontSize: '0.8rem',
+    fontWeight: 700,
+    color: 'var(--text-secondary)',
+    textTransform: 'uppercase',
+  };
+
   const increaseFont = () => {
     const i = FONT_ORDER.indexOf(fontSize);
     setFontSize(FONT_ORDER[Math.min(i + 1, FONT_ORDER.length - 1)]);

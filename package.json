@@ -17,6 +17,7 @@
     "better-sqlite3": "^13.2.0",
     "electron": "^30.5.1",
     "typescript": "^5.5.5",
-    "vite": "^5.4.21"
+    "vite": "^5.4.21",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

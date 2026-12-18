@@ -80,11 +80,33 @@ const PRAYERS = {
   aveMaria: `Ave, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, orai por nós, pecadores, agora e na hora da nossa morte. Amém.`,
   gloria: `Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém.`,
   fatima: `Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o Céu, especialmente as que mais precisarem da vossa misericórdia.`,
+  salveRainha: `Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa. Salve! À vós clamamos, desterrados filhos de Eva. À vós suspiramos, gementes e chorantes neste vale de lágrimas. Eia, portanto, Advogada nossa, esses vossos olhos misericordiosos a nós volvei. E após este desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce Virgem Maria. V. Rogai por nós, Santa Mãe de Deus. R. Para que sejamos feitos dignos das promessas de Cristo.`,
 };
+
+const SINAL_CRUZ = 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.';
+
+/* Oração introdutória: Sinal da Cruz → Credo → Pai Nosso → 3 Ave-Marias → Glória ao Pai */
+const INTRO_STEPS = [
+  { label: 'Sinal da Cruz', text: SINAL_CRUZ },
+  { label: 'Credo', text: PRAYERS.creio },
+  { label: 'Pai Nosso', text: PRAYERS.paiNosso },
+  { label: 'Ave Maria 1 de 3', text: PRAYERS.aveMaria },
+  { label: 'Ave Maria 2 de 3', text: PRAYERS.aveMaria },
+  { label: 'Ave Maria 3 de 3', text: PRAYERS.aveMaria },
+  { label: 'Glória ao Pai', text: PRAYERS.gloria },
+];
+
+/* Uma década: 1 Pai Nosso (índice 0) → 10 Ave-Marias (índices 1-10) → Glória & Fátima (índice 11) */
+const BEADS_PER_DECADE = 12;
+const INTRO_COUNT = INTRO_STEPS.length; // 7
+const DECADES = 5; // 5
+const FINAL_POSITION = INTRO_COUNT + DECADES * BEADS_PER_DECADE; // 67
 
 export default function Rosary() {
   const [mystery, setMystery] = useState<Mystery>(getMysteryOfTheDay());
-  const [step, setStep] = useState<'inicio' | 'decena'>('inicio');
+  /* phase: 'intro' | 'decena' | 'final' */
+  const [phase, setPhase] = useState<'intro' | 'decena' | 'final'>('intro');
+  const [introIndex, setIntroIndex] = useState(0);
   const [decadeIndex, setDecadeIndex] = useState(0);
   const [beadIndex, setBeadIndex] = useState(0);
 
@@ -92,33 +114,57 @@ export default function Rosary() {
     return mystery.key === getMysteryOfTheDay().key;
   }, [mystery.key]);
 
+  const mysterySingular = useMemo(() => {
+    return mystery.label.replace('Mistérios', 'Mistério').replace(/s$/, '');
+  }, [mystery.label]);
+
   const nextBead = useCallback(() => {
-    if (step === 'decena') {
-      if (beadIndex < 9) {
-        setBeadIndex((p) => p + 1);
-      } else if (decadeIndex < 4) {
-        setDecadeIndex((p) => p + 1);
-        setBeadIndex(0);
+    if (phase === 'intro') {
+      if (introIndex < INTRO_STEPS.length - 1) {
+        setIntroIndex((p) => p + 1);
       } else {
-        setStep('inicio');
+        setPhase('decena');
         setDecadeIndex(0);
         setBeadIndex(0);
       }
+    } else if (phase === 'decena') {
+      if (beadIndex < BEADS_PER_DECADE - 1) {
+        setBeadIndex((p) => p + 1);
+      } else if (decadeIndex < DECADES - 1) {
+        setDecadeIndex((p) => p + 1);
+        setBeadIndex(0);
+      } else {
+        setPhase('final');
+      }
     }
-  }, [step, beadIndex, decadeIndex]);
+    /* 'final' is terminal: nothing advances further */
+  }, [phase, introIndex, beadIndex, decadeIndex]);
 
   const prevBead = useCallback(() => {
-    if (step === 'decena') {
+    if (phase === 'intro') {
+      setIntroIndex((p) => Math.max(0, p - 1));
+    } else if (phase === 'decena') {
       if (beadIndex > 0) {
         setBeadIndex((p) => p - 1);
       } else if (decadeIndex > 0) {
         setDecadeIndex((p) => p - 1);
-        setBeadIndex(9);
+        setBeadIndex(BEADS_PER_DECADE - 1);
       }
+    } else if (phase === 'final') {
+      setPhase('decena');
+      setDecadeIndex(DECADES - 1);
+      setBeadIndex(BEADS_PER_DECADE - 1);
     }
-  }, [step, beadIndex, decadeIndex]);
+  }, [phase, introIndex, beadIndex, decadeIndex]);
 
-  // Tecla Espaço avança a conta
+  const restart = useCallback(() => {
+    setPhase('intro');
+    setIntroIndex(0);
+    setDecadeIndex(0);
+    setBeadIndex(0);
+  }, []);
+
+  // Tecla Espaço avança a conta (updates funcionais para nunca travar em closure obsoleto)
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.code === 'Space') {
       e.preventDefault();
@@ -133,45 +179,49 @@ export default function Rosary() {
 
   const changeMystery = (m: Mystery) => {
     setMystery(m);
-    setStep('inicio');
-    setDecadeIndex(0);
-    setBeadIndex(0);
+    restart();
   };
 
-  // Calcular progresso do anel (0 a 1)
-  // Cada década tem 11 contas (1 Pai Nosso + 10 Ave Marias + 1 Glória)
-  // Total: 5 décadas × 11 = 55 contas + oração inicial (1 credo) = 56 passos
-  const totalSteps = 56;
-  let currentStep = 0;
-  if (step === 'inicio') {
-    currentStep = 0;
+  /* --- Posição linear no terço inteiro (0 a FINAL_POSITION) para o anel de progresso --- */
+  let position = 0;
+  if (phase === 'intro') {
+    position = introIndex;
+  } else if (phase === 'decena') {
+    position = INTRO_COUNT + decadeIndex * BEADS_PER_DECADE + beadIndex;
   } else {
-    currentStep = 1 + decadeIndex * 11 + beadIndex;
+    position = FINAL_POSITION;
   }
-  const progress = currentStep / totalSteps;
+  const progress = position / FINAL_POSITION;
+  const pct = Math.round(progress * 100);
   const strokeDashoffset = 628 - (628 * progress);
 
-  let currentPrayer = '';
+  /* --- Oração e rótulo da etapa atual --- */
   let prayerLabel = '';
-  let showBeads = false;
+  let currentPrayer = '';
+  let showingMystery = false;
 
-  if (step === 'inicio') {
-    prayerLabel = 'Oração Inicial';
-    currentPrayer = PRAYERS.creio;
-    showBeads = false;
-  } else {
-    showBeads = true;
+  if (phase === 'intro') {
+    prayerLabel = INTRO_STEPS[introIndex].label;
+    currentPrayer = INTRO_STEPS[introIndex].text;
+  } else if (phase === 'decena') {
+    showingMystery = true;
     if (beadIndex === 0) {
       prayerLabel = 'Pai Nosso';
       currentPrayer = PRAYERS.paiNosso;
-    } else if (beadIndex === 11) {
+    } else if (beadIndex === BEADS_PER_DECADE - 1) {
       prayerLabel = 'Glória e Oração de Fátima';
       currentPrayer = `${PRAYERS.gloria}\n\n${PRAYERS.fatima}`;
     } else {
-      prayerLabel = `Ave Maria ${beadIndex}`;
+      prayerLabel = `Ave Maria ${beadIndex} de 10`;
       currentPrayer = PRAYERS.aveMaria;
     }
+  } else {
+    prayerLabel = 'Oração Final';
+    currentPrayer = PRAYERS.salveRainha;
   }
+
+  const isCompleted = phase === 'final';
+  const canGoBack = phase === 'intro' && introIndex === 0;
 
   return (
     <section className="page-content">
@@ -192,11 +242,28 @@ export default function Rosary() {
 
       <div className="card" style={{ marginBottom: '1rem', padding: '28px 32px', textAlign: 'center' }}>
         <div className="rosary-mystery">
-          <span className="mystery-label">{step === 'inicio' ? 'Oração Inicial' : 'Meditação'}</span>
-          <span className="mystery-name">{step === 'inicio' ? 'Credo' : mystery.decades[decadeIndex]}</span>
+          <span className="mystery-label">
+            {phase === 'intro' ? 'Oração Inicial' : phase === 'final' ? 'Oração Final' : 'Meditação'}
+          </span>
+          <span className="mystery-name">
+            {phase === 'intro' ? INTRO_STEPS[introIndex].label
+              : phase === 'final' ? 'Salve Rainha'
+              : `${decadeIndex + 1}º ${mysterySingular}: ${mystery.decades[decadeIndex]}`}
+          </span>
         </div>
 
-        <div className="circle-display">
+        <div
+          className="circle-display rosary-gauge"
+          role="button"
+          tabIndex={0}
+          onClick={nextBead}
+          onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextBead(); } }}
+          style={{ cursor: 'pointer', marginBottom: '14px' }}
+          aria-label={`Progresso do terço, ${pct}%. Clique para avançar a conta.`}
+          aria-valuenow={pct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <svg className="circle-svg" viewBox="0 0 100 100">
             <circle className="circle-bg" cx="50" cy="50" r="40" />
             <circle
@@ -207,30 +274,31 @@ export default function Rosary() {
               style={{ strokeDashoffset }}
             />
           </svg>
-          <div className="circle-text">{Math.round(progress * 100)}%</div>
+          <div className="circle-text">{pct}%</div>
         </div>
 
         <div style={{ marginBottom: '16px' }}>
           <h3 style={{ margin: '0 0 8px 0', color: 'var(--text)', fontFamily: 'var(--font-serif)' }}>{prayerLabel}</h3>
           <p style={{ whiteSpace: 'pre-line', lineHeight: 1.9, fontSize: '1.15rem', fontFamily: 'var(--font-serif)', color: 'var(--text)', margin: 0 }}>{currentPrayer}</p>
-          {step === 'decena' && (
+          {showingMystery && (
             <p style={{ fontWeight: 700, color: 'var(--text-secondary)', marginTop: '10px', fontSize: '0.9rem', fontFamily: 'var(--font-sans)' }}>
               Meditação: {mystery.decades[decadeIndex]}
             </p>
           )}
         </div>
 
-        {showBeads && (
+        {/* Contas da década em andamento */}
+        {phase === 'decena' && (
           <>
             <div className="beads" aria-label="Contas do terço">
               {Array.from({ length: 10 }).map((_, i) => (
                 <div
                   key={i}
-                  className={`bead ${i === beadIndex ? 'active' : ''} ${i > 0 && i <= beadIndex ? 'passed' : ''}`}
+                  className={`bead ${i + 1 === beadIndex ? 'active' : ''} ${i + 1 < beadIndex ? 'passed' : ''}`}
                   style={{
-                    background: i < beadIndex ? 'var(--card-secondary)' : i === beadIndex ? 'var(--accent-gradient)' : 'var(--card-bg)',
-                    color: i === beadIndex ? '#fff' : i < beadIndex ? 'var(--accent-start)' : 'var(--text)',
-                    borderColor: i === beadIndex ? 'var(--accent-end)' : 'var(--border)',
+                    background: i + 1 < beadIndex ? 'var(--card-secondary)' : i + 1 === beadIndex ? 'var(--accent-gradient)' : 'var(--card-bg)',
+                    color: i + 1 === beadIndex ? '#fff' : i + 1 < beadIndex ? 'var(--accent-start)' : 'var(--text)',
+                    borderColor: i + 1 === beadIndex ? 'var(--accent-end)' : 'var(--border)',
                   }}
                   aria-label={`Conta ${i + 1}`}
                 >
@@ -240,9 +308,9 @@ export default function Rosary() {
               <div
                 className="bead gloria"
                 style={{
-                  background: beadIndex >= 10 ? 'var(--accent-gradient)' : 'var(--card-bg)',
-                  color: beadIndex >= 10 ? '#fff' : 'var(--text)',
-                  borderColor: beadIndex >= 10 ? 'var(--accent-end)' : 'var(--border)',
+                  background: beadIndex === BEADS_PER_DECADE - 1 ? 'var(--accent-gradient)' : 'var(--card-bg)',
+                  color: beadIndex === BEADS_PER_DECADE - 1 ? '#fff' : 'var(--text)',
+                  borderColor: beadIndex === BEADS_PER_DECADE - 1 ? 'var(--accent-end)' : 'var(--border)',
                 }}
                 aria-label="Glória"
               >
@@ -253,40 +321,52 @@ export default function Rosary() {
             <div className="rosary-actions">
               <button
                 onClick={prevBead}
-                disabled={beadIndex === 0 && decadeIndex === 0}
+                disabled={canGoBack}
                 className="rosary-btn"
               >
-                <span>‹</span> Anterior
+                <span>‹</span> Voltar
               </button>
               <button
                 onClick={nextBead}
-                disabled={beadIndex >= 10 && decadeIndex >= 4}
+                disabled={isCompleted}
                 className="rosary-btn primary"
               >
-                Próxima <span>›</span>
-              </button>
-            </div>
-
-            <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '14px', flexWrap: 'wrap' }}>
-              <button
-                onClick={() => setStep((p) => (p === 'inicio' ? 'decena' : 'inicio'))}
-                disabled={step === 'decena' && decadeIndex >= 4 && beadIndex >= 10}
-                className="rosary-btn"
-              >
-                {step === 'inicio' ? 'Iniciar década' : 'Voltar ao início'}
+                Próxima Conta <span>›</span>
               </button>
               <button
-                onClick={() => {
-                  setStep('inicio');
-                  setDecadeIndex(0);
-                  setBeadIndex(0);
-                }}
+                onClick={restart}
                 className="rosary-btn"
               >
-                Reiniciar terço
+                Reiniciar
               </button>
             </div>
           </>
+        )}
+
+        {/* Controles também nas fases introdutória e final */}
+        {phase !== 'decena' && (
+          <div className="rosary-actions">
+            <button
+              onClick={prevBead}
+              disabled={canGoBack}
+              className="rosary-btn"
+            >
+              <span>‹</span> Voltar
+            </button>
+            <button
+              onClick={nextBead}
+              disabled={isCompleted}
+              className="rosary-btn primary"
+            >
+              {isCompleted ? 'Concluído' : 'Próxima Conta'} <span>›</span>
+            </button>
+            <button
+              onClick={restart}
+              className="rosary-btn"
+            >
+              Reiniciar
+            </button>
+          </div>
         )}
       </div>
 
@@ -313,7 +393,9 @@ export default function Rosary() {
       </div>
 
       <p className="rosary-note">
-        Mistério automático conforme o dia da semana. Use a tecla <b>Espaço</b> para avançar a conta.
+        {isCompleted
+          ? 'Terço concluído! Reze a Salve Rainha e reinicie quando quiser.'
+          : 'Mistério automático conforme o dia da semana. Use a tecla <b>Espaço</b> ou clique no anel para avançar a conta.'}
       </p>
     </section>
   );

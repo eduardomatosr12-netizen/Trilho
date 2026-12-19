@@ -373,6 +373,19 @@ export default function DailyLiturgy() {
     <section className="page-content">
       <div className="page-header">
         <div className="header-top">
+          <div className="title-block">
+            <h1 className="page-title">Liturgia do Dia</h1>
+            <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
+          </div>
+          <div className="font-row">
+            <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
+            <span className="font-size-value">
+              {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
+            </span>
+            <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+          </div>
+        </div>
+        <div className="date-bar">
           <div className="date-nav">
             <div className="date-capsule">
             <button
@@ -419,6 +432,7 @@ export default function DailyLiturgy() {
               </svg>
             </button>
           </div>
+          </div>
           {!isToday && (
             <button
               type="button"
@@ -429,27 +443,12 @@ export default function DailyLiturgy() {
               Hoje
             </button>
           )}
-        </div>
-        <div className="lit-day">
-          <span className="lit-date">{fullDate}</span>
-          <span className="lit-color-badge">
-            <span className="lit-color-dot" style={{ backgroundColor: currentInfo.hex }}></span>
-            {currentInfo.color} — {currentInfo.label}
-          </span>
-        </div>
-        <h1 className="page-title">Liturgia do Dia</h1>
-        </div>
-        <div className="header-row">
-          <div className="title-block">
-            <h1 className="page-title">Liturgia do Dia</h1>
-            <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
-          </div>
-          <div className="font-row">
-            <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
-            <span className="font-size-value">
-              {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
+          <div className="lit-day">
+            <span className="lit-date">{fullDate}</span>
+            <span className="lit-color-badge">
+              <span className="lit-color-dot" style={{ backgroundColor: currentInfo.hex }}></span>
+              {currentInfo.color} — {currentInfo.label}
             </span>
-            <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
           </div>
         </div>
       </div>

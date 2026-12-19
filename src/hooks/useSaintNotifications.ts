@@ -10,6 +10,7 @@
 
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { SAINT_QUOTES, type SaintQuote } from '@/data/frases-santos'
+import { updateCloudPreferences, PREFERENCES_EVENT, type CloudSettings } from '@/lib/cloudData'
 
 export type Frequency = '1x' | '2x'
 
@@ -72,6 +73,7 @@ export function useSaintNotifications() {
   const [permission, setPermission] = useState<NotificationPermission>('default')
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const tickingRef = useRef(false)
+  const skipCloudWriteRef = useRef(true)
 
   /* Carrega as configurações salvas no startup. */
   useEffect(() => {
@@ -89,6 +91,28 @@ export function useSaintNotifications() {
     }
   }, [])
 
+  useEffect(() => {
+    const handlePreferences = (event: Event) => {
+      const settings = (event as CustomEvent<CloudSettings>).detail || {}
+      const value = settings.saintNotifications
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return
+      const data = value as Record<string, unknown>
+      const next: SaintNotificationSettings = {
+        enabled: typeof data.enabled === 'boolean' ? data.enabled : DEFAULT_SETTINGS.enabled,
+        frequency: data.frequency === '2x' ? '2x' : '1x',
+        morningTime: typeof data.morningTime === 'string' ? data.morningTime : DEFAULT_SETTINGS.morningTime,
+        eveningTime: typeof data.eveningTime === 'string' ? data.eveningTime : DEFAULT_SETTINGS.eveningTime,
+        lastNotifiedSlots:
+          data.lastNotifiedSlots && typeof data.lastNotifiedSlots === 'object' && !Array.isArray(data.lastNotifiedSlots)
+            ? (data.lastNotifiedSlots as Record<string, boolean>)
+            : {},
+      }
+      setSettings((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next))
+    }
+    window.addEventListener(PREFERENCES_EVENT, handlePreferences)
+    return () => window.removeEventListener(PREFERENCES_EVENT, handlePreferences)
+  }, [])
+
   /* Salva sempre que as configurações mudam. */
   useEffect(() => {
     try {
@@ -96,6 +120,11 @@ export function useSaintNotifications() {
     } catch {
       // ignora erros de gravação
     }
+    if (skipCloudWriteRef.current) {
+      skipCloudWriteRef.current = false
+      return
+    }
+    void updateCloudPreferences({ saintNotifications: settings })
   }, [settings])
 
   /* Esconde o toast após alguns segundos. */

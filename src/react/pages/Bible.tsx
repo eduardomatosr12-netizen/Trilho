@@ -1,5 +1,14 @@
 import React, { useState, useCallback, useMemo, useEffect } from 'react'
 import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext'
+import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
+import {
+  getAllHighlights,
+  getChapterHighlights,
+  saveHighlight as saveHighlightCloud,
+  removeHighlight as removeHighlightCloud,
+  HIGHLIGHTS_EVENT,
+  type CloudHighlight,
+} from '@/lib/cloudData'
 
 /* ==========================================================================
    73 Livros da Bíblia Católica (46 AT + 27 NT) com contagem exata de capítulos
@@ -106,17 +115,6 @@ type ChapterData = {
   verses: Verse[]
 }
 
-type Highlight = {
-  id: number
-  book_id: string
-  chapter: number
-  verse_start: number
-  verse_end: number
-  color: string
-  created_at: string
-  updated_at: string
-}
-
 const CACHE_PREFIX = 'trilho_bible_'
 const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers'
 
@@ -188,6 +186,7 @@ const HIGHLIGHT_COLORS = [
 ]
 
 export default function Bible() {
+  const { user } = useSupabaseAuth()
   const [book, setBook] = useState<BibleBook>(() => {
     const joao = CATHOLIC_BOOKS.find((b) => b.id === 'joao')
     return joao || CATHOLIC_BOOKS[0]
@@ -203,7 +202,7 @@ export default function Bible() {
     }
   })
   const [chapterData, setChapterData] = useState<ChapterData | null>(null)
-  const [chapterHighlights, setChapterHighlights] = useState<Highlight[]>([])
+  const [chapterHighlights, setChapterHighlights] = useState<CloudHighlight[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
@@ -212,63 +211,60 @@ export default function Bible() {
   const [showPalette, setShowPalette] = useState(false)
   const [palettePosition, setPalettePosition] = useState({ x: 0, y: 0 })
 
-  const loadChapter = useCallback(async (b: BibleBook, ch: number) => {
-    setLoading(true)
-    setError(false)
-    setSelectedVerses([])
-    setShowPalette(false)
-
-    const cached = getCachedChapter(b.id, ch)
-    if (cached) {
-      setChapterData(cached)
-      setLoading(false)
-      // Carrega destaques do capítulo
+  const loadHighlights = useCallback(
+    async (b: BibleBook, ch: number) => {
       try {
-        // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-        const result = await window.catolicoAPI.getHighlights(b.id, ch)
-        if (result.success) {
-          setChapterHighlights(result.data || [])
-        }
+        const all = await getAllHighlights(user?.id ?? null)
+        setChapterHighlights(getChapterHighlights(all, b.id, ch))
       } catch {
         setChapterHighlights([])
       }
-      return
-    }
+    },
+    [user?.id]
+  )
 
-    try {
-      const data = await getChapterFromJson(b.id, ch)
-      if (data && data.verses.length > 0) {
-        setChapterData(data)
-        setCachedChapter(b.id, ch, data)
-        // Carrega destaques do capítulo
-        try {
-          // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-          const result = await window.catolicoAPI.getHighlights(b.id, ch)
-          if (result.success) {
-            setChapterHighlights(result.data || [])
-          }
-        } catch {
-          setChapterHighlights([])
-        }
-      } else {
-        throw new Error('Capítulo não encontrado no JSON local')
+  const loadChapter = useCallback(
+    async (b: BibleBook, ch: number) => {
+      setLoading(true)
+      setError(false)
+      setSelectedVerses([])
+      setShowPalette(false)
+
+      const cached = getCachedChapter(b.id, ch)
+      if (cached) {
+        setChapterData(cached)
+        setLoading(false)
+        await loadHighlights(b, ch)
+        return
       }
-    } catch {
-      setError(true)
-      setChapterData({
-        book_id: b.id,
-        chapter: ch,
-        verses: [
-          {
-            verse: 1,
-            text: `Texto de exemplo — ${b.name}, capítulo ${ch}.`,
-          },
-        ],
-      })
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+
+      try {
+        const data = await getChapterFromJson(b.id, ch)
+        if (data && data.verses.length > 0) {
+          setChapterData(data)
+          setCachedChapter(b.id, ch, data)
+          await loadHighlights(b, ch)
+        } else {
+          throw new Error('Capítulo não encontrado no JSON local')
+        }
+      } catch {
+        setError(true)
+        setChapterData({
+          book_id: b.id,
+          chapter: ch,
+          verses: [
+            {
+              verse: 1,
+              text: `Texto de exemplo — ${b.name}, capítulo ${ch}.`,
+            },
+          ],
+        })
+      } finally {
+        setLoading(false)
+      }
+    },
+    [loadHighlights]
+  )
 
   useEffect(() => {
     loadChapter(book, chapter)
@@ -290,9 +286,18 @@ export default function Bible() {
     }
   }, [])
 
+  useEffect(() => {
+    const onHighlightsChanged = (event: Event) => {
+      const rows = (event as CustomEvent<CloudHighlight[]>).detail || []
+      setChapterHighlights(getChapterHighlights(rows, book.id, chapter))
+    }
+    window.addEventListener(HIGHLIGHTS_EVENT, onHighlightsChanged)
+    return () => window.removeEventListener(HIGHLIGHTS_EVENT, onHighlightsChanged)
+  }, [book.id, chapter])
+
   /* Retorna a cor do destaque para um versículo, se houver */
   const getVerseHighlight = useCallback(
-    (verseNum: number): Highlight | undefined => {
+    (verseNum: number): CloudHighlight | undefined => {
       return chapterHighlights.find(
         (h) => verseNum >= h.verse_start && verseNum <= h.verse_end
       )
@@ -376,25 +381,16 @@ export default function Bible() {
     const verseStart = Math.min(...selectedVerses)
     const verseEnd = Math.max(...selectedVerses)
     try {
-      // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-      const result = await window.catolicoAPI.saveHighlight(
+      await saveHighlightCloud(
         book.id,
         chapter,
         verseStart,
         verseEnd,
-        color
+        color,
+        user?.id ?? null
       )
-      if (result.success) {
-        // Recarrega destaques do capítulo
-        try {
-          // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-          const res = await window.catolicoAPI.getHighlights(book.id, chapter)
-          if (res.success) {
-            setChapterHighlights(res.data || [])
-          }
-        } catch {}
-        clearSelection()
-      }
+      await loadHighlights(book, chapter)
+      clearSelection()
     } catch {
       // erro silencioso
     }
@@ -403,8 +399,7 @@ export default function Bible() {
   /* Remove um destaque existente */
   const removeHighlight = async (id: number) => {
     try {
-      // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-      await window.catolicoAPI.removeHighlight(id)
+      await removeHighlightCloud(id, user?.id ?? null)
       setChapterHighlights((prev) => prev.filter((h) => h.id !== id))
     } catch {
       // erro silencioso

@@ -16,6 +16,8 @@ const pages = [
   { key: 'rosary', label: 'Terço' },
   { key: 'confession', label: 'Confissão' },
   { key: 'profile', label: 'Perfil' },
+  { key: 'highlights', label: 'Meus Destaques' },
+  { key: 'backup', label: 'Backup e Recuperação' },
 ]
 
 export default function Sidebar({ activePage, onPageClick, theme, setTheme }: SidebarProps) {

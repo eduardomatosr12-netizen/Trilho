@@ -26,3 +26,4 @@ electron/dist/electron
 .turbo/
 .next/
 out/
+supabase/.temp/

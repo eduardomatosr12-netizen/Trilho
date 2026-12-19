@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { updateCloudPreferences, PREFERENCES_EVENT, type CloudSettings } from '@/lib/cloudData';
 
 interface Topic {
   id: string;
@@ -58,6 +59,7 @@ export default function Confession() {
   const [showAbsolution, setShowAbsolution] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState(1);
+  const skipCloudWriteRef = useRef(true);
 
   const px = 16 + (fontSize - 1) * 4;
 
@@ -80,6 +82,21 @@ export default function Confession() {
     }
   }, []);
 
+  useEffect(() => {
+    const handlePreferences = (event: Event) => {
+      const settings = (event as CustomEvent<CloudSettings>).detail || {};
+      const value = settings.confession;
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+      const next: Record<string, number[]> = {};
+      for (const [key, item] of Object.entries(value)) {
+        next[key] = Array.isArray(item) ? item : [];
+      }
+      setChecked((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+    };
+    window.addEventListener(PREFERENCES_EVENT, handlePreferences);
+    return () => window.removeEventListener(PREFERENCES_EVENT, handlePreferences);
+  }, []);
+
   // Persiste alterações no localStorage
   useEffect(() => {
     try {
@@ -87,6 +104,11 @@ export default function Confession() {
     } catch {
       // Ignora falha de armazenamento
     }
+    if (skipCloudWriteRef.current) {
+      skipCloudWriteRef.current = false;
+      return;
+    }
+    void updateCloudPreferences({ confession: checked });
   }, [checked]);
 
   const toggleItem = useCallback((topicId: string, itemIndex: number) => {

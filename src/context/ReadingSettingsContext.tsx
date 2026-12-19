@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useCallback, useEffect, useState } from 'react';
+import { updateCloudPreferences, PREFERENCES_EVENT, type CloudSettings } from '@/lib/cloudData';
 
 /* ============================================================================
    Fonte única de verdade para as preferências de leitura (tamanho da fonte
@@ -71,6 +72,7 @@ export function ReadingSettingsProvider({
     } catch {
       // ignore storage errors
     }
+    void updateCloudPreferences({ fontSize: value });
   }, []);
 
   const setLineSpacing = useCallback((value: LineSpacing) => {
@@ -80,6 +82,7 @@ export function ReadingSettingsProvider({
     } catch {
       // ignore storage errors
     }
+    void updateCloudPreferences({ lineSpacing: value });
   }, []);
 
   /* Sincroniza as preferências entre abas/ janelas do navegador. */
@@ -92,8 +95,31 @@ export function ReadingSettingsProvider({
         setLineSpacingState(e.newValue as LineSpacing);
       }
     };
+    const handlePreferences = (event: Event) => {
+      const settings = (event as CustomEvent<CloudSettings>).detail || {};
+      if (settings.fontSize === 'small' || settings.fontSize === 'medium' || settings.fontSize === 'large') {
+        setFontSizeState(settings.fontSize);
+        try {
+          localStorage.setItem(FONT_KEY, settings.fontSize);
+        } catch {
+          // ignore storage errors
+        }
+      }
+      if (settings.lineSpacing === 'compact' || settings.lineSpacing === 'comfortable') {
+        setLineSpacingState(settings.lineSpacing);
+        try {
+          localStorage.setItem(SPACING_KEY, settings.lineSpacing);
+        } catch {
+          // ignore storage errors
+        }
+      }
+    };
     window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    window.addEventListener(PREFERENCES_EVENT, handlePreferences);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener(PREFERENCES_EVENT, handlePreferences);
+    };
   }, []);
 
   const fontSizePx = FONT_SIZE_PX[fontSize];

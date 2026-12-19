@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { updateCloudPreferences, PREFERENCES_EVENT, type CloudSettings } from '@/lib/cloudData';
 
 type MysteryName = 'alegre' | 'doloroso' | 'glorioso' | 'luminoso';
 
@@ -102,13 +103,81 @@ const INTRO_COUNT = INTRO_STEPS.length; // 7
 const DECADES = 5; // 5
 const FINAL_POSITION = INTRO_COUNT + DECADES * BEADS_PER_DECADE; // 67
 
+type RosaryPhase = 'intro' | 'decena' | 'final';
+type RosaryProgress = {
+  mystery: MysteryName;
+  phase: RosaryPhase;
+  introIndex: number;
+  decadeIndex: number;
+  beadIndex: number;
+};
+
+const ROSARY_PROGRESS_KEY = 'trilho_rosary_progress';
+
+function sanitizeRosaryProgress(value: unknown): RosaryProgress | null {
+  if (!value || typeof value !== 'object') return null;
+  const data = value as Record<string, unknown>;
+  if (!['alegre', 'doloroso', 'glorioso', 'luminoso'].includes(String(data.mystery))) return null;
+  if (!['intro', 'decena', 'final'].includes(String(data.phase))) return null;
+  return {
+    mystery: data.mystery as MysteryName,
+    phase: data.phase as RosaryPhase,
+    introIndex: Math.max(0, Math.min(Number(data.introIndex) || 0, INTRO_STEPS.length - 1)),
+    decadeIndex: Math.max(0, Math.min(Number(data.decadeIndex) || 0, DECADES - 1)),
+    beadIndex: Math.max(0, Math.min(Number(data.beadIndex) || 0, BEADS_PER_DECADE - 1)),
+  };
+}
+
+function readRosaryProgress(): RosaryProgress | null {
+  try {
+    const raw = localStorage.getItem(ROSARY_PROGRESS_KEY);
+    return raw ? sanitizeRosaryProgress(JSON.parse(raw)) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function Rosary() {
-  const [mystery, setMystery] = useState<Mystery>(getMysteryOfTheDay());
+  const initialProgress = readRosaryProgress();
+  const [mystery, setMystery] = useState<Mystery>(
+    () => MYSTERIES.find((m) => m.key === initialProgress?.mystery) || getMysteryOfTheDay()
+  );
+  const skipCloudWriteRef = useRef(true);
   /* phase: 'intro' | 'decena' | 'final' */
-  const [phase, setPhase] = useState<'intro' | 'decena' | 'final'>('intro');
-  const [introIndex, setIntroIndex] = useState(0);
-  const [decadeIndex, setDecadeIndex] = useState(0);
-  const [beadIndex, setBeadIndex] = useState(0);
+  const [phase, setPhase] = useState<RosaryPhase>(initialProgress?.phase || 'intro');
+  const [introIndex, setIntroIndex] = useState(initialProgress?.introIndex || 0);
+  const [decadeIndex, setDecadeIndex] = useState(initialProgress?.decadeIndex || 0);
+  const [beadIndex, setBeadIndex] = useState(initialProgress?.beadIndex || 0);
+
+  useEffect(() => {
+    const progress: RosaryProgress = { mystery: mystery.key, phase, introIndex, decadeIndex, beadIndex };
+    try {
+      localStorage.setItem(ROSARY_PROGRESS_KEY, JSON.stringify(progress));
+    } catch {
+      // ignora falha de armazenamento
+    }
+    if (skipCloudWriteRef.current) {
+      skipCloudWriteRef.current = false;
+      return;
+    }
+    void updateCloudPreferences({ rosary: progress });
+  }, [mystery.key, phase, introIndex, decadeIndex, beadIndex]);
+
+  useEffect(() => {
+    const handlePreferences = (event: Event) => {
+      const settings = (event as CustomEvent<CloudSettings>).detail || {};
+      const progress = sanitizeRosaryProgress(settings.rosary);
+      if (!progress) return;
+      const nextMystery = MYSTERIES.find((m) => m.key === progress.mystery);
+      if (nextMystery) setMystery(nextMystery);
+      setPhase(progress.phase);
+      setIntroIndex(progress.introIndex);
+      setDecadeIndex(progress.decadeIndex);
+      setBeadIndex(progress.beadIndex);
+    };
+    window.addEventListener(PREFERENCES_EVENT, handlePreferences);
+    return () => window.removeEventListener(PREFERENCES_EVENT, handlePreferences);
+  }, []);
 
   const isTodayMystery = useMemo(() => {
     return mystery.key === getMysteryOfTheDay().key;

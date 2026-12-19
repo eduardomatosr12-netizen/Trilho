@@ -1,6 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useReadingSettings } from '@/context/ReadingSettingsContext';
+import { useSupabaseAuth } from '@/context/SupabaseAuthContext';
 import { useSaintNotifications } from '@/hooks/useSaintNotifications';
+import {
+  syncUserData,
+  updateCloudPreferences,
+  PREFERENCES_EVENT,
+  type CloudSettings,
+} from '@/lib/cloudData';
 
 /* Único texto bíblico disponível no aplicativo: o JSON local
    (src/data/biblia-catolica.json). As demais traduções (NVI, JFA,
@@ -21,11 +28,21 @@ const LINE_SPACING_OPTIONS = [
 ];
 
 const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers';
+const TRANSLATION_KEY = 'trilho_translation';
+const REMINDER_ENABLED_KEY = 'trilho_reminder_enabled';
+const REMINDER_TIME_KEY = 'trilho_reminder_time';
 
 export default function Profile() {
-  const [translation, setTranslation] = useState(TRANSLATIONS[0].value);
-  const { fontSize, lineSpacing, setFontSize, setLineSpacing } =
-    useReadingSettings();
+  const { user, configured, loading: authLoading, signIn, signUp, signOut, sendPasswordReset } =
+    useSupabaseAuth();
+  const [translation, setTranslation] = useState(() => {
+    try {
+      return localStorage.getItem(TRANSLATION_KEY) || TRANSLATIONS[0].value;
+    } catch {
+      return TRANSLATIONS[0].value;
+    }
+  });
+  const { fontSize, lineSpacing, setFontSize, setLineSpacing } = useReadingSettings();
 
   const saintNotifications = useSaintNotifications();
   const [showVerseNumbers, setShowVerseNumbers] = useState(() => {
@@ -35,15 +52,108 @@ export default function Profile() {
       return true;
     }
   });
-  const [reminderEnabled, setReminderEnabled] = useState(true);
-  const [reminderTime, setReminderTime] = useState('08:00');
+  const [reminderEnabled, setReminderEnabled] = useState(() => {
+    try {
+      return localStorage.getItem(REMINDER_ENABLED_KEY) !== '0';
+    } catch {
+      return true;
+    }
+  });
+  const [reminderTime, setReminderTime] = useState(() => {
+    try {
+      return localStorage.getItem(REMINDER_TIME_KEY) || '08:00';
+    } catch {
+      return '08:00';
+    }
+  });
+
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authMessage, setAuthMessage] = useState({ text: '', type: 'info' as 'info' | 'success' | 'error' });
+  const [authSubmitting, setAuthSubmitting] = useState(false);
+  const [cloudSyncing, setCloudSyncing] = useState(false);
+
+  useEffect(() => {
+    const handlePreferences = (event: Event) => {
+      const settings = (event as CustomEvent<CloudSettings>).detail || {};
+      if (typeof settings.translation === 'string') setTranslation(settings.translation);
+      if (typeof settings.showVerseNumbers === 'boolean') setShowVerseNumbers(settings.showVerseNumbers);
+      if (typeof settings.reminderEnabled === 'boolean') setReminderEnabled(settings.reminderEnabled);
+      if (typeof settings.reminderTime === 'string') setReminderTime(settings.reminderTime);
+    };
+    window.addEventListener(PREFERENCES_EVENT, handlePreferences);
+    return () => window.removeEventListener(PREFERENCES_EVENT, handlePreferences);
+  }, []);
+
+  const persistPreference = (key: string, value: string, patch: CloudSettings) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // ignore storage errors
+    }
+    void updateCloudPreferences(patch, user?.id ?? null);
+  };
 
   const changeVerseNumbers = (value: boolean) => {
     setShowVerseNumbers(value);
+    persistPreference(BIBLE_VERSE_NUMBERS_KEY, value ? '1' : '0', { showVerseNumbers: value });
+  };
+
+  const changeTranslation = (value: string) => {
+    setTranslation(value);
+    persistPreference(TRANSLATION_KEY, value, { translation: value });
+  };
+
+  const changeReminderEnabled = (value: boolean) => {
+    setReminderEnabled(value);
+    persistPreference(REMINDER_ENABLED_KEY, value ? '1' : '0', { reminderEnabled: value });
+  };
+
+  const changeReminderTime = (value: string) => {
+    setReminderTime(value);
+    persistPreference(REMINDER_TIME_KEY, value, { reminderTime: value });
+  };
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthMessage({ text: '', type: 'info' });
+    setAuthSubmitting(true);
     try {
-      localStorage.setItem(BIBLE_VERSE_NUMBERS_KEY, value ? '1' : '0');
+      const result = authMode === 'login'
+        ? await signIn(email, password)
+        : await signUp(email, password, email.split('@')[0]);
+      setAuthMessage({
+        text: result.success
+          ? authMode === 'login'
+            ? 'Conectado ao Supabase. Seus dados serão sincronizados.'
+            : 'Conta criada. Verifique seu e-mail se a confirmação estiver ativada.'
+          : result.message || 'Não foi possível concluir.',
+        type: result.success ? 'success' : 'error',
+      });
+      if (result.success) setPassword('');
+    } catch (err: any) {
+      setAuthMessage({ text: err?.message || 'Erro de autenticação.', type: 'error' });
+    } finally {
+      setAuthSubmitting(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    setAuthMessage({ text: 'Você saiu da conta na nuvem.', type: 'info' });
+  };
+
+  const handleSyncNow = async () => {
+    if (!user) return;
+    setCloudSyncing(true);
+    try {
+      await syncUserData(user.id);
+      setAuthMessage({ text: 'Sincronização concluída.', type: 'success' });
     } catch {
-      // ignore storage errors
+      setAuthMessage({ text: 'Falha na sincronização. Os dados locais foram mantidos.', type: 'error' });
+    } finally {
+      setCloudSyncing(false);
     }
   };
 
@@ -95,6 +205,117 @@ export default function Profile() {
         <p className="page-subtitle">
           Preferências de leitura e notificações do aplicativo.
         </p>
+      </div>
+
+      <div className="card" style={{ marginBottom: '32px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Conta na Nuvem</span>
+        </div>
+
+        {!configured ? (
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
+            Supabase não configurado neste build.
+          </p>
+        ) : authLoading ? (
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
+            Carregando sessão…
+          </p>
+        ) : user ? (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+              Conectado como <strong style={{ color: 'var(--text)' }}>{user.email || user.id}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => void handleSyncNow()}
+              disabled={cloudSyncing}
+              className="pill-btn"
+            >
+              {cloudSyncing ? 'Sincronizando…' : 'Sincronizar agora'}
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleSignOut()}
+              className="pill-btn"
+            >
+              Sair da conta
+            </button>
+            {authMessage.text && (
+              <span style={{ fontSize: '0.85rem', color: authMessage.type === 'error' ? '#c62828' : 'var(--text-secondary)' }}>
+                {authMessage.text}
+              </span>
+            )}
+          </div>
+        ) : (
+          <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '420px' }}>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button
+                type="button"
+                onClick={() => setAuthMode('login')}
+                className={`pill-btn ${authMode === 'login' ? 'active' : ''}`}
+              >
+                Entrar
+              </button>
+              <button
+                type="button"
+                onClick={() => setAuthMode('register')}
+                className={`pill-btn ${authMode === 'register' ? 'active' : ''}`}
+              >
+                Criar conta
+              </button>
+            </div>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Seu e-mail"
+              required
+              style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+            />
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Sua senha"
+              required
+              minLength={6}
+              style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+            />
+            <button
+              type="submit"
+              disabled={authSubmitting}
+              className="btn-primary"
+              style={{ alignSelf: 'flex-start' }}
+            >
+              {authSubmitting
+                ? 'Aguarde…'
+                : authMode === 'login'
+                  ? 'Entrar e sincronizar'
+                  : 'Criar conta e sincronizar'}
+            </button>
+            {authMode === 'login' && (
+              <button
+                type="button"
+                onClick={async () => {
+                  const result = await sendPasswordReset(email);
+                  setAuthMessage({
+                    text: result.success ? 'Link de redefinição enviado.' : result.message || 'Não foi possível enviar.',
+                    type: result.success ? 'success' : 'error',
+                  });
+                }}
+                disabled={!email}
+                style={{ alignSelf: 'flex-start', border: 'none', background: 'transparent', color: 'var(--accent-start)', cursor: 'pointer', fontSize: '0.85rem' }}
+              >
+                Esqueci minha senha
+              </button>
+            )}
+            {authMessage.text && (
+              <p style={{ margin: 0, fontSize: '0.85rem', color: authMessage.type === 'error' ? '#c62828' : 'var(--text-secondary)' }}>
+                {authMessage.text}
+              </p>
+            )}
+          </form>
+        )}
       </div>
 
       <div className="card" style={{ marginBottom: '32px' }}>
@@ -155,7 +376,7 @@ export default function Profile() {
           </label>
           <select
             value={translation}
-            onChange={(e) => setTranslation(e.target.value)}
+            onChange={(e) => changeTranslation(e.target.value)}
             style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
           >
             {TRANSLATIONS.map((t) => (
@@ -206,7 +427,7 @@ export default function Profile() {
           <input
             type="checkbox"
             checked={reminderEnabled}
-            onChange={() => setReminderEnabled((p) => !p)}
+            onChange={() => changeReminderEnabled(!reminderEnabled)}
             style={{ width: '20px', height: '20px', accentColor: 'var(--accent-start)' }}
           />
           <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar lembrete diário</label>
@@ -218,7 +439,7 @@ export default function Profile() {
           <input
             type="time"
             value={reminderTime}
-            onChange={(e) => setReminderTime(e.target.value)}
+            onChange={(e) => changeReminderTime(e.target.value)}
             disabled={!reminderEnabled}
             style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)' }}
           />

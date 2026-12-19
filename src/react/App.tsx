@@ -10,6 +10,14 @@ import Profile from '@/react/pages/Profile'
 import BackupRecovery from '@/react/pages/BackupRecovery'
 import Highlights from '@/react/pages/Highlights'
 import InitialRegistration from '@/react/pages/InitialRegistration'
+import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
+import {
+  flushQueue,
+  syncUserData,
+  updateCloudPreferences,
+  PREFERENCES_EVENT,
+  type CloudSettings,
+} from '@/lib/cloudData'
 
 type Page =
   | 'liturgy'
@@ -33,6 +41,7 @@ const pages: Record<string, React.ComponentType> = {
 }
 
 export default function App() {
+  const { user } = useSupabaseAuth()
   const [activePage, setActivePage] = useState<Page>('liturgy')
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('trilho_theme')
@@ -63,7 +72,26 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    const onOnline = () => setIsOnline(true)
+    const onPreferences = (event: Event) => {
+      const settings = (event as CustomEvent<CloudSettings>).detail || {}
+      if (settings.theme === 'light' || settings.theme === 'dark') {
+        setTheme(settings.theme)
+      }
+    }
+    window.addEventListener(PREFERENCES_EVENT, onPreferences)
+    return () => window.removeEventListener(PREFERENCES_EVENT, onPreferences)
+  }, [])
+
+  const changeTheme = (next: 'light' | 'dark') => {
+    setTheme(next)
+    void updateCloudPreferences({ theme: next }, user?.id ?? null)
+  }
+
+  useEffect(() => {
+    const onOnline = () => {
+      setIsOnline(true)
+      if (user?.id) void syncUserData(user.id)
+    }
     const onOffline = () => setIsOnline(false)
     window.addEventListener('online', onOnline)
     window.addEventListener('offline', onOffline)
@@ -71,14 +99,18 @@ export default function App() {
       window.removeEventListener('online', onOnline)
       window.removeEventListener('offline', onOffline)
     }
-  }, [])
+  }, [user?.id])
 
   useEffect(() => {
     let mounted = true
+    const api = (window as any).catolicoAPI
+    if (!api || typeof api.checkProfile !== 'function') {
+      setProfileInitialized(true)
+      return
+    }
     ;(async () => {
       try {
-        // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-        const initialized = await window.catolicoAPI.checkProfile()
+        const initialized = await api.checkProfile()
         if (mounted) {
           setProfileInitialized(!!initialized)
         }
@@ -93,11 +125,18 @@ export default function App() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!user?.id) return
+    void flushQueue(user.id)
+    void syncUserData(user.id)
+  }, [user?.id])
+
   /* Registro de atividade do usuário para auto-bloqueio por inatividade */
   const recordActivity = useCallback(async () => {
+    const api = (window as any).catolicoAPI
+    if (!api || typeof api.recordActivity !== 'function') return
     try {
-      // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-      await window.catolicoAPI.recordActivity()
+      await api.recordActivity()
     } catch {
       // falha silenciosa ao registrar atividade
     }
@@ -119,9 +158,10 @@ export default function App() {
   /* Polling de status de sessão (a cada 30 segundos) */
   useEffect(() => {
     const checkSession = async () => {
+      const api = (window as any).catolicoAPI
+      if (!api || typeof api.getSessionStatus !== 'function') return
       try {
-        // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-        const status = await window.catolicoAPI.getSessionStatus()
+        const status = await api.getSessionStatus()
         const wasLocked = sessionLocked
         setSessionStatus(status)
         const nowLocked = status.isLocked || status.isAppLocked
@@ -196,7 +236,7 @@ export default function App() {
         activePage={activePage}
         onPageClick={handlePageClick}
         theme={theme}
-        setTheme={setTheme}
+        setTheme={changeTheme}
         mobileOpen={mobileOpen}
         onToggleMobile={() => setMobileOpen((p) => !p)}
       />

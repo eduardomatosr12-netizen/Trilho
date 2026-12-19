@@ -1,15 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
-
-type Highlight = {
-  id: number
-  book_id: string
-  chapter: number
-  verse_start: number
-  verse_end: number
-  color: string
-  created_at: string
-  updated_at: string
-}
+import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
+import {
+  getAllHighlights,
+  removeHighlight as removeHighlightCloud,
+  HIGHLIGHTS_EVENT,
+  type CloudHighlight,
+} from '@/lib/cloudData'
 
 type BibleBook = {
   id: string
@@ -140,7 +136,8 @@ async function buildVerseIndex(): Promise<Map<string, Map<number, Map<number, st
 }
 
 export default function Highlights() {
-  const [highlights, setHighlights] = useState<Highlight[]>([])
+  const { user } = useSupabaseAuth()
+  const [highlights, setHighlights] = useState<CloudHighlight[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [verseIndex, setVerseIndex] = useState<
@@ -157,11 +154,10 @@ export default function Highlights() {
     async function init() {
       try {
         setLoading(true)
-        // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-        const result = await window.catolicoAPI.getAllHighlights()
+        const rows = await getAllHighlights(user?.id ?? null)
         if (mounted) {
-          setHighlights(result.success ? (result.data || []) : [])
-          setError(!result.success)
+          setHighlights(rows)
+          setError(false)
         }
       } catch {
         if (mounted) setError(true)
@@ -180,6 +176,14 @@ export default function Highlights() {
     return () => {
       mounted = false
     }
+  }, [user?.id])
+
+  useEffect(() => {
+    const onHighlightsChanged = (event: Event) => {
+      setHighlights((event as CustomEvent<CloudHighlight[]>).detail || [])
+    }
+    window.addEventListener(HIGHLIGHTS_EVENT, onHighlightsChanged)
+    return () => window.removeEventListener(HIGHLIGHTS_EVENT, onHighlightsChanged)
   }, [])
 
   const bookNames = useMemo(() => {
@@ -210,24 +214,19 @@ export default function Highlights() {
   const removeHighlight = async (id: number) => {
     if (!window.confirm('Remover este destaque?')) return
     try {
-      // @ts-ignore - catolicoAPI injetado pelo preload do Electron
-      const result = await window.catolicoAPI.removeHighlight(id)
-      if (result.success) {
-        setHighlights((prev) => prev.filter((h) => h.id !== id))
-      } else {
-        window.alert('Não foi possível remover o destaque.')
-      }
+      await removeHighlightCloud(id, user?.id ?? null)
+      setHighlights((prev) => prev.filter((h) => h.id !== id))
     } catch {
       window.alert('Erro ao remover destaque.')
     }
   }
 
-  const verseLabel = (h: Highlight) => {
+  const verseLabel = (h: CloudHighlight) => {
     if (h.verse_start === h.verse_end) return `v. ${h.verse_start}`
     return `vv. ${h.verse_start}–${h.verse_end}`
   }
 
-  const verseText = (h: Highlight): string => {
+  const verseText = (h: CloudHighlight): string => {
     return (
       verseIndex?.get(h.book_id)?.get(h.chapter)?.get(h.verse_start) ||
       (h.verse_start !== h.verse_end

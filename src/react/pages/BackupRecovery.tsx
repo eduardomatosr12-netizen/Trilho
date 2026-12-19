@@ -1,4 +1,14 @@
 import React, { useState, useEffect } from 'react'
+import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
+import {
+  readLocalHighlights,
+  getLocalPreferences,
+  listCloudBackups,
+  uploadCloudBackup,
+  downloadCloudBackup,
+  deleteCloudBackup,
+  type CloudBackup,
+} from '@/lib/cloudData'
 
 type BackupItem = {
   id: string
@@ -9,6 +19,7 @@ type BackupItem = {
 }
 
 export default function BackupRecovery() {
+  const { user } = useSupabaseAuth()
   const [backups, setBackups] = useState<BackupItem[]>([])
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState({ text: '', type: 'info' as 'info' | 'success' | 'error' })
@@ -21,10 +32,33 @@ export default function BackupRecovery() {
   const [showRecoveryKey, setShowRecoveryKey] = useState(false)
   const [recoveryKey, setRecoveryKey] = useState('')
   const [generatingRecovery, setGeneratingRecovery] = useState(false)
+  const [cloudBackups, setCloudBackups] = useState<CloudBackup[]>([])
+  const [cloudLabel, setCloudLabel] = useState('')
+  const [cloudLoading, setCloudLoading] = useState(false)
+  const [cloudWorking, setCloudWorking] = useState(false)
 
   useEffect(() => {
     loadBackups()
   }, [])
+
+  useEffect(() => {
+    if (!user?.id) {
+      setCloudBackups([])
+      return
+    }
+    void refreshCloudBackups(user.id)
+  }, [user?.id])
+
+  const refreshCloudBackups = async (userId: string) => {
+    setCloudLoading(true)
+    try {
+      setCloudBackups(await listCloudBackups(userId))
+    } catch {
+      setCloudBackups([])
+    } finally {
+      setCloudLoading(false)
+    }
+  }
 
   const loadBackups = async () => {
     try {
@@ -121,6 +155,56 @@ export default function BackupRecovery() {
     }
   }
 
+  const handleCreateCloudBackup = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!user) return
+    setCloudWorking(true)
+    try {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        highlights: readLocalHighlights(),
+        preferences: getLocalPreferences(),
+      }
+      await uploadCloudBackup(user.id, payload, cloudLabel || 'Backup na nuvem')
+      setCloudLabel('')
+      showMessage('Backup enviado para a nuvem.', 'success')
+      await refreshCloudBackups(user.id)
+    } catch (err: any) {
+      showMessage(err?.message || 'Erro ao enviar backup para a nuvem.', 'error')
+    } finally {
+      setCloudWorking(false)
+    }
+  }
+
+  const handleDownloadCloudBackup = async (backup: CloudBackup) => {
+    try {
+      const payload = await downloadCloudBackup(backup)
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = `${backup.label.replace(/[^a-z0-9-_]/gi, '_') || 'backup'}.json`
+      anchor.click()
+      URL.revokeObjectURL(url)
+    } catch (err: any) {
+      showMessage(err?.message || 'Erro ao baixar backup da nuvem.', 'error')
+    }
+  }
+
+  const handleDeleteCloudBackup = async (backup: CloudBackup) => {
+    if (!window.confirm('Excluir este backup da nuvem?')) return
+    setCloudWorking(true)
+    try {
+      await deleteCloudBackup(backup)
+      showMessage('Backup removido da nuvem.', 'success')
+      if (user) await refreshCloudBackups(user.id)
+    } catch (err: any) {
+      showMessage(err?.message || 'Erro ao excluir backup da nuvem.', 'error')
+    } finally {
+      setCloudWorking(false)
+    }
+  }
+
   const formatDate = (iso: string) => {
     try {
       return new Date(iso).toLocaleString('pt-BR')
@@ -159,6 +243,67 @@ export default function BackupRecovery() {
           {message.text}
         </div>
       )}
+
+      <div className="card" style={{ marginBottom: '32px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Backup na nuvem</span>
+        </div>
+        {!user ? (
+          <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
+            Entre na sua conta na página Perfil para enviar e baixar backups no Supabase.
+          </p>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <form onSubmit={handleCreateCloudBackup} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <input
+                type="text"
+                value={cloudLabel}
+                onChange={(e) => setCloudLabel(e.target.value)}
+                placeholder="Rótulo do backup"
+                style={{ flex: 1, minWidth: '220px', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+              />
+              <button
+                type="submit"
+                disabled={cloudWorking}
+                className="btn-primary"
+              >
+                {cloudWorking ? 'Enviando…' : 'Enviar para a nuvem'}
+              </button>
+            </form>
+            {cloudLoading ? (
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Carregando backups…</p>
+            ) : cloudBackups.length === 0 ? (
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Nenhum backup na nuvem.</p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {cloudBackups.map((backup) => (
+                  <div key={backup.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)' }}>
+                    <span style={{ fontSize: '0.9rem', color: 'var(--text)' }}>
+                      {backup.label} — {formatDate(backup.created_at)}
+                    </span>
+                    <span style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={() => void handleDownloadCloudBackup(backup)}
+                        className="pill-btn"
+                      >
+                        Baixar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleDeleteCloudBackup(backup)}
+                        className="pill-btn"
+                      >
+                        Excluir
+                      </button>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* Criar backup */}
       <div className="card" style={{ marginBottom: '32px' }}>

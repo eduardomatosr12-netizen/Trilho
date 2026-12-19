@@ -7,7 +7,6 @@ import Prayers from '@/react/pages/Prayers'
 import Rosary from '@/react/pages/Rosary'
 import Confession from '@/react/pages/Confession'
 import Profile from '@/react/pages/Profile'
-import BackupRecovery from '@/react/pages/BackupRecovery'
 import Highlights from '@/react/pages/Highlights'
 import InitialRegistration from '@/react/pages/InitialRegistration'
 import Notes from '@/react/pages/Notes'
@@ -27,7 +26,6 @@ type Page =
   | 'rosary'
   | 'confession'
   | 'profile'
-  | 'backup'
   | 'highlights'
   | 'notes'
 
@@ -38,7 +36,6 @@ const pages: Record<string, React.ComponentType> = {
   rosary: Rosary,
   confession: Confession,
   profile: Profile,
-  backup: BackupRecovery,
   highlights: Highlights,
   notes: Notes,
 }

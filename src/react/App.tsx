@@ -10,6 +10,7 @@ import Profile from '@/react/pages/Profile'
 import BackupRecovery from '@/react/pages/BackupRecovery'
 import Highlights from '@/react/pages/Highlights'
 import InitialRegistration from '@/react/pages/InitialRegistration'
+import Notes from '@/react/pages/Notes'
 import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
 import {
   flushQueue,

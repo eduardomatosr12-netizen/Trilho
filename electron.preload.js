@@ -31,6 +31,13 @@ contextBridge.exposeInMainWorld('catolicoAPI', {
   setProfile: (key, value) => ipcRenderer.invoke('catolico:setProfile', key, value),
   getAllProfile: () => ipcRenderer.invoke('catolico:getAllProfile'),
 
+  // Destaques bíblicos
+  getHighlights: (bookId, chapter) => ipcRenderer.invoke('catolico:getHighlights', bookId, chapter),
+  saveHighlight: (bookId, chapter, verseStart, verseEnd, color) => ipcRenderer.invoke('catolico:saveHighlight', bookId, chapter, verseStart, verseEnd, color),
+  removeHighlight: (id) => ipcRenderer.invoke('catolico:removeHighlight', id),
+  updateHighlightColor: (id, color) => ipcRenderer.invoke('catolico:updateHighlightColor', id, color),
+  getAllHighlights: () => ipcRenderer.invoke('catolico:getAllHighlights'),
+
   // Cadastro inicial / proteção de dados
   checkProfile: () => ipcRenderer.invoke('catolico:checkProfile'),
   createProfile: (name, password) => ipcRenderer.invoke('catolico:createProfile', { name, password }),

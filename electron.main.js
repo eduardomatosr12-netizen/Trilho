@@ -57,6 +57,17 @@ function createDatabase() {
     CREATE TABLE IF NOT EXISTS profile (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS bible_highlights (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      book_id TEXT NOT NULL,
+      chapter INTEGER NOT NULL,
+      verse_start INTEGER NOT NULL,
+      verse_end INTEGER NOT NULL,
+      color TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
     )
   `)
 
@@ -538,6 +549,12 @@ const REQUIRES_UNLOCK = new Set([
   'catolico:getProfile',
   'catolico:setProfile',
   'catolico:getAllProfile',
+  // Destaques bíblicos
+  'catolico:getHighlights',
+  'catolico:saveHighlight',
+  'catolico:removeHighlight',
+  'catolico:updateHighlightColor',
+  'catolico:getAllHighlights',
 ])
 
 // Canais sempre disponíveis (não requerem desbloqueio)
@@ -715,6 +732,63 @@ async function handlerImpl(channel, event, ...args) {
       // Nunca expõe o hash de senha nem o salt para o renderer
       const safeRows = rows.filter((r) => r.key !== 'password_hash')
       return { success: true, data: safeRows }
+    }
+
+    // Destaques bíblicos
+    case 'catolico:getHighlights': {
+      const [bookId, chapter] = args
+      if (!isValidString(bookId, 200)) throw new Error('Livro inválido.')
+      if (!isValidId(chapter)) throw new Error('Capítulo inválido.')
+      const rows = db.prepare(
+        "SELECT * FROM bible_highlights WHERE book_id = ? AND chapter = ? ORDER BY verse_start ASC"
+      ).all(bookId, chapter)
+      return { success: true, data: rows }
+    }
+    case 'catolico:saveHighlight': {
+      const [bookId, chapter, verseStart, verseEnd, color] = args
+      if (!isValidString(bookId, 200)) throw new Error('Livro inválido.')
+      if (!isValidId(chapter)) throw new Error('Capítulo inválido.')
+      if (!isValidId(verseStart)) throw new Error('Versículo inicial inválido.')
+      if (!isValidId(verseEnd)) throw new Error('Versículo final inválido.')
+      if (!isValidString(color, 50)) throw new Error('Cor inválida.')
+      if (verseEnd < verseStart) throw new Error('Versículo final deve ser >= inicial.')
+      const now = new Date().toISOString()
+      const existing = db.prepare(
+        "SELECT id FROM bible_highlights WHERE book_id = ? AND chapter = ? AND verse_start = ? AND verse_end = ?"
+      ).get(bookId, chapter, verseStart, verseEnd)
+      if (existing) {
+        db.prepare(
+          "UPDATE bible_highlights SET color = ?, updated_at = ? WHERE id = ?"
+        ).run(color, now, existing.id)
+        return { success: true, id: existing.id, updated: true }
+      }
+      const result = db.prepare(
+        "INSERT INTO bible_highlights (book_id, chapter, verse_start, verse_end, color, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+      ).run(bookId, chapter, verseStart, verseEnd, color, now, now)
+      return { success: true, id: result.lastInsertRowid, updated: false }
+    }
+    case 'catolico:removeHighlight': {
+      const [id] = args
+      if (!isValidId(id)) throw new Error('ID de destaque inválido.')
+      db.prepare("DELETE FROM bible_highlights WHERE id = ?").run(id)
+      return { success: true }
+    }
+    case 'catolico:updateHighlightColor': {
+      const [id, color] = args
+      if (!isValidId(id)) throw new Error('ID de destaque inválido.')
+      if (!isValidString(color, 50)) throw new Error('Cor inválida.')
+      const now = new Date().toISOString()
+      const result = db.prepare(
+        "UPDATE bible_highlights SET color = ?, updated_at = ? WHERE id = ?"
+      ).run(color, now, id)
+      if (result.changes === 0) throw new Error('Destaque não encontrado.')
+      return { success: true }
+    }
+    case 'catolico:getAllHighlights': {
+      const rows = db.prepare(
+        "SELECT * FROM bible_highlights ORDER BY book_id ASC, chapter ASC, verse_start ASC"
+      ).all()
+      return { success: true, data: rows }
     }
 
     default:

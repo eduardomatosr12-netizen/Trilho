@@ -245,6 +245,22 @@ export default function Profile() {
                 {authMessage.text}
               </span>
             )}
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              style={{
+                marginLeft: '8px',
+                padding: '6px 12px',
+                fontSize: '0.8rem',
+                borderRadius: 'var(--radius-xl)',
+                background: 'var(--accent-start)',
+                color: '#fff',
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              Mudar perfil
+            </button>
           </div>
         ) : (
           <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '420px' }}>

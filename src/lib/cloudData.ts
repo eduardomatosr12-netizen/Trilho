@@ -463,3 +463,214 @@ export async function deleteCloudBackup(backup: CloudBackup) {
   const { error: dbError } = await supabase.from('user_backups').delete().eq('id', backup.id)
   if (dbError) throw dbError
 }
+
+export type CloudNote = {
+  id: number
+  book_id: string | null
+  chapter: number | null
+  verse_start: number | null
+  verse_end: number | null
+  title: string
+  content: string
+  color: string
+  created_at: string
+  updated_at: string
+}
+
+const NOTES_KEY = 'trilho_notes'
+
+export function readLocalNotes(): CloudNote[] {
+  const rows = readJson<any[]>(NOTES_KEY, [])
+  return rows.map(normalizeNote).filter((n): n is CloudNote => n !== null)
+}
+
+export function writeLocalNotes(notes: CloudNote[]) {
+  const sorted = [...notes].sort((a, b) => {
+    const aDate = new Date(a.updated_at).getTime()
+    const bDate = new Date(b.updated_at).getTime()
+    return bDate - aDate
+  })
+  writeJson(NOTES_KEY, sorted)
+  window.dispatchEvent(new CustomEvent('trilho:notes-changed', { detail: sorted }))
+}
+
+function normalizeNote(value: any): CloudNote | null {
+  if (!value || typeof value.title !== 'string') return null
+  return {
+    id: Number(value.id),
+    book_id: value.book_id ?? null,
+    chapter: Number(value.chapter) ?? null,
+    verse_start: Number(value.verse_start) ?? null,
+    verse_end: Number(value.verse_end) ?? null,
+    title: value.title,
+    content: value.content || '',
+    color: typeof value.color === 'string' ? value.color : '#FFF9C4',
+    created_at: typeof value.created_at === 'string' ? value.created_at : new Date().toISOString(),
+    updated_at: typeof value.updated_at === 'string' ? value.updated_at : new Date().toISOString(),
+  }
+}
+
+type NoteQueueOp =
+  | { kind: 'note-save'; note: CloudNote }
+  | { kind: 'note-remove'; id: number }
+
+async function pushNotesNow(userId: string, notes: CloudNote[]) {
+  if (!supabase || notes.length === 0) return
+  const rows = notes.map((h) => ({
+    user_id: userId,
+    book_id: h.book_id,
+    chapter: h.chapter,
+    verse_start: h.verse_start,
+    verse_end: h.verse_end,
+    title: h.title,
+    content: h.content,
+    color: h.color,
+  }))
+  const { error } = await supabase
+    .from('user_notes')
+    .upsert(rows, { onConflict: 'user_id,book_id,chapter,verse_start,verse_end' })
+  if (error) throw error
+}
+
+async function pullNotes(userId: string): Promise<CloudNote[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase
+    .from('user_notes')
+    .select('id, book_id, chapter, verse_start, verse_end, title, content, color, created_at, updated_at')
+    .eq('user_id', userId)
+  if (error) throw error
+  return (data || [])
+    .map((row) => normalizeNote({ ...row, id: row.id }))
+    .filter((n): n is CloudNote => n !== null)
+}
+
+function readNoteQueue(): NoteQueueOp[] {
+  return readJson<NoteQueueOp[]>(QUEUE_KEY.replace('highlights', 'notes'), [])
+}
+
+function writeNoteQueue(ops: NoteQueueOp[]) {
+  const notesQueueKey = QUEUE_KEY.replace('highlights', 'notes')
+  writeJson(notesQueueKey, ops)
+}
+
+export async function flushNotesQueue(userId: string): Promise<number> {
+  const pending = readNoteQueue()
+  if (pending.length === 0 || !supabase || !isOnline()) return pending.length
+  const failed: NoteQueueOp[] = []
+  for (const op of pending) {
+    try {
+      if (op.kind === 'note-save') {
+        await pushNotesNow(userId, [op.note])
+      } else if (op.kind === 'note-remove') {
+        const { error } = await supabase
+          .from('user_notes')
+          .delete()
+          .eq('user_id', userId)
+          .eq('id', op.id)
+        if (error) throw error
+      }
+    } catch {
+      failed.push(op)
+    }
+  }
+  writeNoteQueue(failed)
+  return failed.length
+}
+
+export async function saveNote(
+  title: string,
+  content: string,
+  bookId: string | null,
+  chapter: number | null,
+  verseStart: number | null,
+  verseEnd: number | null,
+  color: string,
+  userId?: string | null
+) {
+  const existing = readLocalNotes()
+  const note: CloudNote = {
+    id: existing.reduce((max, n) => Math.max(max, n.id), 0) + 1,
+    book_id: bookId,
+    chapter,
+    verse_start: verseStart,
+    verse_end: verseEnd,
+    title,
+    content,
+    color,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  }
+  const api = electronApi()
+  const resolved = await resolveUserId(userId)
+
+  if (!resolved && api && typeof api.saveNote === 'function') {
+    // TODO: implement electron API saveNote if needed
+    const local = mergeNotes(existing, [note])
+    writeLocalNotes(local)
+    return note
+  }
+
+  const local = mergeNotes(existing, [note])
+  writeLocalNotes(local)
+
+  if (!resolved) return note
+
+  if (!isOnline()) {
+    const ops = readNoteQueue().filter((op) => !(op.kind === 'note-save' && op.note.id === note.id))
+    writeNoteQueue([...ops, { kind: 'note-save', note }])
+    return note
+  }
+
+  try {
+    await pushNotesNow(resolved, [note])
+  } catch {
+    const ops = readNoteQueue().filter((op) => !(op.kind === 'note-save' && op.note.id === note.id))
+    writeNoteQueue([...ops, { kind: 'note-save', note }])
+  }
+  return note
+}
+
+export async function removeNote(id: number, userId?: string | null) {
+  const resolved = await resolveUserId(userId)
+  const api = electronApi()
+
+  if (!resolved && api && typeof api.removeNote === 'function') {
+    const result = await api.removeNote(id)
+    if (!result?.success) throw new Error('Não foi possível remover a anotação.')
+  }
+
+  const local = readLocalNotes().filter((n) => n.id !== id)
+  writeLocalNotes(local)
+
+  if (!resolved) return
+
+  if (!isOnline()) {
+    const ops = readNoteQueue().filter((op) => !(op.kind === 'note-remove' && op.id === id))
+    writeNoteQueue([...ops, { kind: 'note-remove', id }])
+    return
+  }
+
+  try {
+    if (!supabase) return
+    const { error } = await supabase
+      .from('user_notes')
+      .delete()
+      .eq('user_id', resolved)
+      .eq('id', id)
+    if (error) throw error
+  } catch {
+    const ops = readNoteQueue().filter((op) => !(op.kind === 'note-remove' && op.id === id))
+    writeNoteQueue([...ops, { kind: 'note-remove', id }])
+  }
+}
+
+function mergeNotes(left: CloudNote[], right: CloudNote[]): CloudNote[] {
+  const byId = new Map<number, CloudNote>()
+  for (const note of [...left, ...right]) {
+    const current = byId.get(note.id)
+    if (!current || note.updated_at > current.updated_at) {
+      byId.set(note.id, note)
+    }
+  }
+  return Array.from(byId.values())
+}

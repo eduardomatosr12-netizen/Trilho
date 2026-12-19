@@ -28,6 +28,7 @@ type Page =
   | 'profile'
   | 'backup'
   | 'highlights'
+  | 'notes'
 
 const pages: Record<string, React.ComponentType> = {
   liturgy: DailyLiturgy,
@@ -38,6 +39,7 @@ const pages: Record<string, React.ComponentType> = {
   profile: Profile,
   backup: BackupRecovery,
   highlights: Highlights,
+  notes: Notes,
 }
 
 export default function App() {

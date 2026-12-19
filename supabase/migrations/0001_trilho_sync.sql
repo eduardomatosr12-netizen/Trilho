@@ -178,3 +178,35 @@ grant select, insert, update, delete on public.user_profiles to authenticated;
 grant select, insert, update, delete on public.user_preferences to authenticated;
 grant select, insert, update, delete on public.bible_highlights to authenticated;
 grant select, insert, update, delete on public.user_backups to authenticated;
+
+create table if not exists public.user_notes (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  title text not null default '',
+  content text not null default '',
+  book_id text,   -- null for free notes, or book ID for passage-linked notes
+  chapter integer,  -- null for free notes, or chapter number for passage-linked notes
+  verse_start integer,  -- null for free notes, or starting verse
+  verse_end integer,    -- null for free notes, or ending verse (if range)
+  color text not null default '#FFF9C4',  -- highlight color for display
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (user_id, book_id, chapter, verse_start, verse_end)
+);
+
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists user_notes_set_updated_at on public.user_notes;
+create trigger user_notes_set_updated_at
+before update on public.user_notes
+for each row execute function public.set_updated_at();
+
+grant select, insert, update, delete on public.user_notes to authenticated;

@@ -187,6 +187,7 @@ const HIGHLIGHT_COLORS = [
 
 export default function Bible() {
   const { user } = useSupabaseAuth()
+  const [showHighlights, setShowHighlights] = useState(false)
   const [book, setBook] = useState<BibleBook>(() => {
     const joao = CATHOLIC_BOOKS.find((b) => b.id === 'joao')
     return joao || CATHOLIC_BOOKS[0]
@@ -422,6 +423,24 @@ export default function Bible() {
               {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
             </span>
             <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+          </div>
+          <div className="highlights-btn">
+            <button
+              onClick={() => setShowHighlights(!showHighlights)}
+              style={{
+                marginLeft: '12px',
+                padding: '8px 14px',
+                fontSize: '0.85rem',
+                borderRadius: 'var(--radius-xl)',
+                border: '1px solid var(--border)',
+                background: 'var(--card-bg)',
+                color: 'var(--text)',
+                cursor: 'pointer',
+              }}
+            >
+              {showHighlights ? 'Ler menos' : 'Meus Destaques'}
+              <span style={{ marginLeft: '4px', fontSize: '0.7rem' }}>🔖</span>
+            </button>
           </div>
         </div>
       </div>
@@ -667,5 +686,64 @@ export default function Bible() {
         </div>
       )}
     </section>
+    {showHighlights && (
+      <div style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        background: 'rgba(0,0,0,0.5)',
+        zIndex: 1000,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}>
+        <div style={{
+          background: 'var(--card-bg)',
+          borderRadius: 'var(--radius-2xl)',
+          padding: '24px',
+          maxWidth: '90%',
+          maxHeight: '90%',
+          overflow: 'auto',
+          border: '1px solid var(--border)',
+        }}>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: '20px',
+          }}>
+            <h1 className="page-title" style={{ margin: 0, fontSize: '1.5rem' }}>Meus Destaques</h1>
+            <button
+              onClick={() => setShowHighlights(false)}
+              style={{
+                padding: '6px 12px',
+                fontSize: '0.9rem',
+                borderRadius: 'var(--radius-xl)',
+                border: '1px solid var(--border)',
+                background: 'transparent',
+                color: 'var(--text-secondary)',
+                cursor: 'pointer',
+                margin: 0,
+                float: 'right',
+              }}
+            >
+              Fechar
+            </button>
+          </div>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+            gap: '16px',
+            padding: '0 1rem 2rem',
+          }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center' }}>
+              Carregando destaques...
+            </p>
+          </div>
+        </div>
+      </div>
+    )}
   )
 }

@@ -99,6 +99,12 @@ export default function Profile() {
   const [showRecoveryKey, setShowRecoveryKey] = useState(false);
   const [recoveryKey, setRecoveryKey] = useState('');
   const [generatingRecovery, setGeneratingRecovery] = useState(false);
+  const [isExpandedContaNuvem, setIsExpandedContaNuvem] = useState(false);
+  const [isExpandedPreferenciasLeitura, setIsExpandedPreferenciasLeitura] = useState(false);
+  const [isExpandedTraduoBblica, setIsExpandedTraduoBblica] = useState(false);
+  const [isExpandedLembreteDiario, setIsExpandedLembreteDiario] = useState(false);
+  const [isExpandedBackup, setIsExpandedBackup] = useState(false);
+  const [isExpandedFrasesSantos, setIsExpandedFrasesSantos] = useState(false);
 
   useEffect(() => {
     const handlePreferences = (event: Event) => {
@@ -345,186 +351,220 @@ export default function Profile() {
         </p>
       </div>
 
-      <div className="card" style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Conta na Nuvem</span>
-        </div>
+      <div
+  onClick={() => setIsExpandedContaNuvem(!isExpandedContaNuvem)}
+  style={{ cursor: 'pointer' }}
+>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Conta na Nuvem</span>
+    <span style={{
+      transform: isExpandedContaNuvem ? 'rotate(180deg)' : 'rotate(0deg)',
+      transition: 'transform 0.3s ease',
+      display: 'inline-block',
+      fontSize: '0.8rem'
+    }}>▼</span>
+  </div>
 
-        {!configured ? (
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-            Supabase não configurado neste build.
-          </p>
-        ) : authLoading ? (
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-            Carregando sessão…
-          </p>
-        ) : user ? (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-              Conectado como <strong style={{ color: 'var(--text)' }}>{user.email || user.id}</strong>
+  {isExpandedContaNuvem && (
+    <div style={{ marginBottom: '32px' }}>
+      {!configured ? (
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
+          Supabase não configurado neste build.
+        </p>
+      ) : authLoading ? (
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
+          Carregando sessão…
+        </p>
+      ) : user ? (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+          <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+            Conectado como <strong style={{ color: 'var(--text)' }}>{user.email || user.id}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => void handleSyncNow()}
+            disabled={cloudSyncing}
+            className="pill-btn"
+          >
+            {cloudSyncing ? 'Sincronizando…' : 'Sincronizar agora'}
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleSignOut()}
+            className="pill-btn"
+          >
+            Sair da conta
+          </button>
+          {authMessage.text && (
+            <span style={{ fontSize: '0.85rem', color: authMessage.type === 'error' ? '#c62828' : 'var(--text-secondary)' }}>
+              {authMessage.text}
             </span>
+          )}
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            style={{
+              marginLeft: '8px',
+              padding: '6px 12px',
+              fontSize: '0.8rem',
+              borderRadius: 'var(--radius-xl)',
+              background: 'var(--accent-start)',
+              color: '#fff',
+              border: 'none',
+              cursor: 'pointer',
+            }}
+          >
+            Mudar perfil
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '420px' }}>
+          <div style={{ display: 'flex', gap: '8px' }}>
             <button
               type="button"
-              onClick={() => void handleSyncNow()}
-              disabled={cloudSyncing}
-              className="pill-btn"
+              onClick={() => setAuthMode('login')}
+              className={`pill-btn ${authMode === 'login' ? 'active' : ''}`}
             >
-              {cloudSyncing ? 'Sincronizando…' : 'Sincronizar agora'}
+              Entrar
             </button>
             <button
               type="button"
-              onClick={() => void handleSignOut()}
-              className="pill-btn"
+              onClick={() => setAuthMode('register')}
+              className={`pill-btn ${authMode === 'register' ? 'active' : ''}`}
             >
-              Sair da conta
+              Criar conta
             </button>
-            {authMessage.text && (
-              <span style={{ fontSize: '0.85rem', color: authMessage.type === 'error' ? '#c62828' : 'var(--text-secondary)' }}>
-                {authMessage.text}
-              </span>
-            )}
+          </div>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Seu e-mail"
+            required
+            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+          />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Sua senha"
+            required
+            minLength={6}
+            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+          />
+          <button
+            type="submit"
+            disabled={authSubmitting}
+            className="btn-primary"
+            style={{ alignSelf: 'flex-start' }}
+          >
+            {authSubmitting
+              ? 'Aguarde…'
+              : authMode === 'login'
+                ? 'Entrar e sincronizar'
+                : 'Criar conta e sincronizar'}
+          </button>
+          {authMode === 'login' && (
             <button
               type="button"
-              onClick={() => window.location.reload()}
-              style={{
-                marginLeft: '8px',
-                padding: '6px 12px',
-                fontSize: '0.8rem',
-                borderRadius: 'var(--radius-xl)',
-                background: 'var(--accent-start)',
-                color: '#fff',
-                border: 'none',
-                cursor: 'pointer',
+              onClick={async () => {
+                const result = await sendPasswordReset(email);
+                setAuthMessage({
+                  text: result.success ? 'Link de redefinição enviado.' : result.message || 'Não foi possível enviar.',
+                  type: result.success ? 'success' : 'error',
+                });
               }}
+            disabled={!email}
+            style={{ alignSelf: 'flex-start', border: 'none', background: 'transparent', color: 'var(--accent-start)', cursor: 'pointer', fontSize: '0.85rem' }}
             >
-              Mudar perfil
+              Esqueci minha senha
             </button>
-          </div>
-        ) : (
-          <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '420px' }}>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button
-                type="button"
-                onClick={() => setAuthMode('login')}
-                className={`pill-btn ${authMode === 'login' ? 'active' : ''}`}
-              >
-                Entrar
-              </button>
-              <button
-                type="button"
-                onClick={() => setAuthMode('register')}
-                className={`pill-btn ${authMode === 'register' ? 'active' : ''}`}
-              >
-                Criar conta
-              </button>
-            </div>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Seu e-mail"
-              required
-              style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
-            />
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Sua senha"
-              required
-              minLength={6}
-              style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
-            />
+          )}
+          {authMessage.text && (
+            <p style={{ margin: 0, fontSize: '0.85rem', color: authMessage.type === 'error' ? '#c62828' : 'var(--text-secondary)' }}>
+              {authMessage.text}
+            </p>
+          )}
+        </form>
+      )}
+    </div>
+  )}
+</div>
+
+      <div
+  onClick={() => setIsExpandedPreferenciasLeitura(!isExpandedPreferenciasLeitura)}
+  style={{ cursor: 'pointer' }}
+>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Preferências de Leitura</span>
+    <span style={{
+      transform: isExpandedPreferenciasLeitura ? 'rotate(180deg)' : 'rotate(0deg)',
+      transition: 'transform 0.3s ease',
+      display: 'inline-block',
+      fontSize: '0.8rem'
+    }}>▼</span>
+  </div>
+
+  {isExpandedPreferenciasLeitura && (
+    <div style={{ marginBottom: '32px' }}>
+      <div style={{ marginBottom: '16px' }}>
+        <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          Tamanho da fonte de leitura
+        </label>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          {FONT_SIZES.map((fs) => (
             <button
-              type="submit"
-              disabled={authSubmitting}
-              className="btn-primary"
-              style={{ alignSelf: 'flex-start' }}
+              key={fs.value}
+              onClick={() => setFontSize(fs.value)}
+              className={`pill-btn ${fontSize === fs.value ? 'active' : ''}`}
             >
-              {authSubmitting
-                ? 'Aguarde…'
-                : authMode === 'login'
-                  ? 'Entrar e sincronizar'
-                  : 'Criar conta e sincronizar'}
+              {fs.label}
             </button>
-            {authMode === 'login' && (
-              <button
-                type="button"
-                onClick={async () => {
-                  const result = await sendPasswordReset(email);
-                  setAuthMessage({
-                    text: result.success ? 'Link de redefinição enviado.' : result.message || 'Não foi possível enviar.',
-                    type: result.success ? 'success' : 'error',
-                  });
-                }}
-                disabled={!email}
-                style={{ alignSelf: 'flex-start', border: 'none', background: 'transparent', color: 'var(--accent-start)', cursor: 'pointer', fontSize: '0.85rem' }}
-              >
-                Esqueci minha senha
-              </button>
-            )}
-            {authMessage.text && (
-              <p style={{ margin: 0, fontSize: '0.85rem', color: authMessage.type === 'error' ? '#c62828' : 'var(--text-secondary)' }}>
-                {authMessage.text}
-              </p>
-            )}
-          </form>
-        )}
+          ))}
+        </div>
+        <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
+          Aplica-se à Bíblia e às orações.
+        </p>
       </div>
 
-      <div className="card" style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Preferências de Leitura</span>
+      <div style={{ marginBottom: '16px' }}>
+        <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          Espaçamento entre linhas
+        </label>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          {LINE_SPACING_OPTIONS.map((ls) => (
+            <button
+              key={ls.value}
+              onClick={() => setLineSpacing(ls.value)}
+              className={`pill-btn ${lineSpacing === ls.value ? 'active' : ''}`}
+            >
+              {ls.label}
+            </button>
+          ))}
         </div>
-
-        <div style={{ marginBottom: '16px' }}>
-          <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-            Tamanho da fonte de leitura
-          </label>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {FONT_SIZES.map((fs) => (
-              <button
-                key={fs.value}
-                onClick={() => setFontSize(fs.value)}
-                className={`pill-btn ${fontSize === fs.value ? 'active' : ''}`}
-              >
-                {fs.label}
-              </button>
-            ))}
-          </div>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
-            Aplica-se à Bíblia e às orações.
-          </p>
-        </div>
-
-        <div style={{ marginBottom: '16px' }}>
-          <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-            Espaçamento entre linhas
-          </label>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {LINE_SPACING_OPTIONS.map((ls) => (
-              <button
-                key={ls.value}
-                onClick={() => setLineSpacing(ls.value)}
-                className={`pill-btn ${lineSpacing === ls.value ? 'active' : ''}`}
-              >
-                {ls.label}
-              </button>
-            ))}
-          </div>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
-            Aplica-se à leitura da Bíblia Católica.
-          </p>
-        </div>
-
+        <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
+          Aplica-se à leitura da Bíblia Católica.
+        </p>
       </div>
 
-      <div className="card" style={{ marginBottom: '32px' }}>
+    </div>
+  )}
+</div>
+
+      <div style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Tradução Bíblica Preferida</span>
-        </div>
+    <span style={{
+      transform: isExpandedTraduoBblica ? 'rotate(180deg)' : 'rotate(0deg)',
+      transition: 'transform 0.3s ease',
+      display: 'inline-block',
+      fontSize: '0.8rem'
+    }}>▼</span>
+  </div>
 
-        <div style={{ marginBottom: '20px' }}>
+  {isExpandedTraduoBblica && (
+    <div style={{ marginBottom: '32px' }}>
+      <div style={{ marginBottom: '20px' }}>
           <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
             Tradução carregada no aplicativo
           </label>
@@ -571,233 +611,269 @@ export default function Profile() {
             onClick={() => changeVerseNumbers(!showVerseNumbers)}
           />
         </div>
-      </div>
+  )}
+</div>
 
-      <div className="card" style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Lembrete Diário de Oração</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-          <input
-            type="checkbox"
-            checked={reminderEnabled}
-            onChange={() => changeReminderEnabled(!reminderEnabled)}
-            style={{ width: '20px', height: '20px', accentColor: 'var(--accent-start)' }}
-          />
-          <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar lembrete diário</label>
-        </div>
-        <div style={{ marginLeft: '42px' }}>
-          <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-            Horário do lembrete
-          </label>
-          <input
-            type="time"
-            value={reminderTime}
-            onChange={(e) => changeReminderTime(e.target.value)}
-            disabled={!reminderEnabled}
-            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)' }}
-          />
-        </div>
+      <div
+  onClick={() => setIsExpandedLembreteDiario(!isExpandedLembreteDiario)}
+  style={{ cursor: 'pointer' }}
+>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Lembrete Diário de Oração</span>
+    <span style={{
+      transform: isExpandedLembreteDiario ? 'rotate(180deg)' : 'rotate(0deg)',
+      transition: 'transform 0.3s ease',
+      display: 'inline-block',
+      fontSize: '0.8rem'
+    }}>▼</span>
+  </div>
+
+  {isExpandedLembreteDiario && (
+    <div style={{ marginBottom: '32px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+        <input
+          type="checkbox"
+          checked={reminderEnabled}
+          onChange={() => changeReminderEnabled(!reminderEnabled)}
+          style={{ width: '20px', height: '20px', accentColor: 'var(--accent-start)' }}
+        />
+        <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar lembrete diário</label>
       </div>
+      <div style={{ marginLeft: '42px' }}>
+        <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+          Horário do lembrete
+        </label>
+        <input
+          type="time"
+          value={reminderTime}
+          onChange={(e) => changeReminderTime(e.target.value)}
+          disabled={!reminderEnabled}
+          style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)' }}
+        />
+      </div>
+    </div>
+  )}
+</div>
 
       {/* Backup e Recuperação */}
-      <div className="card" style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Backup e Recuperação</span>
-        </div>
+      <div
+  onClick={() => setIsExpandedBackup(!isExpandedBackup)}
+  style={{ cursor: 'pointer' }}
+>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Backup e Recuperação</span>
+    <span style={{
+      transform: isExpandedBackup ? 'rotate(180deg)' : 'rotate(0deg)',
+      transition: 'transform 0.3s ease',
+      display: 'inline-block',
+      fontSize: '0.8rem'
+    }}>▼</span>
+  </div>
 
-        {!user ? (
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
-            Entre na sua conta na página Perfil para acessar backups e recuperação de dados.
-          </p>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            {/* Criar backup local */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-                <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Criar backup</span>
-              </div>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-                O backup inclui todo o banco de dados local (leituras, orações, terço, confissão, perfil) e é criptografado com a sua senha. Só você poderá restaurar com esta senha.
-              </p>
-              <form onSubmit={handleCreateBackup} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    Senha para criptografar o backup
-                  </label>
-                  <input
-                    type="password"
-                    value={backupPassword}
-                    onChange={(e) => setBackupPassword(e.target.value)}
-                    placeholder="Sua senha"
-                    style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
-                  />
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '6px' }}>
-                    Sem esta senha, ninguém (incluindo você) poderá restaurar este backup.
-                  </p>
-                </div>
-                <div>
-                  <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    Rótulo (opcional)
-                  </label>
-                  <input
-                    type="text"
-                    value={backupLabel}
-                    onChange={(e) => setBackupLabel(e.target.value)}
-                    placeholder="Ex: Backup antes de atualização"
-                    style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={creating || !backupPassword}
-                  style={{ padding: '12px 24px', fontSize: '1rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: creating || !backupPassword ? 'not-allowed' : 'pointer' }}
-                >
-                  {creating ? 'Criando backup…' : 'Criar backup criptografado'}
-                </button>
-              </form>
+  {isExpandedBackup && (
+    <div style={{ marginBottom: '32px' }}>
+      {!user ? (
+        <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
+          Entre na sua conta na página Perfil para acessar backups e recuperação de dados.
+        </p>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          {/* Criar backup local */}
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Criar backup</span>
             </div>
-
-            {/* Backups salvos */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-                <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Backups salvos</span>
-              </div>
-              {backups.length === 0 ? (
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                  Nenhum backup criado ainda.
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
+              O backup inclui todo o banco de dados local (leituras, orações, terço, confissão, perfil) e é criptografado com a sua senha. Só você poderá restaurar com esta senha.
+            </p>
+            <form onSubmit={handleCreateBackup} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div>
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  Senha para criptografar o backup
+                </label>
+                <input
+                  type="password"
+                  value={backupPassword}
+                  onChange={(e) => setBackupPassword(e.target.value)}
+                  placeholder="Sua senha"
+                  style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
+                />
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '6px' }}>
+                  Sem esta senha, ninguém (incluindo você) poderá restaurar este backup.
                 </p>
-              ) : (
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
-                  <thead>
-                    <tr style={{ textAlign: 'left', color: 'var(--text-secondary)', marginBottom: '8px' }}>
-                      <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '40%' }}>Rótulo</th>
-                      <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '30%' }}>Data</th>
-                      <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '15%' }}>Tamanho</th>
-                      <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '15%' }}>Ação</th>
+              </div>
+              <div>
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  Rótulo (opcional)
+                </label>
+                <input
+                  type="text"
+                  value={backupLabel}
+                  onChange={(e) => setBackupLabel(e.target.value)}
+                  placeholder="Ex: Backup antes de atualização"
+                  style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={creating || !backupPassword}
+                style={{ padding: '12px 24px', fontSize: '1rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: creating || !backupPassword ? 'not-allowed' : 'pointer' }}
+              >
+                {creating ? 'Criando backup…' : 'Criar backup criptografado'}
+              </button>
+            </form>
+          </div>
+
+          {/* Backups salvos */}
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Backups salvos</span>
+            </div>
+            {backups.length === 0 ? (
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                Nenhum backup criado ainda.
+              </p>
+            ) : (
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
+                <thead>
+                  <tr style={{ textAlign: 'left', color: 'var(--text-secondary)', marginBottom: '8px' }}>
+                    <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '40%' }}>Rótulo</th>
+                    <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '30%' }}>Data</th>
+                    <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '15%' }}>Tamanho</th>
+                    <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '15%' }}>Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {backups.map((b) => (
+                    <tr key={b.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                      <td style={{ padding: '10px 0', color: 'var(--text)' }}>{b.label}</td>
+                      <td style={{ padding: '10px 0', color: 'var(--text-secondary)' }}>{formatDate(b.timestamp)}</td>
+                      <td style={{ padding: '10px 0', color: 'var(--text-secondary)' }}>{formatSize(b.size)}</td>
+                      <td style={{ padding: '10px 0' }}>
+                        <button
+                          onClick={() => handleDeleteBackup(b.id)}
+                          style={{ padding: '6px 12px', fontSize: '0.8rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer', marginRight: '6px' }}
+                        >
+                          Excluir
+                        </button>
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {backups.map((b) => (
-                      <tr key={b.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                        <td style={{ padding: '10px 0', color: 'var(--text)' }}>{b.label}</td>
-                        <td style={{ padding: '10px 0', color: 'var(--text-secondary)' }}>{formatDate(b.timestamp)}</td>
-                        <td style={{ padding: '10px 0', color: 'var(--text-secondary)' }}>{formatSize(b.size)}</td>
-                        <td style={{ padding: '10px 0' }}>
-                          <button
-                            onClick={() => handleDeleteBackup(b.id)}
-                            style={{ padding: '6px 12px', fontSize: '0.8rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer', marginRight: '6px' }}
-                          >
-                            Excluir
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
 
-            {/* Restaurar backup */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10x', marginBottom: '16px' }}>
-                <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Restaurar backup</span>
-              </div>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-                Ao restaurar, o banco de dados atual será substituído pelo backup selecionado. A integridade é validada antes da restauração.
-              </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    ID do backup
-                  </label>
-                  <select
-                    value={restoreBackupId}
-                    onChange={(e) => setRestoreBackupId(e.target.value)}
-                    style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
-                  >
-                    <option value="">Selecione um backup</option>
-                    {backups.map((b) => (
-                      <option key={b.id} value={b.id}>
-                        {b.label} — {formatDate(b.timestamp)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    Senha de descriptografia
-                  </label>
-                  <input
-                    type="password"
-                    value={restorePassword}
-                    onChange={(e) => setRestorePassword(e.target.value)}
-                    placeholder="Senha usada ao criar o backup"
-                    style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
-                  />
-                </div>
-                <button
-                  onClick={handleRestoreBackup}
-                  disabled={restoring || !restoreBackupId || !restorePassword}
-                  style={{ padding: '12px 24px', fontSize: '1rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: restoring || !restoreBackupId || !restorePassword ? 'not-allowed' : 'pointer' }}
-                >
-                  {restoring ? 'Restaurando…' : 'Restaurar backup selecionado'}
-                </button>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '10px' }}>
-                  ⚠️ Esta ação substitui todos os dados atuais. Não há como desfazer.
-                </p>
-              </div>
+          {/* Restaurar backup */}
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10x', marginBottom: '16px' }}>
+              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Restaurar backup</span>
             </div>
-
-            {/* Chave de recuperação */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-                <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Chave de recuperação</span>
-              </div>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-                Se esquecer sua senha, a chave de recuperação permite redefini-la e recuperar o acesso. Guarde-a em um local seguro, fora do aplicativo.
-              </p>
-              {showRecoveryKey ? (
-                <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: '20px', marginBottom: '16px' }}>
-                  <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700 }}>
-                    Sua chave de recuperação (guarde-a!)
-                  </div>
-                  <div style={{ fontFamily: 'monospace', fontSize: '1.1rem', letterSpacing: '2px', color: 'var(--accent-start)', marginBottom: '12px', wordBreak: 'break-all' }}>
-                    {recoveryKey}
-                  </div>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
-                    Sem a senha E sem esta chave, seus dados não poderão ser recuperados.
-                  </p>
-                </div>
-              ) : null}
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <button
-                  onClick={handleGenerateRecoveryKey}
-                  disabled={generatingRecovery}
-                  style={{ padding: '12px 24px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: generatingRecovery ? 'not-allowed' : 'pointer' }}
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
+              Ao restaurar, o banco de dados atual será substituído pelo backup selecionado. A integridade é validada antes da restauração.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div>
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  ID do backup
+                </label>
+                <select
+                  value={restoreBackupId}
+                  onChange={(e) => setRestoreBackupId(e.target.value)}
+                  style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
                 >
-                  {generatingRecovery ? 'Gerando…' : 'Gerar chave de recuperação'}
-                </button>
-                {showRecoveryKey && (
-                  <button
-                    onClick={() => setShowRecoveryKey(false)}
-                    style={{ padding: '12px 24px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer' }}
-                  >
-                    Ocultar
-                  </button>
-                )}
+                  <option value="">Selecione um backup</option>
+                  {backups.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.label} — {formatDate(b.timestamp)}
+                    </option>
+                  ))}
+                </select>
               </div>
+              <div>
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  Senha de descriptografia
+                </label>
+                <input
+                  type="password"
+                  value={restorePassword}
+                  onChange={(e) => setRestorePassword(e.target.value)}
+                  placeholder="Senha usada ao criar o backup"
+                  style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
+                />
+              </div>
+              <button
+                onClick={handleRestoreBackup}
+                disabled={restoring || !restoreBackupId || !restorePassword}
+                style={{ padding: '12px 24px', fontSize: '1rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: restoring || !restoreBackupId || !restorePassword ? 'not-allowed' : 'pointer' }}
+              >
+                {restoring ? 'Restaurando…' : 'Restaurar backup selecionado'}
+              </button>
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '10x' }}>
+                ⚠️ Esta ação substitui todos os dados atuais. Não há como desfazer.
+              </p>
             </div>
           </div>
-        )}
-      </div>
 
-      <div className="card" style={{ marginBottom: '32px' }}>
+          {/* Chave de recuperação */}
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Chave de recuperação</span>
+            </div>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
+              Se esquecer sua senha, a chave de recuperação permite redefini-la e recuperar o acesso. Guarde-a em um local seguro, fora do aplicativo.
+            </p>
+            {showRecoveryKey ? (
+              <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: '20px', marginBottom: '16px' }}>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700 }}>
+                  Sua chave de recuperação (guarde-a!)
+                </div>
+                <div style={{ fontFamily: 'monospace', fontSize: '1.1rem', letterSpacing: '2px', color: 'var(--accent-start)', marginBottom: '12px', wordBreak: 'break-all' }}>
+                  {recoveryKey}
+                </div>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
+                  Sem a senha E sem esta chave, seus dados não poderão ser recuperados.
+                </div>
+              </div>
+            ) : null}
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <button
+                onClick={handleGenerateRecoveryKey}
+                disabled={generatingRecovery}
+                style={{ padding: '12px 24px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: generatingRecovery ? 'not-allowed' : 'pointer' }}
+              >
+                {generatingRecovery ? 'Gerando…' : 'Gerar chave de recuperação'}
+              </button>
+              {showRecoveryKey && (
+                <button
+                  onClick={() => setShowRecoveryKey(false)}
+                  style={{ padding: '12px 24px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer' }}
+                >
+                  Ocultar
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )}
+</div>
+
+      <div style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Frases dos Santos (Notificações)</span>
-        </div>
+    <span style={{
+      transform: isExpandedFrasesSantos ? 'rotate(180deg)' : 'rotate(0deg)',
+      transition: 'transform 0.3s ease',
+      display: 'inline-block',
+      fontSize: '0.8rem'
+    }}>▼</span>
+  </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+  {isExpandedFrasesSantos && (
+    <div style={{ marginBottom: '32px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
           <input
             type="checkbox"
             checked={saintNotifications.settings.enabled}

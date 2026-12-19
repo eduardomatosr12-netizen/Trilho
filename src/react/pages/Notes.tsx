@@ -332,8 +332,8 @@ export default function Notes() {
           marginBottom: '24px',
         }}>
           <h3 style={{ marginTop: 0, marginBottom: '20px', fontSize: '1.2rem' }}>
-            {'{'}{'}'}{'}'}{'}'}{'}'}{'}' Nova Anotação {'{'}{'}'}{'}'}{'}'}{'}'}{'}'}
-          </h3>
+Nova Anotação
+</h3>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
               Título

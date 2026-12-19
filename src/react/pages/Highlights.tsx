@@ -460,7 +460,7 @@ export default function Highlights() {
               </div>
             </div>
           )
-        )}}
+        })}
       </div>
     </section>
   )

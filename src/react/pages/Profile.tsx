@@ -24,7 +24,7 @@ const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers';
 
 export default function Profile() {
   const [translation, setTranslation] = useState(TRANSLATIONS[0].value);
-  const { fontSize, lineSpacing, fontSizePx, setFontSize, setLineSpacing } =
+  const { fontSize, lineSpacing, setFontSize, setLineSpacing } =
     useReadingSettings();
 
   const saintNotifications = useSaintNotifications();
@@ -37,11 +37,6 @@ export default function Profile() {
   });
   const [reminderEnabled, setReminderEnabled] = useState(true);
   const [reminderTime, setReminderTime] = useState('08:00');
-  const [readingsHistory, setReadingsHistory] = useState<string[]>([
-    'João 1 - 17/12/2026',
-    'Salmos 23 - 16/12/2026',
-    'Mateus 5 - 15/12/2026',
-  ]);
 
   const changeVerseNumbers = (value: boolean) => {
     setShowVerseNumbers(value);
@@ -49,14 +44,6 @@ export default function Profile() {
       localStorage.setItem(BIBLE_VERSE_NUMBERS_KEY, value ? '1' : '0');
     } catch {
       // ignore storage errors
-    }
-  };
-
-  const addReading = () => {
-    const today = new Date().toLocaleDateString('pt-BR');
-    const entry = `Leitura do dia - ${today}`;
-    if (!readingsHistory.includes(entry)) {
-      setReadingsHistory([entry, ...readingsHistory].slice(0, 10));
     }
   };
 
@@ -106,7 +93,7 @@ export default function Profile() {
       <div className="page-header">
         <h1 className="page-title">Perfil do Usuário</h1>
         <p className="page-subtitle">
-          Preferências de leitura, lembretes e histórico do aplicativo.
+          Preferências de leitura e notificações do aplicativo.
         </p>
       </div>
 
@@ -178,7 +165,6 @@ export default function Profile() {
             ))}
           </select>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px', marginBottom: 0 }}>
-            Texto local carregado no aplicativo (src/data/biblia-catolica.json), com leitura 100% offline.
             Somente a tradução católica presente no projeto é exibida.
           </p>
         </div>
@@ -323,74 +309,6 @@ export default function Profile() {
         </button>
       </div>
 
-      <div className="card" style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Histórico de Leitura</span>
-        </div>
-        <button
-          onClick={addReading}
-          className="btn-secondary"
-          style={{ marginBottom: '14px' }}
-        >
-          Registrar leitura de hoje
-        </button>
-
-        <div style={{ display: readingsHistory.length === 0 ? 'none' : 'block' }}>
-          {readingsHistory.map((r, i) => (
-            <div
-              key={i}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '10px 0',
-                borderBottom: i < readingsHistory.length - 1 ? '1px solid var(--border)' : 'none',
-                fontSize: '0.95rem',
-              }}
-            >
-              <span>{r}</span>
-              <span style={{ fontSize: '0.8rem', color: 'var(--accent-start)', fontWeight: 700 }}>✓</span>
-            </div>
-          ))}
-          {readingsHistory.length === 0 && (
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>
-              Nenhuma leitura registrada ainda.
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Resumo</span>
-        </div>
-        <div className="summary-grid" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-          <div style={{ minWidth: '160px' }}>
-            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Fonte</p>
-            <p style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem' }}>{fontSizePx}px</p>
-          </div>
-          <div style={{ minWidth: '220px' }}>
-            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Tradução</p>
-            <p style={{ margin: 0, fontWeight: 700 }}>{TRANSLATIONS.find((t) => t.value === translation)?.label}</p>
-          </div>
-          <div style={{ minWidth: '180px' }}>
-            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Espaçamento</p>
-            <p style={{ margin: 0, fontWeight: 700 }}>{lineSpacing === 'compact' ? 'Compacto' : 'Confortável'}</p>
-          </div>
-          <div style={{ minWidth: '180px' }}>
-            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Versículos</p>
-            <p style={{ margin: 0, fontWeight: 700 }}>{showVerseNumbers ? 'Com números' : 'Sem números'}</p>
-          </div>
-          <div style={{ minWidth: '180px' }}>
-            <p style={{ margin: '0 0 6px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Lembrete</p>
-            <p style={{ margin: 0, fontWeight: 700 }}>{reminderEnabled ? `Ativo (${reminderTime})` : 'Inativo'}</p>
-          </div>
-        </div>
-      </div>
-
-      <p className="page-footer-note">
-        Suas preferências são salvas localmente no navegador.
-      </p>
     </section>
   );
 }

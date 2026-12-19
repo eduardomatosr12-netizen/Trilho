@@ -395,7 +395,7 @@ export default function Rosary() {
       <p className="rosary-note">
         {isCompleted
           ? 'Terço concluído! Reze a Salve Rainha e reinicie quando quiser.'
-          : 'Mistério automático conforme o dia da semana. Use a tecla <b>Espaço</b> ou clique no anel para avançar a conta.'}
+          : 'Mistério automático conforme o dia da semana. Use a tecla <strong>Espaço</strong> ou clique no anel para avançar a conta.'}
       </p>
     </section>
   );

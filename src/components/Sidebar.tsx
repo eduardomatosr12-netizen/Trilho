@@ -80,7 +80,6 @@ export default function Sidebar({ activePage, onPageClick, theme, setTheme, mobi
       <header className="mobile-header">
         <div className="mobile-brand">
           <span className="mobile-brand-name">Trilho</span>
-          <span className="mobile-brand-sub">Missal Moderno</span>
         </div>
         <button
           type="button"
@@ -106,7 +105,6 @@ export default function Sidebar({ activePage, onPageClick, theme, setTheme, mobi
         <div className="sidebar-inner">
           <div className="brand">
             <h2>Trilho</h2>
-            <p>Missal Moderno</p>
           </div>
 
           <NavList activePage={activePage} onPageClick={onPageClick} />
@@ -139,7 +137,6 @@ export default function Sidebar({ activePage, onPageClick, theme, setTheme, mobi
           </button>
           <div className="mobile-brand">
             <span className="mobile-brand-name">Trilho</span>
-            <span className="mobile-brand-sub">Missal Moderno</span>
           </div>
         </div>
 

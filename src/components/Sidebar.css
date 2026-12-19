@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Trilho — Design system "Missal Moderno" (Soft UI / Neumorfismo sutil)
+   Trilho — Design system (Soft UI / Neumorfismo sutil)
    ========================================================================== */
 
 /* --- Variáveis de tema: Modo Claro (Papel Quente / Dia) --- */
@@ -314,6 +314,51 @@ html, body, #root {
   color: var(--text-secondary);
 }
 
+/* --- Cabeçalho das views de leitura: título + controle de fonte na mesma linha --- */
+.header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .header-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Controles de fonte em linha horizontal, nunca empilhados verticalmente */
+.font-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+/* Botões de fonte circulares uniformes (w-9 h-9 rounded-full) */
+.font-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
 /* --- Botão primário (gradiente dourado) --- */
 .btn-primary {
   display: inline-flex;
@@ -433,19 +478,21 @@ html, body, #root {
 }
 
 .font-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  border-radius: 9999px;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
+  padding: 0;
   transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
   box-shadow: var(--shadow-inset);
 }
@@ -463,6 +510,7 @@ html, body, #root {
   color: var(--text-secondary);
   min-width: 48px;
   text-align: center;
+  white-space: nowrap;
 }
 
 /* --- Coluna de leitura (Liturgia, Bíblia, Orações) --- */
@@ -1492,11 +1540,6 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
     flex: 0 0 auto;
     width: 64px;
     min-width: 64px;
-  }
-  .font-row {
-    justify-content: flex-end;
-    margin-left: auto;
-    width: auto;
   }
   .testament-row .pill-btn {
     flex: 0 0 auto;

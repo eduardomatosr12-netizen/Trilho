@@ -189,9 +189,6 @@ export default function Confession() {
         <button onClick={increaseFont} className="font-btn">A+</button>
       </div>
 
-      <p className="page-footer-note">
-        Marque os itens que deseja lembrar ao falar com o padre. Este guia é uma ajuda pessoal e não substitui a confissão sacramental.
-      </p>
     </section>
   );
 }

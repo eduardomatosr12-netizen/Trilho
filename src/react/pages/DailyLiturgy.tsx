@@ -439,15 +439,19 @@ export default function DailyLiturgy() {
         </div>
         <h1 className="page-title">Liturgia do Dia</h1>
         </div>
-        <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
-      </div>
-
-      <div className="font-controls" style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '1rem' }}>
-        <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
-        <span className="font-size-value">
-          {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
-        </span>
-        <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+        <div className="header-row">
+          <div className="title-block">
+            <h1 className="page-title">Liturgia do Dia</h1>
+            <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
+          </div>
+          <div className="font-row">
+            <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
+            <span className="font-size-value">
+              {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
+            </span>
+            <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+          </div>
+        </div>
       </div>
 
       {error && (
@@ -513,11 +517,6 @@ export default function DailyLiturgy() {
         </div>
       </div>
 
-      {!loading && !error && (
-        <p className="page-footer-note">
-          Fonte: calendário litúrgico off-line (disponível sem conexão com a internet).
-        </p>
-      )}
     </section>
   );
 }

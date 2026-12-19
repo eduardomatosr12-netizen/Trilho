@@ -211,9 +211,7 @@ export default function Bible() {
         verses: [
           {
             verse: 1,
-            text: `Texto de exemplo — ${b.name}, capítulo ${ch}.
-
-Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique se o arquivo src/data/biblia-catolica.json está presente e contém este livro e capítulo.`,
+            text: `Texto de exemplo — ${b.name}, capítulo ${ch}.`,
           },
         ],
       });
@@ -269,19 +267,20 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
   return (
     <section className="page-content">
       <div className="page-header">
-        <h1 className="page-title">Bíblia Católica</h1>
-        <p className="page-subtitle">
-          73 livros (46 Antigo Testamento + 27 Novo Testamento) — leitura por capítulo e versículo. Offline.
-        </p>
-      </div>
-
-      <div className="bible-controls" style={{ marginBottom: '1rem' }}>
-        <div className="font-row">
-          <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
-          <span className="font-size-value">
-            {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
-          </span>
-          <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+        <div className="header-row">
+          <div className="title-block">
+            <h1 className="page-title">Bíblia Católica</h1>
+            <p className="page-subtitle">
+              73 livros (46 Antigo Testamento + 27 Novo Testamento) — leitura por capítulo e versículo.
+            </p>
+          </div>
+          <div className="font-row">
+            <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
+            <span className="font-size-value">
+              {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
+            </span>
+            <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+          </div>
         </div>
       </div>
 
@@ -361,7 +360,7 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
       {error && !chapterData && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
           <p style={{ margin: 0, fontSize: '0.95rem' }}>
-            Não foi possível carregar este capítulo do arquivo local da Bíblia.
+            Não foi possível carregar este capítulo.
           </p>
           <button
             onClick={() => loadChapter(book, chapter)}
@@ -405,9 +404,6 @@ Este capítulo não pôde ser carregado do arquivo local da Bíblia. Verifique s
         </div>
       )}
 
-      <p className="page-footer-note">
-        Fonte: arquivo local src/data/biblia-catolica.json (100% offline). Textos de exemplo usados como fallback.
-      </p>
     </section>
   );
 }

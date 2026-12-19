@@ -11,9 +11,18 @@ import {
   uploadCloudBackup,
   downloadCloudBackup,
   deleteCloudBackup,
+  PREFERENCES_EVENT,
   type CloudBackup,
-  type BackupItem,
+  type CloudSettings,
 } from '@/lib/cloudData';
+
+type BackupItem = {
+  id: string;
+  label: string;
+  timestamp: string;
+  type: string;
+  size: number;
+};
 
 /* Único texto bíblico disponível no aplicativo: o JSON local
    (src/data/biblia-catolica.json). As demais traduções (NVI, JFA,
@@ -266,6 +275,24 @@ export default function Profile() {
   const showMessage = (text: string, type: 'info' | 'success' | 'error') => {
     setMessage({ text, type })
     setTimeout(() => setMessage({ text: '', type: 'info' }), 6000)
+  }
+
+  const formatDate = (iso: string) => {
+    if (!iso) return '-'
+    try {
+      return new Date(iso).toLocaleString('pt-BR')
+    } catch {
+      return iso
+    }
+  }
+
+  const formatSize = (bytes: number) => {
+    if (!bytes) return '0 B'
+    const units = ['B', 'KB', 'MB', 'GB']
+    let v = bytes
+    let i = 0
+    while (v >= 1024 && i < units.length - 1) { v /= 1024; i++ }
+    return `${v.toFixed(v >= 10 || i === 0 ? 0 : 1)} ${units[i]}`
   }
 
   return (

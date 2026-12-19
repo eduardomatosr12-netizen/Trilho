@@ -17,7 +17,6 @@ const pages = [
   { key: 'rosary', label: 'Terço' },
   { key: 'confession', label: 'Confissão' },
   { key: 'profile', label: 'Perfil' },
-  { key: 'backup', label: 'Backup e Recuperação' },
   { key: 'highlights', label: 'Meus Destaques' },
 ]
 

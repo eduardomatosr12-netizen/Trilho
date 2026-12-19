@@ -56,6 +56,7 @@ const ABSOLUTION = `Deus, Pai de misericórdias, que reconciliou o mundo consigo
 export default function Confession() {
   const [checked, setChecked] = useState<Record<string, number[]>>({});
   const [showAbsolution, setShowAbsolution] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState(1);
 
   const px = 16 + (fontSize - 1) * 4;
@@ -111,6 +112,11 @@ export default function Confession() {
   const totalChecked = Object.values(checked).reduce((sum, arr) => sum + arr.length, 0);
   const totalItems = TOPICS.reduce((sum, t) => sum + t.items.length, 0);
 
+  const visibleTopics = useMemo(() => {
+    if (!activeCategory) return TOPICS;
+    return TOPICS.filter((t) => t.id === activeCategory);
+  }, [activeCategory]);
+
   const increaseFont = () => setFontSize((p) => Math.min(p + 1, 3));
   const decreaseFont = () => setFontSize((p) => Math.max(p - 1, 1));
 
@@ -131,16 +137,15 @@ export default function Confession() {
         {TOPICS.map((topic) => (
           <button
             key={topic.id}
-            className={`pill-btn ${topic.id === 'active-topic' ? 'active' : ''}`}
-            style={{ cursor: 'default' }}
-            onClick={() => {}}
+            className={`pill-btn ${activeCategory === topic.id ? 'active' : ''}`}
+            onClick={() => setActiveCategory(activeCategory === topic.id ? null : topic.id)}
           >
             {topic.title}
           </button>
         ))}
       </div>
 
-      {TOPICS.map((topic) => (
+      {visibleTopics.map((topic) => (
         <div key={topic.id} className="card" style={{ marginBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
             <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>{topic.title}</span>

@@ -143,32 +143,101 @@ export default function Prayers() {
   return (
     <section className="page-content">
       <div className="page-header">
-        <h1 className="page-title">Orações Católicas</h1>
-        <p className="page-subtitle">
-          Oração tradicional da Igreja para rezar em qualquer momento.
-        </p>
+        <div className="header-row">
+          <div className="title-block">
+            <h1 className="page-title">Orações Católicas</h1>
+            <p className="page-subtitle">
+              Oração tradicional da Igreja para rezar em qualquer momento.
+            </p>
+          </div>
+          <div className="font-row">
+            <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
+            <span className="font-size-value">
+              {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
+            </span>
+            <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+          </div>
+        </div>
       </div>
 
-      <div className="prayer-toolbar" style={{ marginBottom: '1rem' }}>
-        <div className="pill-grid" style={{ marginBottom: 0 }}>
-          {CATEGORIES.map((c) => (
-            <button
-              key={c}
-              className={`pill-btn ${category === c ? 'active' : ''}`}
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+      {/* Search bar: own full-width row, separated from category pills */}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          marginBottom: '1rem',
+        }}
+      >
+        <svg
+          className="search-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '14px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            width: '18px',
+            height: '18px',
+            color: 'var(--text-secondary)',
+            pointerEvents: 'none',
+          }}
+        >
+          <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2" fill="none" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
         <input
           type="text"
           placeholder="Buscar oração..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="prayer-search"
-          style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '200px' }}
+          style={{
+            width: '100%',
+            padding: '10px 14px 10px 44px',
+            fontSize: '0.95rem',
+            borderRadius: 'var(--radius-2xl)',
+            border: '1px solid var(--border)',
+            background: 'var(--card-bg)',
+            color: 'var(--text)',
+            boxSizing: 'border-box',
+          }}
         />
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch('')}
+            aria-label="Limpar busca"
+            style={{
+              position: 'absolute',
+              right: '12px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              background: 'transparent',
+              border: 'none',
+              color: 'var(--text-secondary)',
+              fontSize: '1.1rem',
+              lineHeight: 1,
+              cursor: 'pointer',
+              padding: '0 4px',
+            }}
+          >
+            ×
+          </button>
+        )}
+      </div>
+
+      {/* Category filter pills: separate flex container with clean spacing */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginBottom: '1.5rem' }}>
+        {CATEGORIES.map((c) => (
+          <button
+            key={c}
+            className={`pill-btn ${category === c ? 'active' : ''}`}
+            onClick={() => setCategory(c)}
+          >
+            {c}
+          </button>
+        ))}
       </div>
 
       {filtered.length === 0 ? (
@@ -196,12 +265,6 @@ export default function Prayers() {
           })}
         </div>
       )}
-
-      <div className="font-controls" style={{ marginTop: '1rem' }}>
-        <button onClick={decreaseFont} className="font-btn">A−</button>
-        <span className="font-size-value">{fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}</span>
-        <button onClick={increaseFont} className="font-btn">A+</button>
-      </div>
 
       <p className="page-footer-note">
         Total: {filtered.length} oração(ões)

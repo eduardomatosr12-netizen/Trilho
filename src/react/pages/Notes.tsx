@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react'
+﻿import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
 import {
   getAllNotes,
@@ -17,20 +17,20 @@ type BibleBook = {
 
 const CATHOLIC_BOOKS: BibleBook[] = [
   /* Antigo Testamento - 46 livros */
-  { id: 'genesis', name: 'Gênesis', testament: 'AT', chapters: 50 },
-  { id: 'exodo', name: 'Êxodo', testament: 'AT', chapters: 40 },
-  { id: 'levitico', name: 'Levítico', testament: 'AT', chapters: 27 },
-  { id: 'numeros', name: 'Números', testament: 'AT', chapters: 36 },
-  { id: 'deuteronomio', name: 'Deuteronômio', testament: 'AT', chapters: 34 },
-  { id: 'josue', name: 'Josué', testament: 'AT', chapters: 24 },
-  { id: 'juizes', name: 'Juízes', testament: 'AT', chapters: 21 },
+  { id: 'genesis', name: 'GÃªnesis', testament: 'AT', chapters: 50 },
+  { id: 'exodo', name: 'ÃŠxodo', testament: 'AT', chapters: 40 },
+  { id: 'levitico', name: 'LevÃ­tico', testament: 'AT', chapters: 27 },
+  { id: 'numeros', name: 'NÃºmeros', testament: 'AT', chapters: 36 },
+  { id: 'deuteronomio', name: 'DeuteronÃ´mio', testament: 'AT', chapters: 34 },
+  { id: 'josue', name: 'JosuÃ©', testament: 'AT', chapters: 24 },
+  { id: 'juizes', name: 'JuÃ­zes', testament: 'AT', chapters: 21 },
   { id: 'rute', name: 'Rute', testament: 'AT', chapters: 4 },
   { id: '1-samuel', name: '1 Samuel', testament: 'AT', chapters: 31 },
   { id: '2-samuel', name: '2 Samuel', testament: 'AT', chapters: 24 },
   { id: '1-reis', name: '1 Reis', testament: 'AT', chapters: 22 },
   { id: '2-reis', name: '2 Reis', testament: 'AT', chapters: 25 },
-  { id: '1-cronicas', name: '1 Crônicas', testament: 'AT', chapters: 29 },
-  { id: '2-cronicas', name: '2 Crônicas', testament: 'AT', chapters: 36 },
+  { id: '1-cronicas', name: '1 CrÃ´nicas', testament: 'AT', chapters: 29 },
+  { id: '2-cronicas', name: '2 CrÃ´nicas', testament: 'AT', chapters: 36 },
   { id: 'esdras', name: 'Esdras', testament: 'AT', chapters: 10 },
   { id: 'neemias', name: 'Neemias', testament: 'AT', chapters: 13 },
   { id: 'tobias', name: 'Tobias', testament: 'AT', chapters: 14 },
@@ -38,22 +38,22 @@ const CATHOLIC_BOOKS: BibleBook[] = [
   { id: 'ester', name: 'Ester', testament: 'AT', chapters: 10 },
   { id: '1-macabeus', name: '1 Macabeus', testament: 'AT', chapters: 16 },
   { id: '2-macabeus', name: '2 Macabeus', testament: 'AT', chapters: 15 },
-  { id: 'jo', name: 'Jó', testament: 'AT', chapters: 42 },
+  { id: 'jo', name: 'JÃ³', testament: 'AT', chapters: 42 },
   { id: 'salmos', name: 'Salmos', testament: 'AT', chapters: 150 },
-  { id: 'proverbios', name: 'Provérbios', testament: 'AT', chapters: 31 },
+  { id: 'proverbios', name: 'ProvÃ©rbios', testament: 'AT', chapters: 31 },
   { id: 'eclesiastes', name: 'Eclesiastes', testament: 'AT', chapters: 12 },
   { id: 'cantares', name: 'Cantares', testament: 'AT', chapters: 8 },
   { id: 'sabedoria', name: 'Sabedoria', testament: 'AT', chapters: 19 },
-  { id: 'eclesiastico', name: 'Eclesiástico', testament: 'AT', chapters: 51 },
-  { id: 'isaias', name: 'Isaías', testament: 'AT', chapters: 66 },
+  { id: 'eclesiastico', name: 'EclesiÃ¡stico', testament: 'AT', chapters: 51 },
+  { id: 'isaias', name: 'IsaÃ­as', testament: 'AT', chapters: 66 },
   { id: 'jeremias', name: 'Jeremias', testament: 'AT', chapters: 52 },
-  { id: 'lamentacoes', name: 'Lamentações', testament: 'AT', chapters: 5 },
+  { id: 'lamentacoes', name: 'LamentaÃ§Ãµes', testament: 'AT', chapters: 5 },
   { id: 'baruc', name: 'Baruc', testament: 'AT', chapters: 6 },
   { id: 'ezequiel', name: 'Ezequiel', testament: 'AT', chapters: 48 },
   { id: 'daniel', name: 'Daniel', testament: 'AT', chapters: 14 },
   { id: 'oseias', name: 'Oseias', testament: 'AT', chapters: 14 },
   { id: 'joel', name: 'Joel', testament: 'AT', chapters: 3 },
-  { id: 'amos', name: 'Amós', testament: 'AT', chapters: 9 },
+  { id: 'amos', name: 'AmÃ³s', testament: 'AT', chapters: 9 },
   { id: 'obadias', name: 'Obadias', testament: 'AT', chapters: 1 },
   { id: 'jonas', name: 'Jonas', testament: 'AT', chapters: 4 },
   { id: 'miqueias', name: 'Miqueias', testament: 'AT', chapters: 7 },
@@ -68,28 +68,28 @@ const CATHOLIC_BOOKS: BibleBook[] = [
   { id: 'mateus', name: 'Mateus', testament: 'NT', chapters: 28 },
   { id: 'marcos', name: 'Marcos', testament: 'NT', chapters: 16 },
   { id: 'lucas', name: 'Lucas', testament: 'NT', chapters: 24 },
-  { id: 'joao', name: 'João', testament: 'NT', chapters: 21 },
-  { id: 'atos', name: 'Atos dos Apóstolos', testament: 'NT', chapters: 28 },
+  { id: 'joao', name: 'JoÃ£o', testament: 'NT', chapters: 21 },
+  { id: 'atos', name: 'Atos dos ApÃ³stolos', testament: 'NT', chapters: 28 },
   { id: 'romanos', name: 'Romanos', testament: 'NT', chapters: 16 },
-  { id: '1-corintios', name: '1 Coríntios', testament: 'NT', chapters: 16 },
-  { id: '2-corintios', name: '2 Coríntios', testament: 'NT', chapters: 13 },
-  { id: 'galatas', name: 'Gálatas', testament: 'NT', chapters: 6 },
-  { id: 'efesios', name: 'Efésios', testament: 'NT', chapters: 6 },
+  { id: '1-corintios', name: '1 CorÃ­ntios', testament: 'NT', chapters: 16 },
+  { id: '2-corintios', name: '2 CorÃ­ntios', testament: 'NT', chapters: 13 },
+  { id: 'galatas', name: 'GÃ¡latas', testament: 'NT', chapters: 6 },
+  { id: 'efesios', name: 'EfÃ©sios', testament: 'NT', chapters: 6 },
   { id: 'filipenses', name: 'Filipenses', testament: 'NT', chapters: 4 },
   { id: 'colossenses', name: 'Colossenses', testament: 'NT', chapters: 4 },
   { id: '1-tessalonicenses', name: '1 Tessalonicenses', testament: 'NT', chapters: 5 },
   { id: '2-tessalonicenses', name: '2 Tessalonicenses', testament: 'NT', chapters: 3 },
-  { id: '1-timoteo', name: '1 Timóteo', testament: 'NT', chapters: 6 },
-  { id: '2-timoteo', name: '2 Timóteo', testament: 'NT', chapters: 4 },
+  { id: '1-timoteo', name: '1 TimÃ³teo', testament: 'NT', chapters: 6 },
+  { id: '2-timoteo', name: '2 TimÃ³teo', testament: 'NT', chapters: 4 },
   { id: 'tito', name: 'Tito', testament: 'NT', chapters: 3 },
   { id: 'filemon', name: 'Filemom', testament: 'NT', chapters: 1 },
   { id: 'hebreus', name: 'Hebreus', testament: 'NT', chapters: 13 },
   { id: 'tiago', name: 'Tiago', testament: 'NT', chapters: 5 },
   { id: '1-pedro', name: '1 Pedro', testament: 'NT', chapters: 5 },
   { id: '2-pedro', name: '2 Pedro', testament: 'NT', chapters: 3 },
-  { id: '1-joao', name: '1 João', testament: 'NT', chapters: 5 },
-  { id: '2-joao', name: '2 João', testament: 'NT', chapters: 1 },
-  { id: '3-joao', name: '3 João', testament: 'NT', chapters: 1 },
+  { id: '1-joao', name: '1 JoÃ£o', testament: 'NT', chapters: 5 },
+  { id: '2-joao', name: '2 JoÃ£o', testament: 'NT', chapters: 1 },
+  { id: '3-joao', name: '3 JoÃ£o', testament: 'NT', chapters: 1 },
   { id: 'judas', name: 'Judas', testament: 'NT', chapters: 1 },
   { id: 'apocalipse', name: 'Apocalipse', testament: 'NT', chapters: 22 },
 ]
@@ -231,12 +231,12 @@ export default function Notes() {
   }
 
   const handleRemoveNote = async (id: number) => {
-    if (!window.confirm('Remover esta anotação?')) return
+    if (!window.confirm('Remover esta anotaÃ§Ã£o?')) return
     try {
       await removeNoteCloud(id, user?.id ?? null)
       setNotes((prev) => prev.filter((n) => n.id !== id))
     } catch {
-      window.alert('Erro ao remover anotação.')
+      window.alert('Erro ao remover anotaÃ§Ã£o.')
     }
   }
 
@@ -246,15 +246,15 @@ export default function Notes() {
         <div className="page-header">
           <div className="header-row">
             <div className="title-block">
-              <h1 className="page-title">Minhas Anotações</h1>
+              <h1 className="page-title">Minhas AnotaÃ§Ãµes</h1>
               <p className="page-subtitle">
-                Suas anotações livres e vinculadas às passagens bíblicas.
+                Suas anotaÃ§Ãµes livres e vinculadas Ã s passagens bÃ­blicas.
               </p>
             </div>
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem 0', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-          Carregando anotações…
+          Carregando anotaÃ§Ãµesâ€¦
         </div>
       </section>
     )
@@ -266,8 +266,8 @@ export default function Notes() {
         <div className="page-header">
           <div className="header-row">
             <div className="title-block">
-              <h1 className="page-title">Minhas Anotações</h1>
-              <p className="page-subtitle">Não foi possível carregar as anotações.</p>
+              <h1 className="page-title">Minhas AnotaÃ§Ãµes</h1>
+              <p className="page-subtitle">NÃ£o foi possÃ­vel carregar as anotaÃ§Ãµes.</p>
             </div>
           </div>
         </div>
@@ -295,9 +295,9 @@ export default function Notes() {
       <div className="page-header">
         <div className="header-row">
           <div className="title-block">
-            <h1 className="page-title">Minhas Anotações</h1>
+            <h1 className="page-title">Minhas AnotaÃ§Ãµes</h1>
             <p className="page-subtitle">
-              {notes.length} anotação{notes.length !== 1 ? 's' : ''} salva(s). Toque em um item para mais opções.
+              {notes.length} anotaÃ§Ã£o{notes.length !== 1 ? 's' : ''} salva(s). Toque em um item para mais opÃ§Ãµes.
             </p>
           </div>
         </div>
@@ -318,7 +318,7 @@ export default function Notes() {
             cursor: 'pointer',
           }}
         >
-          + Nova anotação
+          + Nova anotaÃ§Ã£o
         </button>
       </div>
 
@@ -332,11 +332,11 @@ export default function Notes() {
           marginBottom: '24px',
         }}>
           <h3 style={{ marginTop: 0, marginBottom: '20px', fontSize: '1.2rem' }}>
-Nova Anotação
+Nova AnotaÃ§Ã£o
 </h3>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
-              Título
+              TÃ­tulo
             </label>
             <input
               value={newNote.title}
@@ -358,7 +358,7 @@ Nova Anotação
           </div>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
-              Conteúdo
+              ConteÃºdo
             </label>
             <textarea
               value={newNote.content}
@@ -381,7 +381,7 @@ Nova Anotação
           </div>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
-              Vincular à passagem
+              Vincular Ã  passagem
             </label>
             <select
               value={newNote.bookId || ''}
@@ -397,7 +397,7 @@ Nova Anotação
                 marginBottom: '8px',
               }}
             >
-              <option value="">Nenhum (anotação livre)</option>
+              <option value="">Nenhum (anotaÃ§Ã£o livre)</option>
               {CATHOLIC_BOOKS.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
@@ -406,14 +406,14 @@ Nova Anotação
             </select>
             {newNote.bookId && (
               <div style={{ marginTop: '8px', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                Capítulo <input
+                CapÃ­tulo <input
                   type="number"
                   value={newNote.chapter ?? ''}
                   onChange={(e) =>
                     setNewNote((prev) => ({ ...prev, chapter: e.target.value ? Number(e.target.value) : null }))
                   }
                   style={{ width: '50px', marginLeft: '8px' }}
-                /> Versículo <input
+                /> VersÃ­culo <input
                   type="number"
                   value={newNote.verseStart ?? ''}
                   onChange={(e) =>
@@ -484,12 +484,11 @@ Nova Anotação
             <div
               key={n.id}
               style={{
-                borderLeft: `4px ${n.color}`,
+                borderLeft: `4px solid ${n.color}`,
                 background: n.color + '1a',
                 padding: '16px 20px',
                 borderRadius: 'var(--radius-xl)',
                 border: '1px solid var(--border)',
-                cursor: 'pointer',
                 transition: 'transform 0.15s ease, box-shadow 0.15s ease',
                 display: 'flex',
                 flexDirection: 'column',
@@ -504,7 +503,7 @@ Nova Anotação
                 e.currentTarget.style.boxShadow = 'none'
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '8px' }}>
                 <span
                   style={{
                     fontSize: '0.75rem',
@@ -521,172 +520,142 @@ Nova Anotação
                   {COLOR_LABEL[n.color] || n.color}
                 </span>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  {bookName} {testament === 'NT' ? '· NT' : '· AT'}
+                  {bookName} {testament === 'NT' ? '· NT' : testament === 'AT' ? '· AT' : ''}
                 </span>
               </div>
-              <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text)', marginBottom: '4px' }}>
+
+              <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text)' }}>
                 {n.title}
               </div>
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
-                {editingNote === n.id ? (
-                  <div style={{ marginTop: '8px' }}>
-                    <input
-                      value={editedNote.title}
-                      onChange={(e) =>
-                        setEditedNote((prev) => ({ ...prev, title: e.target.value }))
-                      }
-                      style={{
-                        padding: '6px 10px',
-                        fontSize: '0.9rem',
-                        borderRadius: 'var(--radius-sm)',
-                        border: '1px solid var(--border)',
-                        background: 'var(--card-bg)',
-                        color: 'var(--text)',
-                        minWidth: '180px',
-                      }}
-                    />
-                    <textarea
-                      value={editedNote.content}
-                      onChange={(e) => setEditedNote({ ...editedNote, content: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '8px 10px',
-                        fontSize: '0.9rem',
-                        borderRadius: 'var(--radius-sm)',
-                        border: '1px solid var(--border)',
-                        background: 'var(--card-bg)',
-                        color: 'var(--text)',
-                        height: '60px',
-                        resize: 'vertical',
-                        marginTop: '4px',
-                      }}
-                    />
-                    <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                      <button
-                        onClick={() => setEditingNote(null)}
-                        style={{
-                          padding: '4px 10px',
-                          fontSize: '0.8rem',
-                          borderRadius: 'var(--radius-xl)',
-                          background: 'transparent',
-                          color: 'var(--text-secondary)',
-                          border: '1px solid var(--border)',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        Cancelar
-                      </button>
-                      <button
-                        onClick={() => {
-                          saveNote(
-                            editedNote.title,
-                            editedNote.content,
-                            editedNote.bookId,
-                            editedNote.chapter,
-                            editedNote.verseStart,
-                            editedNote.verseEnd,
-                            editedNote.color,
-                            user?.id ?? null
-                          )
-                          setEditingNote(null)
-                          setEditedNote({
-                            id: 0 as unknown as number,
-                            title: '',
-                            content: '',
-                            bookId: '' as string | null,
-                            chapter: null as number | null,
-                            verseStart: null as number | null,
-                            verseEnd: null as number | null,
-                            color: '#FFF9C4',
-                          })
-                        }}
-                        style={{
-                          padding: '4px 10px',
-                          fontSize: '0.8rem',
-                          borderRadius: 'var(--radius-xl)',
-                          background: 'var(--accent-start)',
-                          color: '#fff',
-                          border: 'none',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        Salvar
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => setEditingNote(n.id)}
-                    style={{
-                      padding: '4px 8px',
-                      fontSize: '0.75rem',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--accent-start)',
-                      color: '#fff',
-                      border: 'none',
-                      cursor: 'pointer',
-                      marginLeft: 'auto',
-                    }}
-                  >
-                    Editar
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-          {n.content ? (
+
+              {n.content ? (
                 <div
                   style={{
                     fontSize: '0.9rem',
                     color: 'var(--text-secondary)',
                     lineHeight: '1.4',
                     display: '-webkit-box',
-                    WebkitLineClamp: '3',
+                    WebkitLineClamp: 3,
                     WebkitBoxOrient: 'vertical',
                     overflow: 'hidden',
                   }}
                 >
-                  “{n.content}”
+                  {n.content}
                 </div>
               ) : (
-                n.book_id
-                  ? 'Anotação vinculada a ' + bookName + ' ' + (n.chapter ? 'capítulo ' + n.chapter : '')
-                  : 'Anotação livre'
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                  {n.book_id
+                    ? `Anotação vinculada a ${bookName}${n.chapter ? ` capítulo ${n.chapter}` : ''}`
+                    : 'Anotação livre'}
+                </div>
               )}
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '8px' }}>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    // Could navigate to bible or show options
-                  }}
-                  className="pill-btn"
-                  style={{
-                    padding: '4px 10px',
-                    fontSize: '0.75rem',
-                    background: 'var(--accent-start)',
-                    color: '#fff',
-                    border: 'none',
-                  }}
-                >
-                  Ver na Bíblia
-                </button>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handleRemoveNote(n.id)
-                  }}
-                  className="pill-btn"
-                  style={{
-                    padding: '4px 10px',
-                    fontSize: '0.75rem',
-                    background: 'transparent',
-                    color: 'var(--text-muted)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  Remover
-                </button>
-              </div>
+
+              {editingNote === n.id ? (
+                <div style={{ marginTop: '8px' }}>
+                  <input
+                    value={editedNote.title}
+                    onChange={(e) => setEditedNote((prev) => ({ ...prev, title: e.target.value }))}
+                    style={{
+                      padding: '6px 10px',
+                      fontSize: '0.9rem',
+                      borderRadius: 'var(--radius-sm)',
+                      border: '1px solid var(--border)',
+                      background: 'var(--card-bg)',
+                      color: 'var(--text)',
+                      width: '100%',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                  <textarea
+                    value={editedNote.content}
+                    onChange={(e) => setEditedNote({ ...editedNote, content: e.target.value })}
+                    style={{
+                      width: '100%',
+                      padding: '8px 10px',
+                      fontSize: '0.9rem',
+                      borderRadius: 'var(--radius-sm)',
+                      border: '1px solid var(--border)',
+                      background: 'var(--card-bg)',
+                      color: 'var(--text)',
+                      height: '60px',
+                      resize: 'vertical',
+                      marginTop: '4px',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                  <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
+                    <button
+                      onClick={() => setEditingNote(null)}
+                      style={{
+                        padding: '4px 10px',
+                        fontSize: '0.8rem',
+                        borderRadius: 'var(--radius-xl)',
+                        background: 'transparent',
+                        color: 'var(--text-secondary)',
+                        border: '1px solid var(--border)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      onClick={() => {
+                        saveNote(
+                          editedNote.title,
+                          editedNote.content,
+                          editedNote.bookId,
+                          editedNote.chapter,
+                          editedNote.verseStart,
+                          editedNote.verseEnd,
+                          editedNote.color,
+                          user?.id ?? null
+                        )
+                        setEditingNote(null)
+                      }}
+                      style={{
+                        padding: '4px 10px',
+                        fontSize: '0.8rem',
+                        borderRadius: 'var(--radius-xl)',
+                        background: 'var(--accent-start)',
+                        color: '#fff',
+                        border: 'none',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Salvar
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '8px' }}>
+                  <button
+                    onClick={() => setEditingNote(n.id)}
+                    className="pill-btn"
+                    style={{
+                      padding: '4px 10px',
+                      fontSize: '0.75rem',
+                      background: 'var(--accent-start)',
+                      color: '#fff',
+                      border: 'none',
+                    }}
+                  >
+                    Editar
+                  </button>
+                  <button
+                    onClick={() => handleRemoveNote(n.id)}
+                    className="pill-btn"
+                    style={{
+                      padding: '4px 10px',
+                      fontSize: '0.75rem',
+                      background: 'transparent',
+                      color: 'var(--text-muted)',
+                      border: '1px solid var(--border)',
+                    }}
+                  >
+                    Remover
+                  </button>
+                </div>
+              )}
             </div>
           )
         })}
@@ -700,13 +669,13 @@ Nova Anotação
             color: 'var(--text-muted)',
           }}>
             <p style={{ margin: 0, fontSize: '0.95rem' }}>
-              Nenhuma anotação encontrada.
+              Nenhuma anotaÃ§Ã£o encontrada.
             </p>
             <button
               onClick={() => setShowNewNoteForm(true)}
               className="btn-primary"
             >
-              + Criar primeira anotação
+              + Criar primeira anotaÃ§Ã£o
             </button>
           </div>
         )}

@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase'
+﻿import { supabase } from '@/lib/supabase'
 
 export type CloudHighlight = {
   id: number
@@ -282,7 +282,7 @@ export async function syncUserData(userId: string) {
     const user = data.user
     if (user) {
       const metadataName = user.user_metadata?.display_name || user.user_metadata?.full_name
-      const fallbackName = user.email ? user.email.split('@')[0] : 'Usuário'
+      const fallbackName = user.email ? user.email.split('@')[0] : 'UsuÃ¡rio'
       await supabase.from('user_profiles').upsert(
         {
           id: user.id,
@@ -360,7 +360,7 @@ export async function saveHighlight(
 
   if (!resolved && api && typeof api.saveHighlight === 'function') {
     const result = await api.saveHighlight(bookId, chapter, verseStart, verseEnd, color)
-    if (!result?.success) throw new Error('Não foi possível salvar o destaque.')
+    if (!result?.success) throw new Error('NÃ£o foi possÃ­vel salvar o destaque.')
     const refreshed = await getElectronHighlights()
     writeLocalHighlights(refreshed)
     return highlight
@@ -392,7 +392,7 @@ export async function removeHighlight(id: number, userId?: string | null) {
 
   if (!resolved && api && typeof api.removeHighlight === 'function') {
     const result = await api.removeHighlight(id)
-    if (!result?.success) throw new Error('Não foi possível remover o destaque.')
+    if (!result?.success) throw new Error('NÃ£o foi possÃ­vel remover o destaque.')
   }
 
   const local = readLocalHighlights().filter((h) => h.id !== id)
@@ -421,7 +421,7 @@ export async function removeHighlight(id: number, userId?: string | null) {
 }
 
 export async function uploadCloudBackup(userId: string, content: unknown, label: string) {
-  if (!supabase) throw new Error('Supabase não configurado.')
+  if (!supabase) throw new Error('Supabase nÃ£o configurado.')
   const payload = JSON.stringify(content)
   const path = `${userId}/${Date.now()}.json`
   const blob = new Blob([payload], { type: 'application/json' })
@@ -450,14 +450,14 @@ export async function listCloudBackups(userId: string): Promise<CloudBackup[]> {
 }
 
 export async function downloadCloudBackup(backup: CloudBackup): Promise<unknown> {
-  if (!supabase) throw new Error('Supabase não configurado.')
+  if (!supabase) throw new Error('Supabase nÃ£o configurado.')
   const { data, error } = await supabase.storage.from('backups').download(backup.storage_path)
   if (error) throw error
   return JSON.parse(await data.text())
 }
 
 export async function deleteCloudBackup(backup: CloudBackup) {
-  if (!supabase) throw new Error('Supabase não configurado.')
+  if (!supabase) throw new Error('Supabase nÃ£o configurado.')
   const { error: storageError } = await supabase.storage.from('backups').remove([backup.storage_path])
   if (storageError) throw storageError
   const { error: dbError } = await supabase.from('user_backups').delete().eq('id', backup.id)
@@ -553,6 +553,24 @@ function writeNoteQueue(ops: NoteQueueOp[]) {
   writeJson(notesQueueKey, ops)
 }
 
+export async function getAllNotes(userId?: string | null): Promise<CloudNote[]> {
+  const resolved = await resolveUserId(userId)
+  if (!resolved) return readLocalNotes()
+
+  if (isOnline()) {
+    try {
+      await flushNotesQueue(resolved)
+      const remote = await pullNotes(resolved)
+      const merged = mergeNotes(readLocalNotes(), remote)
+      writeLocalNotes(merged)
+      await pushNotesNow(resolved, merged)
+    } catch {
+      // keep local cache
+    }
+  }
+  return readLocalNotes()
+}
+
 export async function flushNotesQueue(userId: string): Promise<number> {
   const pending = readNoteQueue()
   if (pending.length === 0 || !supabase || !isOnline()) return pending.length
@@ -636,7 +654,7 @@ export async function removeNote(id: number, userId?: string | null) {
 
   if (!resolved && api && typeof api.removeNote === 'function') {
     const result = await api.removeNote(id)
-    if (!result?.success) throw new Error('Não foi possível remover a anotação.')
+    if (!result?.success) throw new Error('NÃ£o foi possÃ­vel remover a anotaÃ§Ã£o.')
   }
 
   const local = readLocalNotes().filter((n) => n.id !== id)
@@ -674,3 +692,4 @@ function mergeNotes(left: CloudNote[], right: CloudNote[]): CloudNote[] {
   }
   return Array.from(byId.values())
 }
+

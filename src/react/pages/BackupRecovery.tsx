@@ -317,7 +317,7 @@ export default function BackupRecovery() {
               Sem a senha E sem esta chave, seus dados não poderão ser recuperados.
             </p>
           </div>
-        )}
+        ) : null}
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <button
             onClick={handleGenerateRecoveryKey}

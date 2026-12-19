@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import Sidebar from '@/components/Sidebar'
-import LockScreen from '@/components/LockScreen'
+import LockScreen from '@/react/components/LockScreen'
 import DailyLiturgy from '@/react/pages/DailyLiturgy'
 import Bible from '@/react/pages/Bible'
 import Prayers from '@/react/pages/Prayers'
@@ -8,9 +8,18 @@ import Rosary from '@/react/pages/Rosary'
 import Confession from '@/react/pages/Confession'
 import Profile from '@/react/pages/Profile'
 import BackupRecovery from '@/react/pages/BackupRecovery'
+import Highlights from '@/react/pages/Highlights'
 import InitialRegistration from '@/react/pages/InitialRegistration'
 
-type Page = 'liturgy' | 'bible' | 'prayers' | 'rosary' | 'confession' | 'profile' | 'backup'
+type Page =
+  | 'liturgy'
+  | 'bible'
+  | 'prayers'
+  | 'rosary'
+  | 'confession'
+  | 'profile'
+  | 'backup'
+  | 'highlights'
 
 const pages: Record<string, React.ComponentType> = {
   liturgy: DailyLiturgy,
@@ -20,6 +29,7 @@ const pages: Record<string, React.ComponentType> = {
   confession: Confession,
   profile: Profile,
   backup: BackupRecovery,
+  highlights: Highlights,
 }
 
 export default function App() {

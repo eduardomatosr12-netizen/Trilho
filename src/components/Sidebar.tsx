@@ -18,6 +18,7 @@ const pages = [
   { key: 'confession', label: 'Confissão' },
   { key: 'profile', label: 'Perfil' },
   { key: 'backup', label: 'Backup e Recuperação' },
+  { key: 'highlights', label: 'Meus Destaques' },
 ]
 
 const SAINT_QUOTE = 'A oração é a elevação da alma a Deus.'

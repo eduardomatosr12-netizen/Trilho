@@ -1,17 +1,17 @@
-import React, { useState, useCallback, useMemo, useEffect } from 'react';
-import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext';
+import React, { useState, useCallback, useMemo, useEffect } from 'react'
+import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext'
 
 /* ==========================================================================
    73 Livros da Bíblia Católica (46 AT + 27 NT) com contagem exata de capítulos
    ========================================================================== */
 
-type Testament = 'AT' | 'NT';
+type Testament = 'AT' | 'NT'
 
 interface BibleBook {
-  id: string;
-  name: string;
-  testament: Testament;
-  chapters: number;
+  id: string
+  name: string
+  testament: Testament
+  chapters: number
 }
 
 const CATHOLIC_BOOKS: BibleBook[] = [
@@ -91,45 +91,56 @@ const CATHOLIC_BOOKS: BibleBook[] = [
   { id: '3-joao', name: '3 João', testament: 'NT', chapters: 1 },
   { id: 'judas', name: 'Judas', testament: 'NT', chapters: 1 },
   { id: 'apocalipse', name: 'Apocalipse', testament: 'NT', chapters: 22 },
-];
+]
 
-const BOOKS_BY_ID = new Map(CATHOLIC_BOOKS.map((b) => [b.id, b]));
+const BOOKS_BY_ID = new Map(CATHOLIC_BOOKS.map((b) => [b.id, b]))
 
 type Verse = {
-  verse: number;
-  text: string;
-};
+  verse: number
+  text: string
+}
 
 type ChapterData = {
-  book_id: string;
-  chapter: number;
-  verses: Verse[];
-};
+  book_id: string
+  chapter: number
+  verses: Verse[]
+}
 
-const CACHE_PREFIX = 'trilho_bible_';
-const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers';
+type Highlight = {
+  id: number
+  book_id: string
+  chapter: number
+  verse_start: number
+  verse_end: number
+  color: string
+  created_at: string
+  updated_at: string
+}
+
+const CACHE_PREFIX = 'trilho_bible_'
+const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers'
 
 function cacheKey(bookId: string, chapter: number): string {
-  return `${CACHE_PREFIX}${bookId}_${chapter}`;
+  return `${CACHE_PREFIX}${bookId}_${chapter}`
 }
 
 function getCachedChapter(bookId: string, chapter: number): ChapterData | null {
   try {
-    const raw = localStorage.getItem(cacheKey(bookId, chapter));
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
+    const raw = localStorage.getItem(cacheKey(bookId, chapter))
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
     if (parsed && parsed.book_id && parsed.chapter && Array.isArray(parsed.verses)) {
-      return parsed as ChapterData;
+      return parsed as ChapterData
     }
-    return null;
+    return null
   } catch {
-    return null;
+    return null
   }
 }
 
 function setCachedChapter(bookId: string, chapter: number, data: ChapterData): void {
   try {
-    localStorage.setItem(cacheKey(bookId, chapter), JSON.stringify(data));
+    localStorage.setItem(cacheKey(bookId, chapter), JSON.stringify(data))
   } catch {
     // ignore storage errors
   }
@@ -138,73 +149,112 @@ function setCachedChapter(bookId: string, chapter: number, data: ChapterData): v
 async function loadBibleJson(): Promise<Record<string, any>> {
   /* Import literal: o Vite/Rollup só resolve o caminho quando é string fixa,
      caso contrário o navegador tenta buscar "@/data/..." como URL e falha. */
-  const mod = await import('@/data/biblia-catolica.json');
-  return (mod as any).default || mod;
+  const mod = await import('@/data/biblia-catolica.json')
+  return (mod as any).default || mod
 }
 
 async function getChapterFromJson(bookId: string, chapter: number): Promise<ChapterData | null> {
   try {
-    const bible = await loadBibleJson();
-    const bookData = bible[bookId];
-    if (!bookData || !bookData.chapters_data) return null;
+    const bible = await loadBibleJson()
+    const bookData = bible[bookId]
+    if (!bookData || !bookData.chapters_data) return null
 
-    const chapterKey = String(chapter);
-    const versesRaw = bookData.chapters_data[chapterKey];
-    if (!versesRaw || !Array.isArray(versesRaw)) return null;
+    const chapterKey = String(chapter)
+    const versesRaw = bookData.chapters_data[chapterKey]
+    if (!versesRaw || !Array.isArray(versesRaw)) return null
 
     const verses: Verse[] = versesRaw.map((v: any) => ({
       verse: v.verse || 0,
       text: v.text || '',
-    }));
+    }))
 
-    return { book_id: bookId, chapter, verses };
+    return { book_id: bookId, chapter, verses }
   } catch {
-    return null;
+    return null
   }
 }
 
+/* ==========================================================================
+   Paleta de cores para marca-texto (discreta, boa legibilidade)
+   ========================================================================== */
+
+const HIGHLIGHT_COLORS = [
+  { value: '#FFF9C4', label: 'Amarelo' },
+  { value: '#DCEDC8', label: 'Verde' },
+  { value: '#BBDEFB', label: 'Azul' },
+  { value: '#F8BBD0', label: 'Rosa' },
+  { value: '#E1BEE7', label: 'Roxo' },
+  { value: '#FFCCBC', label: 'Laranja' },
+]
+
 export default function Bible() {
   const [book, setBook] = useState<BibleBook>(() => {
-    const joao = CATHOLIC_BOOKS.find((b) => b.id === 'joao');
-    return joao || CATHOLIC_BOOKS[0];
-  });
-  const [chapter, setChapter] = useState(1);
+    const joao = CATHOLIC_BOOKS.find((b) => b.id === 'joao')
+    return joao || CATHOLIC_BOOKS[0]
+  })
+  const [chapter, setChapter] = useState(1)
   const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } =
-    useReadingSettings();
-  /* Lido ao montar: a tela da Bíblia é remontada a cada navegação,
-     então reflete a preferência salva no Perfil. */
+    useReadingSettings()
   const [showVerseNumbers] = useState(() => {
     try {
-      return localStorage.getItem(BIBLE_VERSE_NUMBERS_KEY) !== '0';
+      return localStorage.getItem(BIBLE_VERSE_NUMBERS_KEY) !== '0'
     } catch {
-      return true;
+      return true
     }
-  });
-  const [chapterData, setChapterData] = useState<ChapterData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  })
+  const [chapterData, setChapterData] = useState<ChapterData | null>(null)
+  const [chapterHighlights, setChapterHighlights] = useState<Highlight[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+
+  /* Seleção de versículos para marcação */
+  const [selectedVerses, setSelectedVerses] = useState<number[]>([])
+  const [showPalette, setShowPalette] = useState(false)
+  const [palettePosition, setPalettePosition] = useState({ x: 0, y: 0 })
 
   const loadChapter = useCallback(async (b: BibleBook, ch: number) => {
-    setLoading(true);
-    setError(false);
+    setLoading(true)
+    setError(false)
+    setSelectedVerses([])
+    setShowPalette(false)
 
-    const cached = getCachedChapter(b.id, ch);
+    const cached = getCachedChapter(b.id, ch)
     if (cached) {
-      setChapterData(cached);
-      setLoading(false);
-      return;
+      setChapterData(cached)
+      setLoading(false)
+      // Carrega destaques do capítulo
+      try {
+        // @ts-ignore - catolicoAPI injetado pelo preload do Electron
+        const result = await window.catolicoAPI.getHighlights(b.id, ch)
+        if (result.success) {
+          setChapterHighlights(result.data || [])
+        }
+      } catch {
+        setChapterHighlights([])
+      }
+      return
     }
 
     try {
-      const data = await getChapterFromJson(b.id, ch);
+      const data = await getChapterFromJson(b.id, ch)
       if (data && data.verses.length > 0) {
-        setChapterData(data);
-        setCachedChapter(b.id, ch, data);
+        setChapterData(data)
+        setCachedChapter(b.id, ch, data)
+        // Carrega destaques do capítulo
+        try {
+          // @ts-ignore - catolicoAPI injetado pelo preload do Electron
+          const result = await window.catolicoAPI.getHighlights(b.id, ch)
+          if (result.success) {
+            setChapterHighlights(result.data || [])
+          }
+        } catch {
+          setChapterHighlights([])
+        }
       } else {
-        throw new Error('Capítulo não encontrado no JSON local');
+        throw new Error('Capítulo não encontrado no JSON local')
       }
     } catch {
-      setError(true);
+      setError(true)
       setChapterData({
         book_id: b.id,
         chapter: ch,
@@ -214,55 +264,152 @@ export default function Bible() {
             text: `Texto de exemplo — ${b.name}, capítulo ${ch}.`,
           },
         ],
-      });
+      })
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  }, []);
+  }, [])
 
   useEffect(() => {
-    loadChapter(book, chapter);
-  }, [book, chapter, loadChapter]);
+    loadChapter(book, chapter)
+  }, [book, chapter, loadChapter])
 
-  const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large'];
+  /* Navegação vinda da página de Destaques (mesma janela, evento DOM) */
+  useEffect(() => {
+    const onOpenBible = (event: Event) => {
+      const custom = event as CustomEvent<{ book_id: string; chapter: number }>
+      const b = BOOKS_BY_ID.get(custom.detail.book_id)
+      if (b) {
+        setBook(b)
+        setChapter(custom.detail.chapter)
+      }
+    }
+    window.addEventListener('trilho:open-bible', onOpenBible)
+    return () => {
+      window.removeEventListener('trilho:open-bible', onOpenBible)
+    }
+  }, [])
 
-  /* Estilo idêntico para os rótulos TESTAMENTO, LIVRO e CAPÍTULO, de modo
-     que fiquem com o mesmo alinhamento vertical na barra de filtros. */
+  /* Retorna a cor do destaque para um versículo, se houver */
+  const getVerseHighlight = useCallback(
+    (verseNum: number): Highlight | undefined => {
+      return chapterHighlights.find(
+        (h) => verseNum >= h.verse_start && verseNum <= h.verse_end
+      )
+    },
+    [chapterHighlights]
+  )
+
+  /* Verifica se um versículo está selecionado */
+  const isVerseSelected = useCallback(
+    (verseNum: number) => selectedVerses.includes(verseNum),
+    [selectedVerses]
+  )
+
+  const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large']
+
   const FILTER_LABEL_STYLE = {
     fontSize: '0.8rem',
     fontWeight: 700,
     color: 'var(--text-secondary)',
     textTransform: 'uppercase',
-  };
+    letterSpacing: '0.1em',
+  }
 
   const increaseFont = () => {
-    const i = FONT_ORDER.indexOf(fontSize);
-    setFontSize(FONT_ORDER[Math.min(i + 1, FONT_ORDER.length - 1)]);
-  };
+    const i = FONT_ORDER.indexOf(fontSize)
+    setFontSize(FONT_ORDER[Math.min(i + 1, FONT_ORDER.length - 1)])
+  }
 
   const decreaseFont = () => {
-    const i = FONT_ORDER.indexOf(fontSize);
-    setFontSize(FONT_ORDER[Math.max(i - 1, 0)]);
-  };
+    const i = FONT_ORDER.indexOf(fontSize)
+    setFontSize(FONT_ORDER[Math.max(i - 1, 0)])
+  }
 
   const testamentFilter = useCallback((t: Testament) => {
-    const books = CATHOLIC_BOOKS.filter((b) => b.testament === t);
-    setBook(books[0]);
-    setChapter(1);
-  }, []);
+    const books = CATHOLIC_BOOKS.filter((b) => b.testament === t)
+    setBook(books[0])
+    setChapter(1)
+  }, [])
 
   const goToChapter = (ch: number) => {
-    setChapter(Math.max(1, Math.min(ch, book.chapters)));
-  };
+    setChapter(Math.max(1, Math.min(ch, book.chapters)))
+  }
 
   const chaptersRange = useMemo(() => {
-    return Array.from({ length: book.chapters }, (_, i) => i + 1);
-  }, [book.chapters]);
+    return Array.from({ length: book.chapters }, (_, i) => i + 1)
+  }, [book.chapters])
 
-  /* Livros do dropdown filtrados pelo testamento ativo */
   const filteredBooks = useMemo(() => {
-    return CATHOLIC_BOOKS.filter((b) => b.testament === book.testament);
-  }, [book.testament]);
+    return CATHOLIC_BOOKS.filter((b) => b.testament === book.testament)
+  }, [book.testament])
+
+  /* Seleciona/deseleciona um versículo individual */
+  const toggleVerseSelection = (verseNum: number, shiftKey: boolean) => {
+    if (shiftKey && selectedVerses.length > 0) {
+      const lastSelected = Math.max(...selectedVerses)
+      const start = Math.min(lastSelected, verseNum)
+      const end = Math.max(lastSelected, verseNum)
+      const range = Array.from({ length: end - start + 1 }, (_, i) => start + i)
+      setSelectedVerses([...new Set([...selectedVerses, ...range])])
+    } else {
+      setSelectedVerses((prev) => {
+        if (prev.includes(verseNum)) {
+          return prev.filter((v) => v !== verseNum)
+        }
+        return [...prev, verseNum]
+      })
+    }
+    setShowPalette(selectedVerses.length > 0)
+    setPalettePosition({ x: 0, y: 0 }) // reposicionado no clique via ref se necessário
+  }
+
+  /* Limpa seleção */
+  const clearSelection = () => {
+    setSelectedVerses([])
+    setShowPalette(false)
+  }
+
+  /* Aplica uma cor de destaque aos versículos selecionados */
+  const applyHighlight = async (color: string) => {
+    if (selectedVerses.length === 0) return
+    const verseStart = Math.min(...selectedVerses)
+    const verseEnd = Math.max(...selectedVerses)
+    try {
+      // @ts-ignore - catolicoAPI injetado pelo preload do Electron
+      const result = await window.catolicoAPI.saveHighlight(
+        book.id,
+        chapter,
+        verseStart,
+        verseEnd,
+        color
+      )
+      if (result.success) {
+        // Recarrega destaques do capítulo
+        try {
+          // @ts-ignore - catolicoAPI injetado pelo preload do Electron
+          const res = await window.catolicoAPI.getHighlights(book.id, chapter)
+          if (res.success) {
+            setChapterHighlights(res.data || [])
+          }
+        } catch {}
+        clearSelection()
+      }
+    } catch {
+      // erro silencioso
+    }
+  }
+
+  /* Remove um destaque existente */
+  const removeHighlight = async (id: number) => {
+    try {
+      // @ts-ignore - catolicoAPI injetado pelo preload do Electron
+      await window.catolicoAPI.removeHighlight(id)
+      setChapterHighlights((prev) => prev.filter((h) => h.id !== id))
+    } catch {
+      // erro silencioso
+    }
+  }
 
   return (
     <section className="page-content">
@@ -309,10 +456,10 @@ export default function Bible() {
             <select
               value={book.id}
               onChange={(e) => {
-                const b = BOOKS_BY_ID.get(e.target.value);
+                const b = BOOKS_BY_ID.get(e.target.value)
                 if (b) {
-                  setBook(b);
-                  setChapter(1);
+                  setBook(b)
+                  setChapter(1)
                 }
               }}
               style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
@@ -380,30 +527,150 @@ export default function Bible() {
       {chapterData && (
         <div className="reading-column">
           <div className="reading-card">
-            {chapterData.verses.map((v) => (
-              <p key={`${chapterData.book_id}_${chapterData.chapter}_${v.verse}`} style={{ fontSize: `${fontSizePx}px`, lineHeight, margin: `0 0 ${lineSpacing === 'compact' ? '0.6rem' : '1.2rem'} 0`, whiteSpace: 'pre-wrap' }}>
-                {showVerseNumbers && (
-                  <span
-                    style={{
-                      color: 'var(--accent-start)',
-                      fontWeight: 700,
-                      marginRight: '8px',
-                      fontSize: '0.9em',
-                      verticalAlign: 'top',
-                      display: 'inline-block',
-                      minWidth: '24px',
-                    }}
-                  >
-                    {v.verse}
-                  </span>
-                )}
-                {v.text}
-              </p>
-            ))}
+            {chapterData.verses.map((v) => {
+              const highlight = getVerseHighlight(v.verse)
+              const isSelected = isVerseSelected(v.verse)
+              const verseId = `${chapterData.book_id}_${chapterData.chapter}_${v.verse}`
+              return (
+                <p
+                  key={verseId}
+                  id={verseId}
+                  onClick={(e) => toggleVerseSelection(v.verse, e.shiftKey)}
+                  onMouseDown={(e) => {
+                    // Reposiciona a paleta próxima ao versículo clicado
+                    if (selectedVerses.length > 0 || !isSelected) {
+                      setPalettePosition({ x: e.clientX, y: e.clientY })
+                    }
+                  }}
+                  style={{
+                    fontSize: `${fontSizePx}px`,
+                    lineHeight,
+                    margin: `0 0 ${lineSpacing === 'compact' ? '0.6rem' : '1.2rem'} 0`,
+                    whiteSpace: 'pre-wrap',
+                    position: 'relative',
+                    cursor: 'pointer',
+                    borderLeft: isSelected ? '3px solid var(--accent-start)' : '3px solid transparent',
+                    backgroundColor: highlight ? highlight.color : 'transparent',
+                    paddingLeft: '8px',
+                    transition: 'background-color 0.2s ease, border-left-color 0.2s ease',
+                    borderRadius: highlight ? 'var(--radius-xl)' : '0',
+                    padding: highlight ? '4px 8px' : '0',
+                    marginLeft: highlight ? '-8px' : '0',
+                    marginRight: highlight ? '-8px' : '0',
+                  }}
+                >
+                  {showVerseNumbers && (
+                    <span
+                      style={{
+                        color: highlight ? 'var(--text-secondary)' : 'var(--accent-start)',
+                        fontWeight: 700,
+                        marginRight: '8px',
+                        fontSize: '0.9em',
+                        verticalAlign: 'top',
+                        display: 'inline-block',
+                        minWidth: '24px',
+                      }}
+                    >
+                      {v.verse}
+                    </span>
+                  )}
+                  {v.text}
+                  {isSelected && (
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: '-6px',
+                        right: '-6px',
+                        fontSize: '0.7rem',
+                        background: 'var(--accent-start)',
+                        color: '#fff',
+                        borderRadius: '50%',
+                        padding: '1px 6px',
+                        fontWeight: 700,
+                      }}
+                    >
+                      ✓
+                    </span>
+                  )}
+                </p>
+              )
+            })}
+
+            {/* Paleta flutuante de cores */}
+            {showPalette && selectedVerses.length > 0 && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: palettePosition.y,
+                  left: palettePosition.x,
+                  zIndex: 100,
+                  background: 'var(--card-bg)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-2xl)',
+                  padding: '12px',
+                  boxShadow: 'var(--shadow-lg)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                  minWidth: '200px',
+                }}
+              >
+                <div style={{
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  color: 'var(--text-secondary)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.1em',
+                  marginBottom: '4px',
+                }}>
+                  Marcar {selectedVerses.length === 1 ? 'versículo' : 'versículos'}
+                </div>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  {HIGHLIGHT_COLORS.map((c) => (
+                    <button
+                      key={c.value}
+                      onClick={() => applyHighlight(c.value)}
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        border: '2px solid var(--border)',
+                        background: c.value,
+                        cursor: 'pointer',
+                        transition: 'transform 0.1s ease, border-color 0.2s ease',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = 'scale(1.15)'
+                        e.currentTarget.style.borderColor = 'var(--accent-start)'
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = 'scale(1)'
+                        e.currentTarget.style.borderColor = 'var(--border)'
+                      }}
+                      title={c.label}
+                    />
+                  ))}
+                </div>
+                <button
+                  onClick={clearSelection}
+                  style={{
+                    padding: '6px 12px',
+                    fontSize: '0.85rem',
+                    borderRadius: 'var(--radius-xl)',
+                    border: '1px solid var(--border)',
+                    background: 'transparent',
+                    color: 'var(--text-secondary)',
+                    cursor: 'pointer',
+                    marginTop: '4px',
+                  }}
+                >
+                  Cancelar
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
-
     </section>
-  );
+  )
 }

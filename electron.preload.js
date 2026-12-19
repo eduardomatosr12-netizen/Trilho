@@ -29,5 +29,33 @@ contextBridge.exposeInMainWorld('catolicoAPI', {
   // Perfil
   getProfile: (key) => ipcRenderer.invoke('catolico:getProfile', key),
   setProfile: (key, value) => ipcRenderer.invoke('catolico:setProfile', key, value),
-  getAllProfile: () => ipcRenderer.invoke('catolico:getAllProfile')
+  getAllProfile: () => ipcRenderer.invoke('catolico:getAllProfile'),
+
+  // Cadastro inicial / proteção de dados
+  checkProfile: () => ipcRenderer.invoke('catolico:checkProfile'),
+  createProfile: (name, password) => ipcRenderer.invoke('catolico:createProfile', { name, password }),
+  verifyPassword: (password) => ipcRenderer.invoke('catolico:verifyPassword', password),
+  lockApp: () => ipcRenderer.invoke('catolico:lockApp'),
+  unlockApp: (password) => ipcRenderer.invoke('catolico:unlockApp', password),
+  getLockStatus: () => ipcRenderer.invoke('catolico:getLockStatus'),
+
+  // Sessão e bloqueio
+  getSessionStatus: () => ipcRenderer.invoke('catolico:getSessionStatus'),
+  setAutoLock: (enabled, minutes) => ipcRenderer.invoke('catolico:setAutoLock', { enabled, minutes }),
+  recordActivity: () => ipcRenderer.invoke('catolico:recordActivity'),
+  lockSession: () => ipcRenderer.invoke('catolico:lockSession'),
+  unlockSession: (password) => ipcRenderer.invoke('catolico:unlockSession', password),
+  secureLogout: () => ipcRenderer.invoke('catolico:secureLogout'),
+
+  // Backup e recuperação
+  createBackup: (password, label) => ipcRenderer.invoke('catolico:createBackup', { password, label }),
+  listBackups: () => ipcRenderer.invoke('catolico:listBackups'),
+  restoreBackup: (backupId, password) => ipcRenderer.invoke('catolico:restoreBackup', { backupId, password }),
+  deleteBackup: (backupId) => ipcRenderer.invoke('catolico:deleteBackup', { backupId }),
+
+  // Chave de recuperação
+  generateRecoveryKey: () => ipcRenderer.invoke('catolico:generateRecoveryKey'),
+  verifyRecoveryKey: (recoveryKey) => ipcRenderer.invoke('catolico:verifyRecoveryKey', recoveryKey),
+  resetPasswordWithRecoveryKey: (recoveryKey, newPassword) =>
+    ipcRenderer.invoke('catolico:resetPasswordWithRecoveryKey', { recoveryKey, newPassword }),
 })

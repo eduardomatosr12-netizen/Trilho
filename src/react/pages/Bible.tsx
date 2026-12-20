@@ -686,7 +686,6 @@ export default function Bible() {
           </div>
         </div>
       )}
-    </section>
     {showHighlights && (
       <div style={{
         position: 'fixed',

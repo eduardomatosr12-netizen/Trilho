@@ -8,10 +8,11 @@ import {
   removeHighlight as removeHighlightCloud,
   HIGHLIGHTS_EVENT,
   type CloudHighlight,
+  readLocalHighlights,
 } from '@/lib/cloudData'
 
 /* ==========================================================================
-   73 Livros da BÃ­blia CatÃ³lica (46 AT + 27 NT) com contagem exata de capÃ­tulos
+   73 Livros da BÍblia Catã³lica (46 AT + 27 NT) com contagem exata de capÃ­tulos
    ========================================================================== */
 
 type Testament = 'AT' | 'NT'
@@ -25,20 +26,20 @@ interface BibleBook {
 
 const CATHOLIC_BOOKS: BibleBook[] = [
   /* Antigo Testamento - 46 livros */
-  { id: 'genesis', name: 'GÃªnesis', testament: 'AT', chapters: 50 },
-  { id: 'exodo', name: 'ÃŠxodo', testament: 'AT', chapters: 40 },
-  { id: 'levitico', name: 'LevÃ­tico', testament: 'AT', chapters: 27 },
-  { id: 'numeros', name: 'NÃºmeros', testament: 'AT', chapters: 36 },
-  { id: 'deuteronomio', name: 'DeuteronÃ´mio', testament: 'AT', chapters: 34 },
-  { id: 'josue', name: 'JosuÃ©', testament: 'AT', chapters: 24 },
-  { id: 'juizes', name: 'JuÃ­zes', testament: 'AT', chapters: 21 },
+  { id: 'genesis', name: 'Gênesis', testament: 'AT', chapters: 50 },
+  { id: 'exodo', name: 'Êxodo', testament: 'AT', chapters: 40 },
+  { id: 'levitico', name: 'Levítico', testament: 'AT', chapters: 27 },
+  { id: 'numeros', name: 'Números', testament: 'AT', chapters: 36 },
+  { id: 'deuteronomio', name: 'Deuteronômio', testament: 'AT', chapters: 34 },
+  { id: 'josue', name: 'Josué', testament: 'AT', chapters: 24 },
+  { id: 'juizes', name: 'Juízes', testament: 'AT', chapters: 21 },
   { id: 'rute', name: 'Rute', testament: 'AT', chapters: 4 },
   { id: '1-samuel', name: '1 Samuel', testament: 'AT', chapters: 31 },
   { id: '2-samuel', name: '2 Samuel', testament: 'AT', chapters: 24 },
   { id: '1-reis', name: '1 Reis', testament: 'AT', chapters: 22 },
   { id: '2-reis', name: '2 Reis', testament: 'AT', chapters: 25 },
-  { id: '1-cronicas', name: '1 CrÃ´nicas', testament: 'AT', chapters: 29 },
-  { id: '2-cronicas', name: '2 CrÃ´nicas', testament: 'AT', chapters: 36 },
+  { id: '1-cronicas', name: '1 Crônicas', testament: 'AT', chapters: 29 },
+  { id: '2-cronicas', name: '2 Crônicas', testament: 'AT', chapters: 36 },
   { id: 'esdras', name: 'Esdras', testament: 'AT', chapters: 10 },
   { id: 'neemias', name: 'Neemias', testament: 'AT', chapters: 13 },
   { id: 'tobias', name: 'Tobias', testament: 'AT', chapters: 14 },
@@ -46,22 +47,22 @@ const CATHOLIC_BOOKS: BibleBook[] = [
   { id: 'ester', name: 'Ester', testament: 'AT', chapters: 10 },
   { id: '1-macabeus', name: '1 Macabeus', testament: 'AT', chapters: 16 },
   { id: '2-macabeus', name: '2 Macabeus', testament: 'AT', chapters: 15 },
-  { id: 'jo', name: 'JÃ³', testament: 'AT', chapters: 42 },
+  { id: 'jo', name: 'Jó', testament: 'AT', chapters: 42 },
   { id: 'salmos', name: 'Salmos', testament: 'AT', chapters: 150 },
-  { id: 'proverbios', name: 'ProvÃ©rbios', testament: 'AT', chapters: 31 },
+  { id: 'proverbios', name: 'Provérbios', testament: 'AT', chapters: 31 },
   { id: 'eclesiastes', name: 'Eclesiastes', testament: 'AT', chapters: 12 },
   { id: 'cantares', name: 'Cantares', testament: 'AT', chapters: 8 },
   { id: 'sabedoria', name: 'Sabedoria', testament: 'AT', chapters: 19 },
-  { id: 'eclesiastico', name: 'EclesiÃ¡stico', testament: 'AT', chapters: 51 },
-  { id: 'isaias', name: 'IsaÃ­as', testament: 'AT', chapters: 66 },
+  { id: 'eclesiastico', name: 'Eclesiástico', testament: 'AT', chapters: 51 },
+  { id: 'isaias', name: 'Isaías', testament: 'AT', chapters: 66 },
   { id: 'jeremias', name: 'Jeremias', testament: 'AT', chapters: 52 },
-  { id: 'lamentacoes', name: 'LamentaÃ§Ãµes', testament: 'AT', chapters: 5 },
+  { id: 'lamentacoes', name: 'Lamentações', testament: 'AT', chapters: 5 },
   { id: 'baruc', name: 'Baruc', testament: 'AT', chapters: 6 },
   { id: 'ezequiel', name: 'Ezequiel', testament: 'AT', chapters: 48 },
   { id: 'daniel', name: 'Daniel', testament: 'AT', chapters: 14 },
   { id: 'oseias', name: 'Oseias', testament: 'AT', chapters: 14 },
   { id: 'joel', name: 'Joel', testament: 'AT', chapters: 3 },
-  { id: 'amos', name: 'AmÃ³s', testament: 'AT', chapters: 9 },
+  { id: 'amos', name: 'Amós', testament: 'AT', chapters: 9 },
   { id: 'obadias', name: 'Obadias', testament: 'AT', chapters: 1 },
   { id: 'jonas', name: 'Jonas', testament: 'AT', chapters: 4 },
   { id: 'miqueias', name: 'Miqueias', testament: 'AT', chapters: 7 },
@@ -76,28 +77,28 @@ const CATHOLIC_BOOKS: BibleBook[] = [
   { id: 'mateus', name: 'Mateus', testament: 'NT', chapters: 28 },
   { id: 'marcos', name: 'Marcos', testament: 'NT', chapters: 16 },
   { id: 'lucas', name: 'Lucas', testament: 'NT', chapters: 24 },
-  { id: 'joao', name: 'JoÃ£o', testament: 'NT', chapters: 21 },
-  { id: 'atos', name: 'Atos dos ApÃ³stolos', testament: 'NT', chapters: 28 },
+  { id: 'joao', name: 'João', testament: 'NT', chapters: 21 },
+  { id: 'atos', name: 'Atos dos Apóstolos', testament: 'NT', chapters: 28 },
   { id: 'romanos', name: 'Romanos', testament: 'NT', chapters: 16 },
-  { id: '1-corintios', name: '1 CorÃ­ntios', testament: 'NT', chapters: 16 },
-  { id: '2-corintios', name: '2 CorÃ­ntios', testament: 'NT', chapters: 13 },
-  { id: 'galatas', name: 'GÃ¡latas', testament: 'NT', chapters: 6 },
-  { id: 'efesios', name: 'EfÃ©sios', testament: 'NT', chapters: 6 },
+  { id: '1-corintios', name: '1 Coríntios', testament: 'NT', chapters: 16 },
+  { id: '2-corintios', name: '2 Coríntios', testament: 'NT', chapters: 13 },
+  { id: 'galatas', name: 'Gálatas', testament: 'NT', chapters: 6 },
+  { id: 'efesios', name: 'Efésios', testament: 'NT', chapters: 6 },
   { id: 'filipenses', name: 'Filipenses', testament: 'NT', chapters: 4 },
   { id: 'colossenses', name: 'Colossenses', testament: 'NT', chapters: 4 },
   { id: '1-tessalonicenses', name: '1 Tessalonicenses', testament: 'NT', chapters: 5 },
   { id: '2-tessalonicenses', name: '2 Tessalonicenses', testament: 'NT', chapters: 3 },
-  { id: '1-timoteo', name: '1 TimÃ³teo', testament: 'NT', chapters: 6 },
-  { id: '2-timoteo', name: '2 TimÃ³teo', testament: 'NT', chapters: 4 },
+  { id: '1-timoteo', name: '1 Timóteo', testament: 'NT', chapters: 6 },
+  { id: '2-timoteo', name: '2 Timóteo', testament: 'NT', chapters: 4 },
   { id: 'tito', name: 'Tito', testament: 'NT', chapters: 3 },
   { id: 'filemon', name: 'Filemom', testament: 'NT', chapters: 1 },
   { id: 'hebreus', name: 'Hebreus', testament: 'NT', chapters: 13 },
   { id: 'tiago', name: 'Tiago', testament: 'NT', chapters: 5 },
   { id: '1-pedro', name: '1 Pedro', testament: 'NT', chapters: 5 },
   { id: '2-pedro', name: '2 Pedro', testament: 'NT', chapters: 3 },
-  { id: '1-joao', name: '1 JoÃ£o', testament: 'NT', chapters: 5 },
-  { id: '2-joao', name: '2 JoÃ£o', testament: 'NT', chapters: 1 },
-  { id: '3-joao', name: '3 JoÃ£o', testament: 'NT', chapters: 1 },
+  { id: '1-joao', name: '1 João', testament: 'NT', chapters: 5 },
+  { id: '2-joao', name: '2 João', testament: 'NT', chapters: 1 },
+  { id: '3-joao', name: '3 João', testament: 'NT', chapters: 1 },
   { id: 'judas', name: 'Judas', testament: 'NT', chapters: 1 },
   { id: 'apocalipse', name: 'Apocalipse', testament: 'NT', chapters: 22 },
 ]
@@ -183,6 +184,14 @@ const HIGHLIGHT_COLORS = [
   { value: '#F8BBD0', label: 'Rosa' },
   { value: '#E1BEE7', label: 'Roxo' },
   { value: '#FFCCBC', label: 'Laranja' },
+  { value: '#FFF59D', label: 'Amarelo Claro' },
+]
+
+const warmColors = [
+  { value: '#FFF9C4', label: 'Dourado' },
+  { value: '#DCEDC8', label: 'Verde' },
+  { value: '#BBDEFB', label: 'Azul' },
+  { value: '#F8BBD0', label: 'Rosa' },
 ]
 
 export default function Bible() {
@@ -193,8 +202,7 @@ export default function Bible() {
     return joao || CATHOLIC_BOOKS[0]
   })
   const [chapter, setChapter] = useState(1)
-  const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } =
-    useReadingSettings()
+  const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } = useReadingSettings()
   const [showVerseNumbers] = useState(() => {
     try {
       return localStorage.getItem(BIBLE_VERSE_NUMBERS_KEY) !== '0'
@@ -207,16 +215,10 @@ export default function Bible() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
-  /* SeleÃ§Ã£o de versÃ­culos para marcaÃ§Ã£o */
-  /* Seleção de versículos para marcação */
-  const [selectedVerses, setSelectedVerses] = useState<number[]>([])
+  /* Seleção de versÃ­culos para marcaÃ§Ã£o */
+  const [selectedVerse, setSelectedVerse] = useState<number | null>(null)
   const [showPalette, setShowPalette] = useState(false)
   const [palettePosition, setPalettePosition] = useState({ x: 0, y: 0 })
-
-  /* Dropdown customizado de livros */
-  const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
-  const [bookQuery, setBookQuery] = useState('')
-  const bookDropdownRef = useRef<HTMLDivElement | null>(null)
 
   const loadHighlights = useCallback(
     async (b: BibleBook, ch: number) => {
@@ -234,7 +236,7 @@ export default function Bible() {
     async (b: BibleBook, ch: number) => {
       setLoading(true)
       setError(false)
-      setSelectedVerses([])
+      setSelectedVerse(null)
       setShowPalette(false)
 
       const cached = getCachedChapter(b.id, ch)
@@ -252,7 +254,7 @@ export default function Bible() {
           setCachedChapter(b.id, ch, data)
           await loadHighlights(b, ch)
         } else {
-          throw new Error('CapÃ­tulo nÃ£o encontrado no JSON local')
+          throw new Error('Capítulo nÃ£o encontrado no JSON local')
         }
       } catch {
         setError(true)
@@ -277,31 +279,6 @@ export default function Bible() {
     loadChapter(book, chapter)
   }, [book, chapter, loadChapter])
 
-  /* NavegaÃ§Ã£o vinda da pÃ¡gina de Destaques (mesma janela, evento DOM) */
-  useEffect(() => {
-    const onOpenBible = (event: Event) => {
-      const custom = event as CustomEvent<{ book_id: string; chapter: number }>
-      const b = BOOKS_BY_ID.get(custom.detail.book_id)
-      if (b) {
-        setBook(b)
-        setChapter(custom.detail.chapter)
-      }
-    }
-    window.addEventListener('trilho:open-bible', onOpenBible)
-    return () => {
-      window.removeEventListener('trilho:open-bible', onOpenBible)
-    }
-  }, [])
-
-  useEffect(() => {
-    const onHighlightsChanged = (event: Event) => {
-      const rows = (event as CustomEvent<CloudHighlight[]>).detail || []
-      setChapterHighlights(getChapterHighlights(rows, book.id, chapter))
-    }
-    window.addEventListener(HIGHLIGHTS_EVENT, onHighlightsChanged)
-    return () => window.removeEventListener(HIGHLIGHTS_EVENT, onHighlightsChanged)
-  }, [book.id, chapter])
-
   /* Retorna a cor do destaque para um versÃ­culo, se houver */
   const getVerseHighlight = useCallback(
     (verseNum: number): CloudHighlight | undefined => {
@@ -314,98 +291,25 @@ export default function Bible() {
 
   /* Verifica se um versÃ­culo estÃ¡ selecionado */
   const isVerseSelected = useCallback(
-    (verseNum: number) => selectedVerses.includes(verseNum),
-    [selectedVerses]
+    (verseNum: number) => selectedVerse === verseNum,
+    [selectedVerse]
   )
 
-  const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large']
-
-  const FILTER_LABEL_STYLE = {
-    fontSize: '0.8rem',
-    fontWeight: 700,
-    color: 'var(--text-secondary)',
-    textTransform: 'uppercase',
-    letterSpacing: '0.1em',
+  const toggleVerseSelection = (verseNum: number) => {
+    setSelectedVerse(prev => (prev === verseNum ? null : verseNum))
+    setShowPalette(true)
+    setPalettePosition({ x: 0, y: 0 })
   }
 
-  const increaseFont = () => {
-    const i = FONT_ORDER.indexOf(fontSize)
-    setFontSize(FONT_ORDER[Math.min(i + 1, FONT_ORDER.length - 1)])
-  }
-
-  const decreaseFont = () => {
-    const i = FONT_ORDER.indexOf(fontSize)
-    setFontSize(FONT_ORDER[Math.max(i - 1, 0)])
-  }
-
-  const testamentFilter = useCallback((t: Testament) => {
-    const books = CATHOLIC_BOOKS.filter((b) => b.testament === t)
-    setBook(books[0])
-    setChapter(1)
-    setBookDropdownOpen(false)
-    setBookQuery('')
-  }, [])
-
-  const goToChapter = (ch: number) => {
-    setChapter(Math.max(1, Math.min(ch, book.chapters)))
-  }
-
-  const chaptersRange = useMemo(() => {
-    return Array.from({ length: book.chapters }, (_, i) => i + 1)
-  }, [book.chapters])
-
-  const filteredBooks = useMemo(() => {
-    return CATHOLIC_BOOKS.filter((b) => b.testament === book.testament)
-  }, [book.testament])
-
-  const filteredBookOptions = useMemo(() => {
-    const q = bookQuery.trim().toLowerCase()
-    if (!q) return filteredBooks
-    return filteredBooks.filter((b) => b.name.toLowerCase().includes(q))
-  }, [filteredBooks, bookQuery])
-
-  useEffect(() => {
-    if (!bookDropdownOpen) return
-    const onPointerDown = (e: MouseEvent) => {
-      if (bookDropdownRef.current && !bookDropdownRef.current.contains(e.target as Node)) {
-        setBookDropdownOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', onPointerDown)
-    return () => document.removeEventListener('mousedown', onPointerDown)
-  }, [bookDropdownOpen])
-
-  /* Seleciona/deseleciona um versÃ­culo individual */
-  const toggleVerseSelection = (verseNum: number, shiftKey: boolean) => {
-    if (shiftKey && selectedVerses.length > 0) {
-      const lastSelected = Math.max(...selectedVerses)
-      const start = Math.min(lastSelected, verseNum)
-      const end = Math.max(lastSelected, verseNum)
-      const range = Array.from({ length: end - start + 1 }, (_, i) => start + i)
-      setSelectedVerses([...new Set([...selectedVerses, ...range])])
-    } else {
-      setSelectedVerses((prev) => {
-        if (prev.includes(verseNum)) {
-          return prev.filter((v) => v !== verseNum)
-        }
-        return [...prev, verseNum]
-      })
-    }
-    setShowPalette(selectedVerses.length > 0)
-    setPalettePosition({ x: 0, y: 0 }) // reposicionado no clique via ref se necessÃ¡rio
-  }
-
-  /* Limpa seleÃ§Ã£o */
   const clearSelection = () => {
-    setSelectedVerses([])
+    setSelectedVerse(null)
     setShowPalette(false)
   }
 
-  /* Aplica uma cor de destaque aos versÃ­culos selecionados */
   const applyHighlight = async (color: string) => {
-    if (selectedVerses.length === 0) return
-    const verseStart = Math.min(...selectedVerses)
-    const verseEnd = Math.max(...selectedVerses)
+    if (selectedVerse === null) return
+    const verseStart = selectedVerse
+    const verseEnd = selectedVerse
     try {
       await saveHighlightCloud(
         book.id,
@@ -422,33 +326,48 @@ export default function Bible() {
     }
   }
 
-  /* Remove um destaque existente */
-  const removeHighlight = async (id: number) => {
+  const handleRemove = async () => {
+    if (selectedVerse === null) return
+    const highlight = chapterHighlights.find(
+      (h) => h.verse_start <= selectedVerse && h.verse_end >= selectedVerse
+    )
+    if (highlight) {
+      await removeHighlight(highlight.id, user?.id ?? null)
+    }
+    setSelectedVerse(null)
+    setShowPalette(false)
+  }
+
+  const copyVerse = async (verseNum: number) => {
+    const book = BOOKS_BY_ID.get(chapterData.book_id)?.name || ''
+    const verse = chapterData.verses.find((v) => v.verse === verseNum)
+    const text = verse?.text || ''
+    const reference = `${book} ${chapter}:${verseNum}`
+    const content = `${reference}\n${text}`
     try {
-      await removeHighlightCloud(id, user?.id ?? null)
-      setChapterHighlights((prev) => prev.filter((h) => h.id !== id))
-    } catch {
-      // erro silencioso
+      await navigator.clipboard.writeText(content)
+      showMessage('Versículo copiado para a área de transferência', 'success')
+    } catch (err) {
+      showMessage('Erro ao copiar versículo', 'error')
     }
   }
 
   return (
     <>
-
       <div className="page-header">
         <div className="header-row">
           <div className="title-block">
-            <h1 className="page-title">BÃ­blia CatÃ³lica</h1>
+            <h1 className="page-title">BÃ­blia Catã³lica</h1>
             <p className="page-subtitle">
               73 livros (46 Antigo Testamento + 27 Novo Testamento) â€” leitura por capÃ­tulo e versÃ­culo.
             </p>
           </div>
           <div className="font-row">
-            <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">Aâˆ’</button>
+            <button onClick={() => setFontSize(fontSize === 'small' ? 'medium' : 'small')} className="font-btn" title="Diminuir fonte">Aâˆ’</button>
             <span className="font-size-value">
               {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
             </span>
-            <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
+            <button onClick={() => setFontSize(fontSize === 'small' ? 'medium' : 'small')} className="font-btn" title="Aumentar fonte">A+</button>
           </div>
           <div className="highlights-btn">
             <button
@@ -467,6 +386,21 @@ export default function Bible() {
               {showHighlights ? 'Ler menos' : 'Meus Destaques'}
               <span style={{ marginLeft: '4px', fontSize: '0.7rem' }}>ðŸ”–</span>
             </button>
+            <button
+              onClick={() => setActivePage('highlights')}
+              style={{
+                marginLeft: '8px',
+                padding: '8px 14px',
+                fontSize: '0.85rem',
+                borderRadius: 'var(--radius-xl)',
+                border: '1px solid var(--border)',
+                background: 'var(--card-bg)',
+                color: 'var(--text)',
+                cursor: 'pointer',
+              }}
+            >
+              {readLocalHighlights().length} Destaques
+            </button>
           </div>
         </div>
       </div>
@@ -474,16 +408,16 @@ export default function Bible() {
       <div className="card">
         <div className="controls-group">
           <div className="testament-row">
-            <span style={FILTER_LABEL_STYLE}>Testamento</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Testamento</span>
             <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
               <button
-                onClick={() => testamentFilter('AT')}
+                onClick={() => setBook(CATHOLIC_BOOKS.find((b) => b.testament === 'AT') || CATHOLIC_BOOKS[0])}
                 className={`pill-btn ${book.testament === 'AT' ? 'active' : ''}`}
               >
                 Antigo Testamento
               </button>
               <button
-                onClick={() => testamentFilter('NT')}
+                onClick={() => setBook(CATHOLIC_BOOKS.find((b) => b.testament === 'NT') || CATHOLIC_BOOKS[46])}
                 className={`pill-btn ${book.testament === 'NT' ? 'active' : ''}`}
               >
                 Novo Testamento
@@ -492,117 +426,119 @@ export default function Bible() {
           </div>
 
           <div className="book-row">
-          <div className="book-row" ref={bookDropdownRef} style={{ position: 'relative' }}>
-            <span style={FILTER_LABEL_STYLE}>Livro</span>
-            <button
-              type="button"
-              className="book-select-btn"
-              onClick={() => { setBookDropdownOpen((v) => !v); setBookQuery('') }}
-              aria-haspopup="listbox"
-              aria-expanded={bookDropdownOpen}
-              style={{
-                width: '100%',
-                padding: '10px 14px',
-                fontSize: '0.95rem',
-                borderRadius: 'var(--radius-xl)',
-                border: '1px solid var(--border)',
-                background: 'var(--card-bg)',
-                color: 'var(--text)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '10px',
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-            >
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{book.name}</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.8, transform: bookDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.15s ease' }}>
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-
-            {bookDropdownOpen && (
-              <div
-                role="listbox"
+            <div className="book-row" style={{ position: 'relative' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Livro</span>
+              <button
+                type="button"
+                className="book-select-btn"
+                onClick={() => { setBookDropdownOpen((v) => !v); setBookQuery('') }}
+                aria-haspopup="listbox"
+                aria-expanded={bookDropdownOpen}
                 style={{
-                  position: 'absolute',
-                  top: 'calc(100% + 8px)',
-                  left: 0,
-                  right: 0,
-                  zIndex: 50,
-                  background: 'var(--card-bg)',
+                  width: '100%',
+                  padding: '10px 14px',
+                  fontSize: '0.95rem',
+                  borderRadius: 'var(--radius-xl)',
                   border: '1px solid var(--border)',
-                  borderRadius: '16px',
-                  boxShadow: 'var(--shadow-lg)',
-                  padding: '10px',
+                  background: 'var(--card-bg)',
+                  color: 'var(--text)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                  cursor: 'pointer',
+                  textAlign: 'left',
                 }}
+                aria-haspopup="listbox"
+                aria-expanded={bookDropdownOpen}
               >
-                <input
-                  type="text"
-                  value={bookQuery}
-                  onChange={(e) => setBookQuery(e.target.value)}
-                  placeholder="Buscar livro..."
-                  autoFocus
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{book.name}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.8, transform: bookDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.15s ease' }}>
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              {bookDropdownOpen && (
+                <div
+                  role="listbox"
                   style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    fontSize: '0.9rem',
-                    borderRadius: '12px',
+                    position: 'absolute',
+                    top: 'calc(100% + 8px)',
+                    left: 0,
+                    right: 0,
+                    zIndex: 50,
+                    background: 'var(--card-bg)',
                     border: '1px solid var(--border)',
-                    background: 'var(--bg)',
-                    color: 'var(--text)',
-                    marginBottom: '8px',
-                    boxSizing: 'border-box',
-                    outline: 'none',
+                    borderRadius: '16px',
+                    boxShadow: 'var(--shadow-lg)',
+                    padding: '10px',
                   }}
-                />
-                <div style={{ maxHeight: '256px', overflowY: 'auto', paddingRight: '2px' }}>
-                  {filteredBookOptions.length === 0 ? (
-                    <div style={{ padding: '10px 8px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Nenhum livro encontrado.</div>
-                  ) : (
-                    filteredBookOptions.map((b) => {
-                      const active = b.id === book.id
-                      return (
-                        <button
-                          key={b.id}
-                          type="button"
-                          onClick={() => {
-                            setBook(b)
-                            setChapter(1)
-                            setBookDropdownOpen(false)
-                            setBookQuery('')
-                          }}
-                          style={{
-                            width: '100%',
-                            textAlign: 'left',
-                            padding: '10px 12px',
-                            borderRadius: '10px',
-                            border: 'none',
-                            background: active ? 'rgba(212, 175, 55, 0.14)' : 'transparent',
-                            color: active ? 'var(--accent-start)' : 'var(--text)',
-                            fontWeight: active ? 700 : 500,
-                            cursor: 'pointer',
-                            display: 'block',
-                          }}
-                          onMouseEnter={(e) => { if (!active) e.currentTarget.style.background = 'var(--bg-secondary, rgba(0,0,0,0.04))' }}
-                          onMouseLeave={(e) => { if (!active) e.currentTarget.style.background = 'transparent' }}
-                        >
-                          {b.name}
-                        </button>
-                      )
-                    })
-                  )}
+                >
+                  <input
+                    type="text"
+                    value={bookQuery}
+                    onChange={(e) => setBookQuery(e.target.value)}
+                    placeholder="Buscar livro..."
+                    autoFocus
+                    style={{
+                      width: '100%',
+                      padding: '10px 12px',
+                      fontSize: '0.9rem',
+                      borderRadius: '12px',
+                      border: '1px solid var(--border)',
+                      background: 'var(--bg)',
+                      color: 'var(--text)',
+                      marginBottom: '8px',
+                      boxSizing: 'border-box',
+                      outline: 'none',
+                    }}
+                  />
+                  <div style={{ maxHeight: '256px', overflowY: 'auto', paddingRight: '2px' }}>
+                    {filteredBookOptions.length === 0 ? (
+                      <div style={{ padding: '10px 8px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Nenhum livro encontrado.</div>
+                    ) : (
+                      filteredBookOptions.map((b) => {
+                        const active = b.id === book.id
+                        return (
+                          <button
+                            key={b.id}
+                            type="button"
+                            onClick={() => {
+                              setBook(b)
+                              setChapter(1)
+                              setBookDropdownOpen(false)
+                              setBookQuery('')
+                            }}
+                            style={{
+                              width: '100%',
+                              textAlign: 'left',
+                              padding: '10px 12px',
+                              borderRadius: '10px',
+                              border: 'none',
+                              background: active ? 'rgba(212, 175, 55, 0.14)' : 'transparent',
+                              color: active ? 'var(--accent-start)' : 'var(--text)',
+                              fontWeight: active ? 700 : 500,
+                              cursor: 'pointer',
+                              display: 'block',
+                            }}
+                            onMouseEnter={(e) => { if (!active) e.currentTarget.style.background = 'var(--bg-secondary, rgba(0,0,0,0.04))' }}
+                            onMouseLeave={(e) => { if (!active) e.currentTarget.style.background = 'transparent' }}
+                          >
+                            {b.name}
+                          </button>
+                        )
+                      })
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
           </div>
           <div className="chapter-row">
-            <span style={FILTER_LABEL_STYLE}>CapÃ­tulo</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)' }}>CapÃ­tulo</span>
             <div className="chapter-controls">
               <button
-                onClick={() => goToChapter(chapter - 1)}
+                onClick={() => setChapter(chapter - 1)}
                 disabled={chapter <= 1}
                 className="bible-nav-btn"
               >
@@ -610,7 +546,7 @@ export default function Bible() {
               </button>
               <select
                 value={chapter}
-                onChange={(e) => goToChapter(parseInt(e.target.value, 10))}
+                onChange={(e) => setChapter(parseInt(e.target.value, 10))}
                 className="bible-chapter-select"
               >
                 {chaptersRange.map((ch) => (
@@ -620,7 +556,7 @@ export default function Bible() {
                 ))}
               </select>
               <button
-                onClick={() => goToChapter(chapter + 1)}
+                onClick={() => setChapter(chapter + 1)}
                 disabled={chapter >= book.chapters}
                 className="bible-nav-btn"
               >
@@ -662,10 +598,11 @@ export default function Bible() {
                 <p
                   key={verseId}
                   id={verseId}
-                  onClick={(e) => toggleVerseSelection(v.verse, e.shiftKey)}
+                  className={`verse-row ${isSelected ? 'selected' : ''}`}
+                  onClick={(e) => toggleVerseSelection(v.verse)}
                   onMouseDown={(e) => {
                     // Reposiciona a paleta prÃ³xima ao versÃ­culo clicado
-                    if (selectedVerses.length > 0 || !isSelected) {
+                    if (selectedVerse !== null) {
                       setPalettePosition({ x: e.clientX, y: e.clientY })
                     }
                   }}
@@ -724,7 +661,7 @@ export default function Bible() {
             })}
 
             {/* Paleta flutuante de cores */}
-            {showPalette && selectedVerses.length > 0 && (
+            {showPalette && selectedVerse !== null && (
               <div
                 style={{
                   position: 'absolute',
@@ -750,10 +687,10 @@ export default function Bible() {
                   letterSpacing: '0.1em',
                   marginBottom: '4px',
                 }}>
-                  Marcar {selectedVerses.length === 1 ? 'versÃ­culo' : 'versÃ­culos'}
+                  Destacar versículo
                 </div>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  {HIGHLIGHT_COLORS.map((c) => (
+                  {warmColors.map((c) => (
                     <button
                       key={c.value}
                       onClick={() => applyHighlight(c.value)}
@@ -766,97 +703,105 @@ export default function Bible() {
                         cursor: 'pointer',
                         transition: 'transform 0.1s ease, border-color 0.2s ease',
                       }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.transform = 'scale(1.15)'
-                        e.currentTarget.style.borderColor = 'var(--accent-start)'
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.transform = 'scale(1)'
-                        e.currentTarget.style.borderColor = 'var(--border)'
-                      }}
                       title={c.label}
                     />
                   ))}
                 </div>
-                <button
-                  onClick={clearSelection}
-                  style={{
-                    padding: '6px 12px',
-                    fontSize: '0.85rem',
-                    borderRadius: 'var(--radius-xl)',
-                    border: '1px solid var(--border)',
-                    background: 'transparent',
-                    color: 'var(--text-secondary)',
-                    cursor: 'pointer',
-                    marginTop: '4px',
-                  }}
-                >
-                  Cancelar
-                </button>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  <button
+                    onClick={handleRemove}
+                    style={{
+                      padding: '6px 12px',
+                      fontSize: '0.85rem',
+                      borderRadius: 'var(--radius-xl)',
+                      border: '1px solid var(--border)',
+                      background: 'transparent',
+                      color: 'var(--text-secondary)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Remover
+                  </button>
+                  <button
+                    onClick={() => copyVerse(selectedVerse)}
+                    style={{
+                      padding: '6px 12px',
+                      fontSize: '0.85rem',
+                      borderRadius: 'var(--radius-xl)',
+                      border: '1px solid var(--border)',
+                      background: 'var(--accent-start)',
+                      color: '#fff',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Copiar
+                  </button>
+                </div>
               </div>
             )}
+
           </div>
         </div>
       )}
-    {showHighlights && (
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        background: 'rgba(0,0,0,0.5)',
-        zIndex: 1000,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
+
+      {showHighlights && (
         <div style={{
-          background: 'var(--card-bg)',
-          borderRadius: 'var(--radius-2xl)',
-          padding: '24px',
-          maxWidth: '90%',
-          maxHeight: '90%',
-          overflow: 'auto',
-          border: '1px solid var(--border)',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0,0,0,0.5)',
+          zIndex: 1000,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}>
           <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: '20px',
+            background: 'var(--card-bg)',
+            borderRadius: 'var(--radius-2xl)',
+            padding: '24px',
+            maxWidth: '90%',
+            maxHeight: '90%',
+            overflow: 'auto',
+            border: '1px solid var(--border)',
           }}>
-            <h1 className="page-title" style={{ margin: 0, fontSize: '1.5rem' }}>Meus Destaques</h1>
-            <button
-              onClick={() => setShowHighlights(false)}
-              style={{
-                padding: '6px 12px',
-                fontSize: '0.9rem',
-                borderRadius: 'var(--radius-xl)',
-                border: '1px solid var(--border)',
-                background: 'transparent',
-                color: 'var(--text-secondary)',
-                cursor: 'pointer',
-                margin: 0,
-                float: 'right',
-              }}
-            >
-              Fechar
-            </button>
-          </div>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-            gap: '16px',
-            padding: '0 1rem 2rem',
-          }}>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center' }}>
-              Carregando destaques...
-            </p>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: '20px',
+            }}>
+              <h1 className="page-title" style={{ margin: 0, fontSize: '1.5rem' }}>Meus Destaques</h1>
+              <button
+                onClick={() => setShowHighlights(false)}
+                style={{
+                  padding: '6px 12px',
+                  fontSize: '0.9rem',
+                  borderRadius: 'var(--radius-xl)',
+                  border: '1px solid var(--border)',
+                  background: 'transparent',
+                  color: 'var(--text-secondary)',
+                  cursor: 'pointer',
+                  float: 'right',
+                }}
+              >
+                Fechar
+              </button>
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+              gap: '16px',
+              padding: '0 1rem 2rem',
+            }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center' }}>
+                Carregando destaques...
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    )}
-  </>
+      )}
+    </>
   )
 }

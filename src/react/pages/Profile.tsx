@@ -614,10 +614,7 @@ export default function Profile() {
   )}
 </div>
 
-      <div
-  onClick={() => setIsExpandedLembreteDiario(!isExpandedLembreteDiario)}
-  style={{ cursor: 'pointer' }}
->
+      <div onClick={() => setIsExpandedLembreteDiario(!isExpandedLembreteDiario)} style={{ cursor: 'pointer' }}>
   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
     <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Lembrete Diário de Oração</span>
     <span style={{

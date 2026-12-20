@@ -408,7 +408,8 @@ export default function Bible() {
   }
 
   return (
-    <section className="page-content">
+    <>
+
       <div className="page-header">
         <div className="header-row">
           <div className="title-block">
@@ -745,5 +746,5 @@ export default function Bible() {
         </div>
       </div>
     )}
-  )
+  </>
 }

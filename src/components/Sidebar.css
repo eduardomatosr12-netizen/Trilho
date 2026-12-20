@@ -1,8 +1,8 @@
-/* ==========================================================================
-   Trilho — Design system (Soft UI / Neumorfismo sutil)
+﻿/* ==========================================================================
+   Trilho â€” Design system (Soft UI / Neumorfismo sutil)
    ========================================================================== */
 
-/* --- Variáveis de tema: Modo Claro (Papel Quente / Dia) --- */
+/* --- VariÃ¡veis de tema: Modo Claro (Papel Quente / Dia) --- */
 :root {
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
@@ -31,7 +31,7 @@
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* --- Variáveis de tema: Modo Escuro (Vigília / Noite) --- */
+/* --- VariÃ¡veis de tema: Modo Escuro (VigÃ­lia / Noite) --- */
 .dark {
   --bg: #121110;
   --sidebar-bg: #1C1A18;
@@ -177,7 +177,7 @@ html, body, #root {
   box-shadow: 0 4px 12px var(--accent-glow);
 }
 
-/* --- Tema: toggle no rodapé da sidebar --- */
+/* --- Tema: toggle no rodapÃ© da sidebar --- */
 .sidebar-footer {
   padding: 16px 20px 28px;
   border-top: 1px solid var(--border);
@@ -228,7 +228,7 @@ html, body, #root {
   letter-spacing: 0.08em;
 }
 
-/* --- Animação de entrada do toast/card --- */
+/* --- AnimaÃ§Ã£o de entrada do toast/card --- */
 @keyframes slideIn {
   from {
     opacity: 0;
@@ -240,7 +240,7 @@ html, body, #root {
   }
 }
 
-/* --- Card da citação do santo no rodapé --- */
+/* --- Card da citaÃ§Ã£o do santo no rodapÃ© --- */
 .saint-card {
   background: var(--card-secondary);
   border: 1px solid var(--border);
@@ -256,7 +256,7 @@ html, body, #root {
 }
 
 .saint-card::before {
-  content: "“";
+  content: "â€œ";
   position: absolute;
   top: 8px;
   left: 12px;
@@ -278,7 +278,7 @@ html, body, #root {
   letter-spacing: 0.1em;
 }
 
-/* --- Conteúdo principal --- */
+/* --- ConteÃºdo principal --- */
 .main-content {
   flex: 1;
   min-width: 0;
@@ -315,7 +315,7 @@ html, body, #root {
   color: var(--text-secondary);
 }
 
-/* --- Cabeçalho das views de leitura: título + controle de fonte na mesma linha --- */
+/* --- CabeÃ§alho das views de leitura: tÃ­tulo + controle de fonte na mesma linha --- */
 .header-row {
   display: flex;
   flex-direction: column;
@@ -348,7 +348,7 @@ html, body, #root {
   margin: 0;
 }
 
-/* Botões de fonte circulares uniformes (w-9 h-9 rounded-full) */
+/* BotÃµes de fonte circulares uniformes (w-9 h-9 rounded-full) */
 .font-btn {
   width: 2.25rem;
   height: 2.25rem;
@@ -360,7 +360,7 @@ html, body, #root {
   padding: 0;
 }
 
-/* --- Botão primário (gradiente dourado) --- */
+/* --- BotÃ£o primÃ¡rio (gradiente dourado) --- */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -453,7 +453,7 @@ html, body, #root {
   color: #fff !important;
 }
 
-/* Card secundário (inativo) */
+/* Card secundÃ¡rio (inativo) */
 .card.secondary {
   background: var(--card-secondary);
 }
@@ -514,7 +514,7 @@ html, body, #root {
   white-space: nowrap;
 }
 
-/* --- Coluna de leitura (Liturgia, Bíblia, Orações) --- */
+/* --- Coluna de leitura (Liturgia, BÃ­blia, OraÃ§Ãµes) --- */
 .reading-column {
   max-width: 680px;
   margin: 0 auto;
@@ -556,7 +556,7 @@ html, body, #root {
   display: block;
 }
 
-/* --- Cabeçalho da Liturgia com data e badge --- */
+/* --- CabeÃ§alho da Liturgia com data e badge --- */
 .lit-day {
   display: flex;
   align-items: center;
@@ -596,7 +596,7 @@ html, body, #root {
   box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
 }
 
-/* --- Tabs interativos (cards em pílulas) --- */
+/* --- Tabs interativos (cards em pÃ­lulas) --- */
 .tab-list {
   display: flex;
   gap: 8px;
@@ -645,7 +645,7 @@ html, body, #root {
   box-shadow: 0 4px 12px var(--accent-glow);
 }
 
-/* --- Cards interativos (seleção estilo pílula) --- */
+/* --- Cards interativos (seleÃ§Ã£o estilo pÃ­lula) --- */
 .pill-grid {
   display: flex;
   gap: 10px;
@@ -690,7 +690,7 @@ html, body, #root {
   fill: currentColor;
 }
 
-/* --- Toggle switch (ex: "Exibir números dos versículos") --- */
+/* --- Toggle switch (ex: "Exibir nÃºmeros dos versÃ­culos") --- */
 .toggle-switch {
   position: relative;
   flex-shrink: 0;
@@ -733,7 +733,7 @@ html, body, #root {
   outline-offset: 2px;
 }
 
-/* --- Lista de orações --- */
+/* --- Lista de oraÃ§Ãµes --- */
 .prayer-list {
   display: flex;
   flex-direction: column;
@@ -815,7 +815,7 @@ html, body, #root {
   color: var(--accent-start);
 }
 
-/* --- Contador do terço (mostrador circular) --- */
+/* --- Contador do terÃ§o (mostrador circular) --- */
 .rosary-center {
   display: flex;
   flex-direction: column;
@@ -1028,7 +1028,7 @@ html, body, #root {
   margin-top: 12px;
 }
 
-/* --- Checkbox list (Confissão) --- */
+/* --- Checkbox list (ConfissÃ£o) --- */
 .checkbox-list {
   display: flex;
   flex-direction: column;
@@ -1072,7 +1072,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   border-color: var(--accent-start);
 }
 
-/* --- Rodapé da página --- */
+/* --- RodapÃ© da pÃ¡gina --- */
 .page-footer-note {
   font-size: 0.85rem;
   color: var(--text-secondary);
@@ -1080,7 +1080,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   margin-top: 2rem;
 }
 
-/* --- Bíblia: controles de navegação de capítulo (Anterior / capítulo / Próximo) --- */
+/* --- BÃ­blia: controles de navegaÃ§Ã£o de capÃ­tulo (Anterior / capÃ­tulo / PrÃ³ximo) --- */
 .bible-nav-btn {
   appearance: none;
   display: inline-flex;
@@ -1132,7 +1132,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   border-color: var(--accent-start);
 }
 
-/* --- Cabeçalho e drawer móveis (base: ocultos em desktop) --- */
+/* --- CabeÃ§alho e drawer mÃ³veis (base: ocultos em desktop) --- */
 .mobile-header,
 .mobile-drawer,
 .mobile-backdrop {
@@ -1221,7 +1221,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
 
 /* --- Responsividade --- */
 
-/* Desktop (≥768px): sidebar fixa à esquerda, layout em linha */
+/* Desktop (â‰¥768px): sidebar fixa Ã  esquerda, layout em linha */
 @media (min-width: 768px) {
   .app {
     flex-direction: row;
@@ -1256,7 +1256,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
 }
 
-/* Mobile (<768px): cabeçalho superior com hambúrguer + drawer deslizante */
+/* Mobile (<768px): cabeÃ§alho superior com hambÃºrguer + drawer deslizante */
 @media (max-width: 767px) {
   .app {
     flex-direction: column;
@@ -1345,7 +1345,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
     padding: 10px 14px;
   }
 
-  /* Padding confortável e tipografia legível em telas estreitas (py-5 px-4) */
+  /* Padding confortÃ¡vel e tipografia legÃ­vel em telas estreitas (py-5 px-4) */
   .main-content {
     padding: 1.25rem 1rem;
   }
@@ -1425,7 +1425,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
 }
 
-/* --- Cabeçalho da Liturgia: título e cápsula de data empilhados no mobile, lado a lado em sm+ --- */
+/* --- CabeÃ§alho da Liturgia: tÃ­tulo e cÃ¡psula de data empilhados no mobile, lado a lado em sm+ --- */
 .header-top {
   display: flex;
   flex-direction: column;
@@ -1443,7 +1443,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
 }
 
-/* --- Bíblia: barra de filtros (Testamento · Livro · Capítulo) --- */
+/* --- BÃ­blia: barra de filtros (Testamento Â· Livro Â· CapÃ­tulo) --- */
 .bible-controls {
   display: flex;
   flex-direction: column;
@@ -1530,7 +1530,9 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
     width: auto;
   }
   .book-row {
-    flex: 1;
+    flex: 0 0 16rem;
+    width: 16rem;
+    max-width: 100%;
     min-width: 0;
   }
   .chapter-row {
@@ -1553,7 +1555,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
 }
 
-/* --- Terço: pílulas de mistério centralizadas e com quebra de linha no mobile --- */
+/* --- TerÃ§o: pÃ­lulas de mistÃ©rio centralizadas e com quebra de linha no mobile --- */
 .mystery-pills {
   display: flex;
   gap: 8px;
@@ -1584,7 +1586,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   }
 }
 
-/* --- Salmo Responsorial: formatação litúrgica (refrão + estrofes) --- */
+/* --- Salmo Responsorial: formataÃ§Ã£o litÃºrgica (refrÃ£o + estrofes) --- */
 .salmo-refrao {
   display: inline-flex;
   align-items: flex-start;
@@ -1651,7 +1653,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   box-shadow: var(--shadow-inset);
 }
 
-/* --- Liturgia: seletor de data em cápsula unificada --- */
+/* --- Liturgia: seletor de data em cÃ¡psula unificada --- */
 .date-nav {
   display: flex;
   align-items: center;
@@ -1718,7 +1720,7 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   flex-shrink: 0;
 }
 
-/* Input nativo de data: oculto, mas mantém estado e showPicker() */
+/* Input nativo de data: oculto, mas mantÃ©m estado e showPicker() */
 .date-native-input {
   position: absolute;
   width: 1px;
@@ -1767,3 +1769,5 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
 .offline-banner span:first-child {
   font-size: 1.1rem;
 }
+
+

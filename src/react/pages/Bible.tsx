@@ -706,85 +706,39 @@ export default function Bible() {
             {/* Paleta flutuante de cores */}
             {showPalette && selectedVerse !== null && (
               <div
-                style={{
-                  position: 'absolute',
-                  top: palettePosition.y,
-                  left: palettePosition.x,
-                  zIndex: 100,
-                  background: 'var(--card-bg)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius-2xl)',
-                  padding: '12px',
-                  boxShadow: 'var(--shadow-lg)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px',
-                  minWidth: '200px',
-                }}
+                className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[92vw] w-full bg-[#F2EFE9]/95 dark:bg-[#1C1A18]/95 backdrop-blur-md border-[#2C2621]/15 dark:border-[#EAE6DF]/15 rounded-full shadow-xl p-2.5 flex flex-col md:flex-row items-center justify-center gap-2"
               >
-                <div style={{
-                  fontSize: '0.8rem',
-                  fontWeight: 700,
-                  color: 'var(--text-secondary)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  marginBottom: '4px',
-                }}>
+                <div className="text-sm font-medium text-gray-800 dark:text-gray-300">
                   Destacar versículo
                 </div>
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <div className="flex items-center gap-2">
                   {warmColors.map((c) => (
                     <button
                       key={c.value}
                       onClick={() => applyHighlight(c.value)}
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '50%',
-                        border: '2px solid var(--border)',
-                        background: c.value,
-                        cursor: 'pointer',
-                        transition: 'transform 0.1s ease, border-color 0.2s ease',
-                      }}
+                      className="w-8 h-8 rounded-full border-2 border-[#2C2621]/15 dark:border-[#EAE6DF]/15 bg-[#F2EFE9]/95 dark:bg-[#1C1A18]/95"
                       title={c.label}
                     />
                   ))}
-                </div>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   <button
                     onClick={handleRemove}
-                    style={{
-                      padding: '6px 12px',
-                      fontSize: '0.85rem',
-                      borderRadius: 'var(--radius-xl)',
-                      border: '1px solid var(--border)',
-                      background: 'transparent',
-                      color: 'var(--text-secondary)',
-                      cursor: 'pointer',
-                    }}
+                    className="px-2 py-1 text-sm font-medium text-gray-800 dark:text-gray-300 border-2 border-[#2C2621]/15 dark:border-[#EAE6DF]/15 bg-[#F2EFE9]/95 dark:bg-[#1C1A18]/95 rounded-full"
                   >
                     Remover
                   </button>
                   <button
                     onClick={() => copyVerse(selectedVerse)}
-                    style={{
-                      padding: '6px 12px',
-                      fontSize: '0.85rem',
-                      borderRadius: 'var(--radius-xl)',
-                      border: '1px solid var(--border)',
-                      background: 'var(--accent-start)',
-                      color: '#fff',
-                      cursor: 'pointer',
-                    }}
+                    className="px-2 py-1 text-sm font-medium text-white bg-[#0F1826] rounded-full"
                   >
                     Copiar
                   </button>
+                  <button
+                    onClick={() => setShowPalette(false)}
+                    className="px-1 py-0.5 text-sm text-gray-600 dark:text-gray-400 border-2 border-[#2C2621]/15 dark:border-[#EAE6DF]/15 bg-[#F2EFE9]/95 dark:bg-[#1C1A18]/95 rounded-full"
+                  >
+                    ×
+                  </button>
                 </div>
-                {copyFeedback && (
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                    {copyFeedback}
-                  </div>
-                )}
               </div>
             )}
 

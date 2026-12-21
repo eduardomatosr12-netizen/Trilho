@@ -1,11 +1,19 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { PassoTerco, TipoTercoId, todosTerços } from '../data/tercos';
-import './Terco.css';
 
-interface TercoProps {
-  darkMode?: boolean;
-  onVoltar?: () => void;
-}
+const ACCENT_START = '#9C7B43';
+const ACCENT_END = '#B89352';
+const ACCENT_GRADIENT = `linear-gradient(135deg, ${ACCENT_START}, ${ACCENT_END})`;
+const CARD_BG_LIGHT = '#F2EFE9';
+const CARD_BG_DARK = '#1C1A18';
+const TEXT_LIGHT = '#2C2621';
+const TEXT_DARK = '#EAE6DF';
+const TEXT_SECONDARY_LIGHT = '#7A7067';
+const TEXT_SECONDARY_DARK = '#8E877E';
+const BORDER_LIGHT = '#E7E2DA';
+const BORDER_DARK = '#2A2824';
+const BG_LIGHT = '#FAF8F5';
+const BG_DARK = '#121110';
 
 const NomesTerços = [
   { id: 'mariano', nome: 'Santo Terço / Rosário' },
@@ -17,11 +25,15 @@ const NomesTerços = [
 
 const NomesMistérios = ['Gozosos', 'Dolorosos', 'Gloriosos', 'Luminosos'] as const;
 
+interface TercoProps {
+  darkMode?: boolean;
+  onVoltar?: () => void;
+}
+
 export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
   const [tipoTerco, setTipoTerco] = useState<TipoTercoId>('mariano');
   const [passos, setPassos] = useState<PassoTerco[]>(todosTerços.mariano.passos);
   const [currentStep, setCurrentStep] = useState<number>(0);
-  const [misticoSelecionado, setMisticoSelecionado] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
   // Carrega os passos quando o tipo de terço muda
@@ -29,19 +41,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
     const novosPassos = todosTerços[tipoTerco].passos;
     setPassos(novosPassos);
     setCurrentStep(0);
-    setMisticoSelecionado(tipoTerco === 'mariano' ? 0 : 0);
   }, [tipoTerco]);
-
-  // Atualiza passos quando mistério muda (apenas para terço marianês)
-  useEffect(() => {
-    if (tipoTerco === 'mariano' && todosTerços.mariano.mistérios) {
-      const novosPassos = todosTerços.mariano.mistérios[misticoSelecionado] || [];
-      if (novosPassos.length > 0) {
-        setPassos(novosPassos);
-        setCurrentStep(0);
-      }
-    }
-  }, [misticoSelecionado]);
 
   const calcularPorcentagem = useCallback(() => {
     if (passos.length <= 1) return 0;
@@ -109,126 +109,338 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
   const handleTipoTercoChange = (novoTipoTerco: TipoTercoId) => {
     if (tipoTerco !== novoTipoTerco) {
       setTipoTerco(novoTipoTerco);
-      setMisticoSelecionado(0);
     }
   };
 
-  const handleMisticoChange = (indice: number) => {
-    if (tipoTerco === 'mariano' && NomesMistérios[indice] !== NomesMistérios[misticoSelecionado]) {
-      setMisticoSelecionado(indice);
-    }
-  };
+  const isDarkMode = darkMode;
+  const cardBg = isDarkMode ? CARD_BG_DARK : CARD_BG_LIGHT;
+  const textColor = isDarkMode ? TEXT_DARK : TEXT_LIGHT;
+  const textSecondary = isDarkMode ? TEXT_SECONDARY_DARK : TEXT_SECONDARY_LIGHT;
+  const borderColor = isDarkMode ? BORDER_DARK : BORDER_LIGHT;
+  const bgPrimary = isDarkMode ? BG_DARK : BG_LIGHT;
 
   const passoAtual = passos[currentStep] || passos[0];
   const porcentagem = calcularPorcentagem();
 
   return (
-    <div className={`terco-container ${darkMode ? 'dark' : 'light'}`}>
-      {/* Header */}
-      <div className="terco-header">
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '24px',
+        maxWidth: '1000px',
+        margin: '0 auto',
+        padding: '24px',
+        minHeight: '100vh',
+        backgroundColor: bgPrimary,
+        color: textColor,
+        fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      }}
+    >
+      {/* ============ CABEÇALHO DA TELA ============ */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '8px',
+          marginBottom: '8px',
+        }}
+      >
         {onVoltar && (
-          <button onClick={onVoltar} className="terco-voltar-btn">
+          <button
+            onClick={onVoltar}
+            style={{
+              alignSelf: 'flex-start',
+              background: 'none',
+              border: 'none',
+              color: textSecondary,
+              cursor: 'pointer',
+              fontSize: '16px',
+              padding: '8px 16px',
+              borderRadius: '8px',
+              transition: 'all 0.2s ease',
+            }}
+          >
             ← Voltar
           </button>
         )}
-        <h2 className="terco-titulo">Terço</h2>
+        <h1
+          style={{
+            fontFamily: 'Georgia, "Times New Roman", serif',
+            fontSize: '2.25rem',
+            fontWeight: '700',
+            color: textColor,
+            margin: 0,
+            letterSpacing: '-0.01em',
+          }}
+        >
+          Terço
+        </h1>
       </div>
 
-      {/* Seletor de Terços */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
+      {/* ============ SELETOR DE TERÇOS ============ */}
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '12px',
+          marginBottom: '24px',
+        }}
+      >
         {NomesTerços.map((terco) => (
           <button
             key={terco.id}
             onClick={() => handleTipoTercoChange(terco.id)}
-            className={`terco-select-btn ${tipoTerco === terco.id ? 'active' : ''}`}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 20px',
+              background: tipoTerco === terco.id ? ACCENT_GRADIENT : cardBg,
+              border: `1px solid ${tipoTerco === terco.id ? ACCENT_END : borderColor}`,
+              borderRadius: '24px',
+              fontFamily: 'inherit',
+              fontSize: '0.9rem',
+              fontWeight: '700',
+              color: tipoTerco === terco.id ? '#fff' : textSecondary,
+              cursor: 'pointer',
+              transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s',
+              boxShadow: tipoTerco === terco.id ? '0 4px 12px rgba(156, 123, 67, 0.35)' : 'none',
+            }}
           >
             {terco.nome}
           </button>
         ))}
       </div>
 
-      {/* Seletor de Mistérios (apenas para terço marianês) */}
-      {tipoTerco === 'mariano' && (
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
-          {NomesMistérios.map((mistico, indice) => (
-            <button
-              key={mistico}
-              onClick={() => handleMisticoChange(indice)}
-              className={`terco-mistico-btn ${misticoSelecionado === indice ? 'active' : ''}`}
-            >
-              {mistico}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Contador Progresso */}
-      <div className="terco-progress-container">
-        <div className="terco-circo-container">
-          <svg
-            viewBox="0 0 100 100"
-            className="terco-circo-svg"
-            onClick={handleCircleClick}
-            style={{ cursor: 'pointer' }}
-          >
-            {/* Círculo de fundo */}
-            <circle
-              cx="50"
-              cy="50"
-              r="45"
-              className="terco-circo-fundo"
-            />
-            {/* Círculo de progresso com gradiente */}
-            <defs>
-              <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#9C7B43" />
-                <stop offset="100%" stopColor="#B89352" />
-              </linearGradient>
-            </defs>
-            <circle
-              cx="50"
-              cy="50"
-              r="45"
-              className="terco-circo-progresso"
-              strokeDasharray="282.74"
-              strokeDashoffset={282.74 * (1 - porcentagem / 100)}
-              fill="transparent"
-            />
-          </svg>
-          <div className="terco-circo-text">
-            <span className="terco-porcentagem">{Math.round(porcentagem)}%</span>
-          </div>
+      {/* ============ CONTADOR DE PROGRESSO CIRCULAR ============ */}
+      <div
+        style={{
+          position: 'relative',
+          width: '200px',
+          height: '200px',
+          marginBottom: '24px',
+          cursor: 'pointer',
+        }}
+        onClick={handleCircleClick}
+      >
+        <svg
+          viewBox="0 0 100 100"
+          style={{
+            width: '100%',
+            height: '100%',
+            transform: 'rotate(-90deg)',
+          }}
+        >
+          {/* Círculo de fundo */}
+          <circle
+            cx="50"
+            cy="50"
+            r="45"
+            fill="none"
+            stroke={isDarkMode ? '#4a4a6a' : '#adb5bd'}
+            strokeWidth="8"
+            opacity="0.2"
+          />
+          {/* Círculo de progresso com gradiente */}
+          <defs>
+            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor={ACCENT_START} />
+              <stop offset="100%" stopColor={ACCENT_END} />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="50"
+            cy="50"
+            r="45"
+            fill="transparent"
+            stroke="url(#progressGradient)"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeDasharray="282.74"
+            strokeDashoffset={282.74 * (1 - porcentagem / 100)}
+            style={{
+              transition: 'stroke-dashoffset 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)',
+            }}
+          />
+        </svg>
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            fontSize: '18px',
+            fontWeight: '600',
+            color: textColor,
+          }}
+        >
+          {Math.round(porcentagem)}%
         </div>
       </div>
 
-      {/* Card da Conta Atual */}
-      <div className="terco-card">
-        <div className="terco-secao">{passoAtual.secao}</div>
+      {/* ============ CARD DA CONTA ATUAL ============ */}
+      <div
+        style={{
+          background: cardBg,
+          borderRadius: '16px',
+          padding: '24px',
+          marginBottom: '20px',
+          width: '100%',
+          maxWidth: '600px',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
+          border: `1px solid ${borderColor}`,
+        }}
+      >
+        <div
+          style={{
+            fontSize: '18px',
+            fontWeight: '600',
+            color: textColor,
+            marginBottom: '8px',
+          }}
+        >
+          {passoAtual.secao}
+        </div>
         {passoAtual.subtitulo && (
-          <div className="terco-subtitulo">{passoAtual.subtitulo}</div>
+          <div
+            style={{
+              fontSize: '14px',
+              color: textSecondary,
+              fontStyle: 'italic',
+              marginBottom: '16px',
+              lineHeight: 1.4,
+            }}
+          >
+            {passoAtual.subtitulo}
+          </div>
         )}
-        <div className="terco-nome-conta">
-          <span className="terco-badge">{passoAtual.nomeConta}</span>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            marginBottom: '16px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span
+            style={{
+              background: ACCENT_GRADIENT,
+              color: '#fff',
+              padding: '6px 12px',
+              borderRadius: '12px',
+              fontSize: '14px',
+              fontWeight: '500',
+            }}
+          >
+            {passoAtual.nomeConta}
+          </span>
           {passos.length > 0 && (
-            <span className="terco-contador">
+            <span
+              style={{
+                fontSize: '12px',
+                color: textSecondary,
+                background: cardBg,
+                padding: '4px 8px',
+                borderRadius: '8px',
+                border: `1px solid ${borderColor}`,
+              }}
+            >
               Conta {currentStep + 1} de {passos.length}
             </span>
           )}
         </div>
-        <div className="terco-texto-oracao">
+        <div
+          style={{
+            fontSize: '16px',
+            lineHeight: 1.6,
+            textAlign: 'justify',
+            color: textColor,
+          }}
+        >
           {passoAtual.textoOracao}
         </div>
       </div>
 
-      {/* Botões de Navegação */}
-      <div className="terco-botoes">
-        <button onClick={voltar} disabled={currentStep <= 0 || isAnimating}>
+      {/* ============ BOTÕES DE NAVEGAÇÃO ============ */}
+      <div
+        style={{
+          display: 'flex',
+          gap: '12px',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          width: '100%',
+          maxWidth: '600px',
+        }}
+      >
+        <button
+          onClick={voltar}
+          disabled={currentStep <= 0 || isAnimating}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '12px 24px',
+            background: tipoTerco === 'mariano' ? ACCENT_GRADIENT : cardBg,
+            border: `1px solid ${tipoTerco === 'mariano' ? ACCENT_END : borderColor}`,
+            borderRadius: '12px',
+            fontFamily: 'inherit',
+            fontSize: '14px',
+            fontWeight: '500',
+            color: currentStep <= 0 || isAnimating ? textSecondary : '#fff',
+            cursor: currentStep <= 0 || isAnimating ? 'not-allowed' : 'pointer',
+            opacity: currentStep <= 0 || isAnimating ? 0.5 : 1,
+            transition: 'all 0.2s ease',
+          }}
+        >
           ← Voltar
         </button>
-        <button onClick={avancar} disabled={currentStep >= passos.length - 1 || isAnimating}>
+        <button
+          onClick={avancar}
+          disabled={currentStep >= passos.length - 1 || isAnimating}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '12px 24px',
+            background: currentStep >= passos.length - 1 || isAnimating ? cardBg : ACCENT_GRADIENT,
+            border: `1px solid ${currentStep >= passos.length - 1 || isAnimating ? borderColor : ACCENT_END}`,
+            borderRadius: '12px',
+            fontFamily: 'inherit',
+            fontSize: '14px',
+            fontWeight: '500',
+            color: currentStep >= passos.length - 1 || isAnimating ? textSecondary : '#fff',
+            cursor: currentStep >= passos.length - 1 || isAnimating ? 'not-allowed' : 'pointer',
+            opacity: currentStep >= passos.length - 1 || isAnimating ? 0.5 : 1,
+            transition: 'all 0.2s ease',
+          }}
+        >
           Próxima Conta →
         </button>
-        <button onClick={reiniciar} disabled={isAnimating}>
+        <button
+          onClick={reiniciar}
+          disabled={isAnimating}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '12px 24px',
+            background: isAnimating ? cardBg : ACCENT_GRADIENT,
+            border: `1px solid ${isAnimating ? borderColor : ACCENT_END}`,
+            borderRadius: '12px',
+            fontFamily: 'inherit',
+            fontSize: '14px',
+            fontWeight: '500',
+            color: isAnimating ? textSecondary : '#fff',
+            cursor: isAnimating ? 'not-allowed' : 'pointer',
+            opacity: isAnimating ? 0.5 : 1,
+            transition: 'all 0.2s ease',
+          }}
+        >
           Reiniciar
         </button>
       </div>

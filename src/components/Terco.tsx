@@ -25,6 +25,17 @@ const NomesTerços = [
 
 const NomesMistérios = ['Gozosos', 'Dolorosos', 'Gloriosos', 'Luminosos'] as const;
 
+// Mapeamento do dia da semana para os 4 conjuntos de mistérios
+const mistériosPorDia = [
+  'gloriosos',  // Domingo
+  'gozosos',    // Segunda-feira
+  'dolorosos',  // Terça-feira
+  'luminosos',  // Quarta-feira
+  'gozosos',    // Quinta-feira
+  'dolorosos',  // Sexta-feira
+  'gloriosos'   // Sábado
+] as const;
+
 interface TercoProps {
   darkMode?: boolean;
   onVoltar?: () => void;
@@ -35,6 +46,12 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
   const [passos, setPassos] = useState<PassoTerco[]>(todosTerços.mariano.passos);
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState(false);
+
+  // Determina o mistério do dia baseado na data
+  const getMisticoDoDia = useCallback((): 'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos' => {
+    const dia = new Date().getDay();
+    return mistériosPorDia[dia];
+  }, []);
 
   // Carrega os passos quando o tipo de terço muda
   useEffect(() => {

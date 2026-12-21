@@ -197,6 +197,8 @@ const warmColors = [
 export default function Bible() {
   const { user } = useSupabaseAuth()
   const [showHighlights, setShowHighlights] = useState(false)
+  const [allHighlights, setAllHighlights] = useState<CloudHighlight[]>([])
+  const [highlightsLoading, setHighlightsLoading] = useState(false)
   const [book, setBook] = useState<BibleBook>(() => {
     const joao = CATHOLIC_BOOKS.find((b) => b.id === 'joao')
     return joao || CATHOLIC_BOOKS[0]
@@ -214,12 +216,47 @@ export default function Bible() {
   const [chapterHighlights, setChapterHighlights] = useState<CloudHighlight[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
-const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
+  const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
+  const [bookQuery, setBookQuery] = useState('')
+  const [copyFeedback, setCopyFeedback] = useState<string | null>(null)
 
-  /* Seleção de versÃ­culos para marcaÃ§Ã£o */
+  /* Sele??o de vers?culos para marca??o */
   const [selectedVerse, setSelectedVerse] = useState<number | null>(null)
   const [showPalette, setShowPalette] = useState(false)
   const [palettePosition, setPalettePosition] = useState({ x: 0, y: 0 })
+
+  const filteredBookOptions = useMemo(() => {
+    const q = bookQuery.trim().toLowerCase()
+    const sameTestament = CATHOLIC_BOOKS.filter((b) => b.testament === book.testament)
+    if (!q) return sameTestament
+    return sameTestament.filter((b) => b.name.toLowerCase().includes(q))
+  }, [bookQuery, book.testament])
+
+  const chaptersRange = useMemo(
+    () => Array.from({ length: book.chapters }, (_, i) => i + 1),
+    [book.chapters]
+  )
+
+  const bookDropdownRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!bookDropdownOpen) return
+    const onPointerDown = (e: MouseEvent) => {
+      const el = bookDropdownRef.current
+      if (el && !el.contains(e.target as Node)) {
+        setBookDropdownOpen(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setBookDropdownOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [bookDropdownOpen])
 
   const loadHighlights = useCallback(
     async (b: BibleBook, ch: number) => {
@@ -232,6 +269,22 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
     },
     [user?.id]
   )
+
+  const loadAllHighlights = useCallback(async () => {
+    setHighlightsLoading(true)
+    try {
+      const all = await getAllHighlights(user?.id ?? null)
+      setAllHighlights(all)
+    } catch {
+      setAllHighlights([])
+    } finally {
+      setHighlightsLoading(false)
+    }
+  }, [user?.id])
+
+  useEffect(() => {
+    if (showHighlights) void loadAllHighlights()
+  }, [showHighlights, loadAllHighlights])
 
   const loadChapter = useCallback(
     async (b: BibleBook, ch: number) => {
@@ -333,7 +386,8 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
       (h) => h.verse_start <= selectedVerse && h.verse_end >= selectedVerse
     )
     if (highlight) {
-      await removeHighlight(highlight.id, user?.id ?? null)
+      await removeHighlightCloud(highlight.id, user?.id ?? null)
+      await loadHighlights(book, chapter)
     }
     setSelectedVerse(null)
     setShowPalette(false)
@@ -364,11 +418,23 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
             </p>
           </div>
           <div className="font-row">
-            <button onClick={() => setFontSize(fontSize === 'small' ? 'medium' : 'small')} className="font-btn" title="Diminuir fonte">Aâˆ’</button>
+            <button
+              onClick={() => setFontSize(fontSize === 'large' ? 'medium' : 'small')}
+              className="font-btn"
+              title="Diminuir fonte"
+            >
+              A-
+            </button>
             <span className="font-size-value">
               {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
             </span>
-            <button onClick={() => setFontSize(fontSize === 'small' ? 'medium' : 'small')} className="font-btn" title="Aumentar fonte">A+</button>
+            <button
+              onClick={() => setFontSize(fontSize === 'small' ? 'medium' : 'large')}
+              className="font-btn"
+              title="Aumentar fonte"
+            >
+              A+
+            </button>
           </div>
           <div className="highlights-btn">
             <button
@@ -384,23 +450,7 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
                 cursor: 'pointer',
               }}
             >
-              {showHighlights ? 'Ler menos' : 'Meus Destaques'}
-              <span style={{ marginLeft: '4px', fontSize: '0.7rem' }}>ðŸ”–</span>
-            </button>
-            <button
-              onClick={() => setActivePage('highlights')}
-              style={{
-                marginLeft: '8px',
-                padding: '8px 14px',
-                fontSize: '0.85rem',
-                borderRadius: 'var(--radius-xl)',
-                border: '1px solid var(--border)',
-                background: 'var(--card-bg)',
-                color: 'var(--text)',
-                cursor: 'pointer',
-              }}
-            >
-              {readLocalHighlights().length} Destaques
+              {showHighlights ? 'Fechar' : 'Meus Destaques'}
             </button>
           </div>
         </div>
@@ -412,13 +462,25 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Testamento</span>
             <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
               <button
-                onClick={() => setBook(CATHOLIC_BOOKS.find((b) => b.testament === 'AT') || CATHOLIC_BOOKS[0])}
+                onClick={() => {
+                  const next = CATHOLIC_BOOKS.find((b) => b.testament === 'AT') || CATHOLIC_BOOKS[0]
+                  setBook(next)
+                  setChapter(1)
+                  setBookDropdownOpen(false)
+                  setBookQuery('')
+                }}
                 className={`pill-btn ${book.testament === 'AT' ? 'active' : ''}`}
               >
                 Antigo Testamento
               </button>
               <button
-                onClick={() => setBook(CATHOLIC_BOOKS.find((b) => b.testament === 'NT') || CATHOLIC_BOOKS[46])}
+                onClick={() => {
+                  const next = CATHOLIC_BOOKS.find((b) => b.testament === 'NT') || CATHOLIC_BOOKS[46]
+                  setBook(next)
+                  setChapter(1)
+                  setBookDropdownOpen(false)
+                  setBookQuery('')
+                }}
                 className={`pill-btn ${book.testament === 'NT' ? 'active' : ''}`}
               >
                 Novo Testamento
@@ -427,7 +489,7 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
           </div>
 
           <div className="book-row">
-            <div className="book-row" style={{ position: 'relative' }}>
+            <div className="book-row" style={{ position: 'relative' }} ref={bookDropdownRef}>
               <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Livro</span>
               <button
                 type="button"
@@ -450,8 +512,6 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
                   cursor: 'pointer',
                   textAlign: 'left',
                 }}
-                aria-haspopup="listbox"
-                aria-expanded={bookDropdownOpen}
               >
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{book.name}</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.8, transform: bookDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.15s ease' }}>
@@ -738,6 +798,11 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
                     Copiar
                   </button>
                 </div>
+                {copyFeedback && (
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                    {copyFeedback}
+                  </div>
+                )}
               </div>
             )}
 
@@ -792,13 +857,46 @@ const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
             </div>
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-              gap: '16px',
-              padding: '0 1rem 2rem',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+              gap: '12px',
+              padding: '0 0 0.5rem',
             }}>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center' }}>
-                Carregando destaques...
-              </p>
+              {highlightsLoading ? (
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Carregando destaques...</p>
+              ) : allHighlights.length === 0 ? (
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Nenhum destaque salvo.</p>
+              ) : (
+                allHighlights.map((h) => {
+                  const bookName = BOOKS_BY_ID.get(h.book_id)?.name || h.book_id
+                  const ref = h.verse_start === h.verse_end
+                    ? `${bookName} ${h.chapter}:${h.verse_start}`
+                    : `${bookName} ${h.chapter}:${h.verse_start}-${h.verse_end}`
+                  return (
+                    <button
+                      key={h.id}
+                      onClick={() => {
+                        const target = BOOKS_BY_ID.get(h.book_id)
+                        if (target) {
+                          setBook(target)
+                          setChapter(h.chapter)
+                          setShowHighlights(false)
+                        }
+                      }}
+                      style={{
+                        textAlign: 'left',
+                        padding: '12px',
+                        borderRadius: '12px',
+                        border: '1px solid var(--border)',
+                        background: 'var(--bg)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>{ref}</div>
+                      <div style={{ height: '8px', borderRadius: '999px', background: h.color, border: '1px solid var(--border)' }} />
+                    </button>
+                  )
+                })
+              )}
             </div>
           </div>
         </div>

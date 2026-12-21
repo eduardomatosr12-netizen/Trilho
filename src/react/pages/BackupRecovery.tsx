@@ -3,6 +3,7 @@ import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
 import {
   readLocalHighlights,
   getLocalPreferences,
+  getLocalNovenasProgress,
   listCloudBackups,
   uploadCloudBackup,
   downloadCloudBackup,
@@ -164,6 +165,7 @@ export default function BackupRecovery() {
         exportedAt: new Date().toISOString(),
         highlights: readLocalHighlights(),
         preferences: getLocalPreferences(),
+        novenasProgress: getLocalNovenasProgress(),
       }
       await uploadCloudBackup(user.id, payload, cloudLabel || 'Backup na nuvem')
       setCloudLabel('')

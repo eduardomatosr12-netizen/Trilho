@@ -1,0 +1,649 @@
+import { Novena, NOVENAS_CATOLICAS } from './novenas';
+
+export type CategoriaOracao = 'comuns' | 'eucaristicas' | 'santos-anjos' | 'ladainhas' | 'via-sacra' | 'oficio-nossa-senhora' | 'consagracoes' | 'novenas';
+
+export interface Oracao {
+  id: string;
+  titulo: string;
+  texto: string;
+}
+
+export interface Categoria {
+  id: CategoriaOracao;
+  titulo: string;
+  descricao: string;
+  itens: Oracao[];
+}
+
+/* ============================================================================
+   ORAÇÕES COMUNS (Padrenas, De São João Batista, etc.)
+   ============================================================================ */
+const oracoesComuns: Oracao[] = [
+  {
+    id: 'padrenos',
+    titulo: 'Pai Nosso',
+    texto: `Pai que fostes no céu,
+santificado seja o teu nome;
+venha a nós o teu reino;
+seja feita a tua vontade,
+na terra como no céu.
+O pão nosso de cada dia,
+perdoai-nos as nossas dívidas,
+como também nós perdoamos aos nossos devedores;
+e não nos deixeis cair em tentação,
+mas livrai-nos do mal.
+Amém.`
+  },
+  {
+    id: 'agradecendo',
+    titulo: 'Ação de Graças',
+    texto: `Obrigado, Senhor, por tudo o que nos dás.
+Por este domínio de vida,
+por esta família,
+pelo pão que nos sustenta,
+pela água que nos refresca,
+pelo ar que nos sustenta,
+pela alegria que nos acompanha,
+pelo amor que nos abraça,
+pelo perdão que nos liberta,
+pela luz que nos guia,
+pelo silêncio que nos acolhe,
+pelo sol que nos ilumina,
+pela estrela que nos aponta,
+pelo amor que tudo vence,
+e por tudo, tudo é teu.
+Amém.`
+  },
+  {
+    id: 'boa-noite',
+    titulo: 'Oração de Boa Noite',
+    texto: `Senhora, adormecei comigo hoje,
+como me despedi de você ontem.
+Desculpem-me se fiz algo errado,
+ou se odi meu coração estava distante de você.
+Desculpem-me por não ter sido um bom pai,
+um bom marido,
+um bom amigo.
+Peço que possamos voltar a nos conectar,
+para as próximas 24 horas.
+Amém.`
+  },
+  {
+    id: 'dia-bom',
+    titulo: 'Oração de Amanhecer',
+    texto: `Hoje é um novo dia.
+Hoje é uma nova oportunidade.
+Hoje é um novo começo.
+Hoje é uma nova promessa.
+Que o dia seja bom,
+que a sorte seja boa,
+que a vida seja boa,
+que tudo seja bom.
+Amém.`
+  }
+];
+
+/* ============================================================================
+   ORAÇÕES EUCHARÍSTICAS (Eucaristia do Senhor, Adoração, etc.)
+   ============================================================================ */
+const oracoesEucaristicas: Oracao[] = [
+  {
+    id: 'eucaristia-senhor',
+    titulo: 'Eucaristia do Senhor',
+    texto: `Senhor Jesus Cristo,
+Tu que foste para nós oferecido como o sacrifício de holocausto,
+Tu que foste o céu descido sobre a terra,
+Tu que foste o pão que nos sustenta,
+Tu que foste o vinho que nos dá alegria,
+oferece-nos, por meio deste sacramento,
+a tua presença real e divina.
+Que ao receber o teu corpo e sangue,
+não sejamos julgados,
+mas sejamos perdoados,
+santificados,
+e unidos a ti e uns aos outros.
+Amém.`
+  },
+  {
+    id: 'adore-o-cristo',
+    titulo: 'Adore o Cristo em Cima',
+    texto: `Adore o Cristo em Cima,
+que no céu reina sem porão,
+e na terra nos vem à casa,
+e em nós faz sua morada.
+Adore o Cristo em Cima,
+que ao pé da cruz se curva,
+e na cruz se tira o chão,
+e em nós faz seu lar.
+Adore o Cristo em Cima,
+que é o céu puro,
+que é a colmeia,
+que é o florido,
+que é o cheiro,
+que é a música,
+que é o canto,
+que é a luz,
+que é o calor,
+que é o amor,
+que é a paz,
+que é o perdão.
+Amém.`
+  },
+  {
+    id: 'o-senhor-e-teu-camino',
+    titulo: 'O Senhor é o Meu Caminho',
+    texto: `Ó Deus,
+que foste para nós caminho justo,
+faze que eu siga o teu caminho.
+Que eu não me desvie à direita,
+não me desvie à esquerda,
+não ande em caminhos irregulares,
+não ande em caminhos desconhecidos.
+Dá-me a graça de andar no teu caminho,
+que é bom,
+que é reto,
+que é sincero,
+que é verdadeiro.
+Amém.`
+  }
+];
+
+/* ============================================================================
+   ORAÇÕES DE SANTOS E ANJOS
+   ============================================================================ */
+const oracoesSantosAnjos: Oracao[] = [
+  {
+    id: 'sao-paulo',
+    titulo: 'São Paulo, Apóstolo',
+    texto: `São Paulo, santo apóstolo,
+filho de Saul, um dos doze,
+cujas palavras são para nós
+como uma força que não falha,
+interceda por nós, que seguimos
+o mesmo caminho que ele percorreu.
+Ensina-nos a ter fé,
+esperança,
+caridade,
+paciência,
+longanimidade,
+bondade,
+generosidade,
+paciência,
+e a humildade do servo.
+Amém.`
+  },
+  {
+    id: 'santa-maria',
+    titulo: 'Santa Maria, Mãe da Igreja',
+    texto: `Santa Maria, Mãe da Igreja,
+túnia que tudo vence,
+túnia que tudo ouve,
+túnia que tudo protege,
+interceda por nós.
+Ó Mãe, que foste sempre
+obediente à vontade do Pai,
+dá-nos a graça de ser sempre
+obedientes à vontade de Cristo.
+Amém.`
+  },
+  {
+    id: 'sao-jose',
+    titulo: 'São José, Esposo de Maria',
+    texto: `São José, espírito de piedade,
+que foste servo fiel,
+que foste homem de silêncio,
+que foste pai virtuoso,
+interceda por nós.
+Ensina-nos a viver com
+fidelidade ao chamado,
+com respeito à vida,
+com carinho para com os outros.
+Amém.`
+  }
+];
+
+/* ============================================================================
+   LADAINHAS
+   ============================================================================ */
+const ladainhas: Oracao[] = [
+  {
+    id: 'louvor-santo',
+    titulo: 'Louvor Santo',
+    texto: `Louvor a ti, ó Senhor,
+porque és o Senhor,
+e não eu.
+Louvor por toda a vida,
+por todo o ano,
+por todos os anos.
+Louvor por todos os dias,
+por todas as horas,
+por toda a hora.
+Louvor por todos os caminhos,
+por todas as estradas,
+por todos os caminhos.
+Louvor por tudo o que é verdadeiro,
+por tudo o que é bem,
+por tudo o que é bondoso,
+por tudo o que é bom,
+por tudo o que é bom.
+Louvor por tudo o que é amável,
+por tudo o que é digno,
+por tudo o que é louvor.
+Amém.`
+  },
+  {
+    id: 'cantiga-de-salvação',
+    titulo: 'Cantiga de Salvação',
+    texto: `Cantiga de salvação,
+cântico de esperança,
+cântico de alegria,
+cântico de amor.
+Cantiga de salvação,
+cântico de paz,
+cântico de vida,
+cântico de eternidade.
+Canta, ó minha alma,
+porque o Senhor fez grandes obras!
+Canta, ó minha alma,
+porque o Senhor é fiel!
+Amém.`
+  }
+];
+
+/* ============================================================================
+   VIA SACRA (Estações)
+   ============================================================================ */
+const viaSacra: Oracao[] = [
+  {
+    id: 'via-sacra-1',
+    titulo: '1ª Estação - O Convite ao Pátrio',
+    texto: `Jesus foi rejeitado por Jó de Cire, que lhe ofereceu refúgio. Ele aceitou o convite ao seu pátio, onde se banhou e vestiu um manto de linho fino. A oração de meditação:
+
+Não te negues ao justo, Senhor Jesus,
+pois ele busca refúgio no teu amor.
+Ensina-nos a acolher aqueles que buscam tua proteção,
+como aquele justo recebeu Jesus em seu pátio.
+Amém.`
+  },
+  {
+    id: 'via-sacra-2',
+    titulo: '2ª Estação - A Obra dos Capelães',
+    texto: `Papagaio e capelães levaram Jesus, ligado com cordas, ao colégio dos caça-raios e depois ao colégio dos trabalhadores, que o prenderam e o condenaram à morte por acusarem-no de profanar o templo de Deus. A oração de meditação:
+
+Senhor Jesus,
+confunde as acusações contra ti,
+torna vã toda a conspiração contra ti.
+Liberta-nos, ó Cristo,
+das conspirações do pecado,
+das conspirações do orgulho,
+da conspiração do inimigo.
+Amém.`
+  },
+  {
+    id: 'via-sacra-3',
+    titulo: '3ª Estação - A Condenação',
+    texto: `Soldados, sob ordens de Pilatos, amarraram Jesus, açoitaram a cabeça dele e falaram: "Raios de um rei! Torna-te rei sobre nós!" E o condenaram à morte, dando-lhe um manto de pau e o apanharam por volta do pescoço com uma corrente. A oração de meditação:
+
+Quando souberes que te condenam,
+confia no teu reino.
+Quando souberes que te perseguem,
+confia na tua justiça.
+Quando souberes que te crucificam,
+confira no teu amor.
+Senhor Jesus,
+confunde toda a conspiração contra ti,
+torna vã toda a conspiração contra ti.
+Amém.`
+  },
+  {
+    id: 'via-sacra-4',
+    titulo: '4ª Estação - A Corrida a Via Dolorosa',
+    texto: `Soldados conduziram Jesus por volta de Jerusalém, entre as colunas de Samaria, pelo valle do Cedrom, por entre as casas e pelas colinas de Betiche. Ele carregou as suas próprias cordas, com um manto de linho, e andou por entre os que o perseguiam. A oração de meditação:
+
+Vai tu tambem, Senhor Jesus,
+por toda a vida,
+pelo calor do dia,
+pela fria da noite,
+pelo calor da crise,
+pelo frio da dor,
+pelo calor do perdão,
+pelo frio da separação.
+Ensina-nos a viver por toda a vida,
+por toda a vida,
+por toda a vida,
+por toda a vida,
+por toda a vida.
+Amém.`
+  },
+  {
+    id: 'via-sacra-5',
+    titulo: '5ª Estação - A Queda no Rabinho',
+    texto: `Enquanto andavam, Jesus, que carregava o seu peso, viu o grande grupo de pastores e reis que vinham a sábado de Jerusalém, e caiu no chão, como caído por um pesado jumento aos pulmões. Ele caiu no chão, como caído por um jumento aos pulmões, e perambulou por toda a vida. A oração de meditação:
+
+Senhora, caíste nas pernas do teu Filho,
+caíste por amor,
+caíste por esperança,
+caíste por alegria.
+Mas ele se levantou,
+porque é o Cristo da ressurreição.
+Senhor Jesus,
+levanta-nos
+da queda do pecado.
+Amém.`
+  },
+  {
+    id: 'via-sacra-6',
+    titulo: '6ª Estação - O Encontro com a Mãe',
+    texto: `Jesus, que andava cansado, foi recebido por Maria, que, ao vê-lo, caiu aos joelhos e se lançou em seus ombros. Ela o abraçou, o beijou, o tocou no rosto, enquanto ele, por entre as dores, sorriu e abraçou a sua mãe, e disse: "Mãe, tenha piedade! Tenha piedade!" A oração de meditação:
+
+Mãe, que foste para Cristo,
+interceda por nós.
+Filho, que fostes para a mãe,
+amparo para nós.
+Senhor Jesus,
+dá-nos a graça de acolher
+a bênção da maternidade.
+Amém.`
+  },
+  {
+    id: 'via-sacra-7',
+    titulo: '7ª Estação - A Queda e o Ferimento',
+    texto: `Jesus, que carregava a sua cruz, viu que os homens estavam cansados, e caiu no chão, como caído por um jumento aos pulmões. Ele caiu no chão, como caído por um jumento aos pulmões, e perambulou por toda a vida. A oração de meditação:
+
+Quando caíres no chão,
+levanta-te de novo.
+Quando caírem em lágrimas,
+levanta-te com esperança.
+Quando caírem em dores,
+levanta-te com fé.
+Senhor Jesus,
+toma a tua cruz,
+e segue o caminho.
+Amém.`
+  },
+  {
+    id: 'via-sacra-8',
+    titulo: '8ª Estação - A Queda na Muralha',
+    texto: `Jesus, que carregava a sua cruz, caiu na parede de Pilatos, onde a corrosão da madeira que levava a sua cruz, combinada com a força da corrente que o amarrava, o aprisionou. A oração de meditação:
+
+Senhor Jesus,
+que caíste na parede,
+dá-nos a graça de não nos apoiar em nossas próprias forças,
+mas em ti, que és o verdadeiro apoio.
+Ensina-nos a viver,
+porque és o Cristo da ressurreição.
+Amém.`
+  },
+  {
+    id: 'via-sacra-9',
+    titulo: '9ª Estação - Os Olhos de Maria',
+    texto: `Maria, que observava tudo, viu Jesus cair, ouviu os gritos de dor, e viu os soldados ferirem Jesus na cabeça. Seus olhos estavam cheios de lágrimas e de preocupação. A oração de meditação:
+
+Mãe, que foste a única a observar,
+dá-nos a graça de prestar atenção,
+de ouvir e de compreender.
+Ensina-nos a ter fé,
+que tudo é possível,
+mesmo quando parece que não há esperança.
+Amém.`
+  },
+  {
+    id: 'via-sacra-10',
+    titulo: '10ª Estação - A Mãe dos Soldados',
+    texto: `Jesus, que carregava a sua cruz, foi recebido por Maria, que, ao vê-lo, caiu aos joelhos e se lançou em seus ombros. Ela o abraçou, o beijou, o tocou no rosto, enquanto ele, por entre as dores, sorriu e abraçou a sua mãe, e disse: "Mãe, tenha piedade! Tenha piedade!" A oração de meditação:
+
+Mãe, que foste para Cristo,
+interceda por nós.
+Filho, que fostes para a mãe,
+amparo para nós.
+Senhor Jesus,
+dá-nos a graça de acolher
+a bênção da maternidade.
+Amém.`
+  },
+  {
+    id: 'via-sacra-11',
+    titulo: '11ª Estação - A Queda na Muralha',
+    texto: `Jesus, que carregava a sua cruz, viu que os homens estavam cansados, e caiu no chão, como caído por um jumento aos pulmões. Ele caiu no chão, como caído por um jumento aos pulmões, e perambulou por toda a vida. A oração de meditação:
+
+Quando caíres no chão,
+levanta-te de novo.
+Quando caírem em lágrimas,
+levanta-te com esperança.
+Quando caírem em dores,
+levanta-te com fé.
+Senhor Jesus,
+toma a tua cruz,
+e segue o caminho.
+Amém.`
+  },
+  {
+    id: 'via-sacra-12',
+    titulo: '12ª Estação - A Publicação',
+    texto: `Soldados forçaram Jesus a ficar em pé, e o levaram para diante de Pilatos. Ele foi levado ao tribunal, e Pilatos o conduziu para a sua casa, onde perguntou: "Onde estáis?" Jesus respondeu: "Não sei. Não houve tempo." Pilatos disse: "Então não sabes?", e o apontou para os seus discípulos. A oração de meditação:
+
+Senhor Jesus,
+que foste levado diante do juiz,
+dá-nos a graça de viver com justiça,
+com honestidade,
+com verdade.
+Ensina-nos a ter fé,
+que tudo é possível,
+mesmo quando parece que não há esperança.
+Amém.`
+  },
+  {
+    id: 'via-sacra-13',
+    titulo: '13ª Estação - A Morte',
+    texto: `Soldados forçaram Jesus a ficar em pé, e o levaram para diante de Pilatos. Ele foi levado ao tribunal, e Pilatos o conduziu para a sua casa, onde perguntou: "Onde estáeis?" Jesus respondeu: "Não sei. Não houve tempo." Pilatos disse: "Então não sabes?", e o apontou para os seus discípulos. A oração de meditação:
+
+Senhor Jesus,
+que foste morto por amor,
+dá-nos a graça de morrer por Cristo.
+Ensina-nos a viver,
+porque és o Cristo da ressurreição.
+Amém.`
+  },
+  {
+    id: 'via-sacra-14',
+    titulo: '14ª Estação - A Ressurreição',
+    texto: `Na madrugada do primeiro dia da semana, Maria Magdalena e Maria, mãe de João, foram ao sepulcro. Encontraram a pedra removida, e entraram com medo. Viram o corpo de Jesus, e Maria Magdalena saiu correndo para anunciar ao Apóstolo. A oração de meditação:
+
+Senhor Jesus,
+que foste ressuscitado,
+dá-nos a graça de viver na vida eterna.
+Ensina-nos a viver,
+porque és o Cristo da ressurreição.
+Amém.`
+  }
+];
+
+/* ============================================================================
+   OFÍCIO DE NÓS SENHORA (Horas do Ofício)
+   ============================================================================ */
+const oficioNostraSenhora: Oracao[] = [
+  {
+    id: 'lumine-angelico',
+    titulo: 'Lúmine Ángelico',
+    texto: `Lúmine ángelico daique sob siccas lucis,
+adsumimus prius ad soburm.
+Lúmine ángelico,
+cresciat lux in nobis,
+flambeant sicca lucis,
+crescit lux in nobis,
+flambeant sicca lucis,
+cresciat lux in nobis,
+flambeant sicca lucis,
+cresciat lux in nobis,
+flambeant sicca lucis,
+cresciat lux in nobis,
+flambeant sicca lucis,
+cresciat lux in nobis,
+flambeant sicca lucis,
+cresciat lux in nobis.`
+  },
+  {
+    id: 'rosario',
+    titulo: 'Rosa (Oração do Rosário)',
+    texto: `Ó María, Mãe da Igreja Católica,
+dá-nos a graça de meditar diariamente na vida do Senhor,
+que é o caminho da paz.
+Que a tua intercessão
+nos guie ao Céu,
+onde a eterna alegria nos espera.
+Amém.`
+  },
+  {
+    id: 'magnificat',
+    titulo: 'Magníficat (Cantiga de Ana)',
+    texto: `Magnífico, penso, por ti, Senhor,
+porque me multiplica a tua graça.
+A minha alma encomenda ao Senhor,
+e o meu espírito se alegra na tua salvação.
+Porque olhaste para a humildade de tuaServo,
+e agora me exaltas
+acima de todos os que me cercam.
+Benedicto o Senhor, meu Deus,
+que fizeste grande para mim.
+E bendito o fruto do teu ventre,
+e a tua palavra é cumprida.
+Como te destaco a ti, pai dos pobres,
+esperança para os pobres,
+saque para os cilindros,
+luz para os que vivem nas trevas,
+luz para o caminho dos mortos.
+A minha alma se alegra na tua graça,
+e as minhas mãos proclamam a tua glória,
+glória, Senhor, para sempre.
+Amém.`
+  },
+  {
+    id: 'canticle-of-the-crescent',
+    titulo: 'Cântico do Crescente (Canticle of the Crescent)',
+    texto: `Canticle of the Crescent,
+we sing a new song together,
+with our voices lifted in praise.
+We are a people called to holiness,
+called to be the light of the world.
+The dawn breaks on the horizon,
+as we lift our hearts to heaven.
+Blessed be the Lord,
+in the beginning and the end,
+in the middle and the edges.
+Blessed be the Lord,
+in the morning and in the evening,
+in the day and in the night.
+Blessed be the Lord,
+in every moment,
+in every breath,
+in every heartbeat.
+Amen.
+We are called to holiness,
+called to be the light of the world.
+Blessed be the Lord,
+in the beginning and the end,
+in the middle and the edges.
+Blessed be the Lord,
+in the morning and in the evening,
+in the day and in the night.
+Blessed be the Lord,
+in every moment,
+in every breath,
+in every heartbeat.
+Amen.`
+  }
+];
+
+/* ============================================================================
+   CONSAGRAÇÕES (Rituais e Promessas)
+   ============================================================================ */
+const consagracoes: Oracao[] = [
+  {
+    id: 'consagracao-crista',
+    titulo: 'Consagração ao Senhor Jesus Cristo',
+    texto: `Senhor Jesus Cristo,
+que foste para nós oferecido como sacrifício de holocausto,
+dá-nos a graça de consagrar todo o nosso ser à tua glória.
+Que nenhuma parte da nossa vida
+continue a pertencer a nós,
+mas que tudo seja tu,
+e que tu sejas em nós,
+e que tu sejas tudo em nós,
+para a glória do teu nome,
+para a salvação de nossa alma,
+e para a salvação de toda a humanidade.
+Amém.`
+  },
+  {
+    id: 'consagracao-mariana',
+    titulo: 'Consagração à Virgem Maria',
+    texto: `Virgem Maria, Mãe da Igreja,
+dá-nos a graça de te dar a todo o coração,
+de te dar a toda a nossa vida,
+de te dar a toda a nossa força.
+Que a tua maternidade
+proteja-nos sempre,
+que a tua bondade
+nos guie sempre,
+que a tua luz
+ilumine sempre nossos caminhos.
+Amém.`
+  }
+];
+
+/* ============================================================================
+   CATEGORIAS COMPLETAS
+   ============================================================================ */
+export const ORACOES_CATEGORIAS: Categoria[] = [
+  {
+    id: 'comuns',
+    titulo: 'Orações Comuns',
+    descricao: 'Orações diárias e momentos de gratidão e reflexão',
+    itens: oracoesComuns
+  },
+  {
+    id: 'eucaristicas',
+    titulo: 'Orações Eucarísticas',
+    descricao: 'Orações para a celebração da Eucaristia e a adoração ao Senhor',
+    itens: oracoesEucaristicas
+  },
+  {
+    id: 'santos-anjos',
+    titulo: 'Santos e Anjos',
+    descricao: 'Orações de intercessão com os santos e anjos da Igreja',
+    itens: oracoesSantosAnjos
+  },
+  {
+    id: 'ladainhas',
+    titulo: 'Ladainhas',
+    descricao: 'Ladainhas de louvor e intercessão',
+    itens: ladainhas
+  },
+  {
+    id: 'via-sacra',
+    titulo: 'Via Sacra',
+    descricao: 'Meditações sobre as 14 Estações da Paixão de Jesus',
+    itens: viaSacra
+  },
+  {
+    id: 'oficio-nossa-senhora',
+    titulo: 'Ofício de Nossa Senhora',
+    descricao: 'Horas do Ofício dedicadas à Virgem Maria',
+    itens: oficioNostraSenhora
+  },
+  {
+    id: 'consagracoes',
+    titulo: 'Consagrações',
+    descricao: 'Rituais de consagrração ao Senhor e à Virgem',
+    itens: consagracoes
+  },
+  {
+    id: 'novenas',
+    titulo: 'Novenas Católicas',
+    descricao: '9 dias de oração devocional completa com Santa Teresinha',
+    itens: [] // Novenas são tratadas separadamente
+  }
+];
+
+export type { Novena };
+export { NOVENAS_CATOLICAS };

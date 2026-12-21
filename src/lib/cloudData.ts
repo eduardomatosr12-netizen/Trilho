@@ -116,6 +116,16 @@ export function writeLocalPreferences(settings: CloudSettings) {
   window.dispatchEvent(new CustomEvent(PREFERENCES_EVENT, { detail: settings }))
 }
 
+const NOVENAS_PROGRESS_KEY = 'trilho_novenas_progress'
+
+export function getLocalNovenasProgress(): Record<string, number> {
+  return readJson<Record<string, number>>(NOVENAS_PROGRESS_KEY, {})
+}
+
+export function writeLocalNovenasProgress(progress: Record<string, number>) {
+  writeJson(NOVENAS_PROGRESS_KEY, progress)
+}
+
 async function getElectronHighlights(): Promise<CloudHighlight[]> {
   const api = electronApi()
   if (!api || typeof api.getAllHighlights !== 'function') return []

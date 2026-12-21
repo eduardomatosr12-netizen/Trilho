@@ -13,6 +13,7 @@ interface SidebarProps {
 const pages = [
   { key: 'liturgy', label: 'Liturgia Diária' },
   { key: 'bible', label: 'Bíblia Católica' },
+  { key: 'estudo', label: 'Estudo' },
   { key: 'prayers', label: 'Orações' },
   { key: 'rosary', label: 'Terço' },
   { key: 'confession', label: 'Confissão' },

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import Sidebar from '@/components/Sidebar'
+import Estudo from '@/components/Estudo'
 import LockScreen from '@/react/components/LockScreen'
 import DailyLiturgy from '@/react/pages/DailyLiturgy'
 import Bible from '@/react/pages/Bible'
@@ -22,6 +23,7 @@ import {
 type Page =
   | 'liturgy'
   | 'bible'
+  | 'estudo'
   | 'prayers'
   | 'rosary'
   | 'confession'
@@ -32,6 +34,7 @@ type Page =
 const pages: Record<string, React.ComponentType> = {
   liturgy: DailyLiturgy,
   bible: Bible,
+  estudo: Estudo,
   prayers: Prayers,
   rosary: Rosary,
   confession: Confession,

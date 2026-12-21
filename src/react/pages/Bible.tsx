@@ -456,11 +456,11 @@ export default function Bible() {
         </div>
       </div>
 
-      <div className="card">
+      <div className="card bible-filter-card">
         <div className="controls-group">
           <div className="testament-row">
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Testamento</span>
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+            <span className="bible-control-label">Testamento</span>
+            <div>
               <button
                 onClick={() => {
                   const next = CATHOLIC_BOOKS.find((b) => b.testament === 'AT') || CATHOLIC_BOOKS[0]
@@ -488,115 +488,99 @@ export default function Bible() {
             </div>
           </div>
 
-          <div className="book-row">
-            <div className="book-row" style={{ position: 'relative' }} ref={bookDropdownRef}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Livro</span>
-              <button
-                type="button"
-                className="book-select-btn"
-                onClick={() => { setBookDropdownOpen((v) => !v); setBookQuery('') }}
-                aria-haspopup="listbox"
-                aria-expanded={bookDropdownOpen}
+          <div className="book-row" ref={bookDropdownRef}>
+            <span className="bible-control-label">Livro</span>
+            <button
+              type="button"
+              className="book-select-btn"
+              onClick={() => { setBookDropdownOpen((v) => !v); setBookQuery('') }}
+              aria-haspopup="listbox"
+              aria-expanded={bookDropdownOpen}
+            >
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{book.name}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.8, transform: bookDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.15s ease' }}>
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            {bookDropdownOpen && (
+              <div
+                role="listbox"
                 style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  fontSize: '0.95rem',
-                  borderRadius: 'var(--radius-xl)',
-                  border: '1px solid var(--border)',
+                  position: 'absolute',
+                  top: 'calc(100% + 8px)',
+                  left: 0,
+                  right: 0,
+                  zIndex: 50,
                   background: 'var(--card-bg)',
-                  color: 'var(--text)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '10px',
-                  cursor: 'pointer',
-                  textAlign: 'left',
+                  border: '1px solid var(--border)',
+                  borderRadius: '16px',
+                  boxShadow: 'var(--shadow-lg)',
+                  padding: '10px',
                 }}
               >
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{book.name}</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.8, transform: bookDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.15s ease' }}>
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-
-              {bookDropdownOpen && (
-                <div
-                  role="listbox"
+                <input
+                  type="text"
+                  value={bookQuery}
+                  onChange={(e) => setBookQuery(e.target.value)}
+                  placeholder="Buscar livro..."
+                  autoFocus
                   style={{
-                    position: 'absolute',
-                    top: 'calc(100% + 8px)',
-                    left: 0,
-                    right: 0,
-                    zIndex: 50,
-                    background: 'var(--card-bg)',
+                    width: '100%',
+                    padding: '10px 12px',
+                    fontSize: '0.9rem',
+                    borderRadius: '12px',
                     border: '1px solid var(--border)',
-                    borderRadius: '16px',
-                    boxShadow: 'var(--shadow-lg)',
-                    padding: '10px',
+                    background: 'var(--bg)',
+                    color: 'var(--text)',
+                    marginBottom: '8px',
+                    boxSizing: 'border-box',
+                    outline: 'none',
                   }}
-                >
-                  <input
-                    type="text"
-                    value={bookQuery}
-                    onChange={(e) => setBookQuery(e.target.value)}
-                    placeholder="Buscar livro..."
-                    autoFocus
-                    style={{
-                      width: '100%',
-                      padding: '10px 12px',
-                      fontSize: '0.9rem',
-                      borderRadius: '12px',
-                      border: '1px solid var(--border)',
-                      background: 'var(--bg)',
-                      color: 'var(--text)',
-                      marginBottom: '8px',
-                      boxSizing: 'border-box',
-                      outline: 'none',
-                    }}
-                  />
-                  <div style={{ maxHeight: '256px', overflowY: 'auto', paddingRight: '2px' }}>
-                    {filteredBookOptions.length === 0 ? (
-                      <div style={{ padding: '10px 8px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Nenhum livro encontrado.</div>
-                    ) : (
-                      filteredBookOptions.map((b) => {
-                        const active = b.id === book.id
-                        return (
-                          <button
-                            key={b.id}
-                            type="button"
-                            onClick={() => {
-                              setBook(b)
-                              setChapter(1)
-                              setBookDropdownOpen(false)
-                              setBookQuery('')
-                            }}
-                            style={{
-                              width: '100%',
-                              textAlign: 'left',
-                              padding: '10px 12px',
-                              borderRadius: '10px',
-                              border: 'none',
-                              background: active ? 'rgba(212, 175, 55, 0.14)' : 'transparent',
-                              color: active ? 'var(--accent-start)' : 'var(--text)',
-                              fontWeight: active ? 700 : 500,
-                              cursor: 'pointer',
-                              display: 'block',
-                            }}
-                            onMouseEnter={(e) => { if (!active) e.currentTarget.style.background = 'var(--bg-secondary, rgba(0,0,0,0.04))' }}
-                            onMouseLeave={(e) => { if (!active) e.currentTarget.style.background = 'transparent' }}
-                          >
-                            {b.name}
-                          </button>
-                        )
-                      })
-                    )}
-                  </div>
+                />
+                <div style={{ maxHeight: '256px', overflowY: 'auto', paddingRight: '2px' }}>
+                  {filteredBookOptions.length === 0 ? (
+                    <div style={{ padding: '10px 8px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Nenhum livro encontrado.</div>
+                  ) : (
+                    filteredBookOptions.map((b) => {
+                      const active = b.id === book.id
+                      return (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => {
+                            setBook(b)
+                            setChapter(1)
+                            setBookDropdownOpen(false)
+                            setBookQuery('')
+                          }}
+                          style={{
+                            width: '100%',
+                            textAlign: 'left',
+                            padding: '10px 12px',
+                            borderRadius: '10px',
+                            border: 'none',
+                            background: active ? 'rgba(212, 175, 55, 0.14)' : 'transparent',
+                            color: active ? 'var(--accent-start)' : 'var(--text)',
+                            fontWeight: active ? 700 : 500,
+                            cursor: 'pointer',
+                            display: 'block',
+                          }}
+                          onMouseEnter={(e) => { if (!active) e.currentTarget.style.background = 'var(--bg-secondary, rgba(0,0,0,0.04))' }}
+                          onMouseLeave={(e) => { if (!active) e.currentTarget.style.background = 'transparent' }}
+                        >
+                          {b.name}
+                        </button>
+                      )
+                    })
+                  )}
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
+
           <div className="chapter-row">
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)' }}>Capítulo</span>
+            <span className="bible-control-label">Capítulo</span>
             <div className="chapter-controls">
               <button
                 onClick={() => setChapter(chapter - 1)}
@@ -609,6 +593,7 @@ export default function Bible() {
                 value={chapter}
                 onChange={(e) => setChapter(parseInt(e.target.value, 10))}
                 className="bible-chapter-select"
+                aria-label="Capítulo"
               >
                 {chaptersRange.map((ch) => (
                   <option key={ch} value={ch}>

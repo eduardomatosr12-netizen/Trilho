@@ -214,6 +214,7 @@ export default function Bible() {
   const [chapterHighlights, setChapterHighlights] = useState<CloudHighlight[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
+const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
 
   /* Seleção de versÃ­culos para marcaÃ§Ã£o */
   const [selectedVerse, setSelectedVerse] = useState<number | null>(null)

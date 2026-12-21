@@ -55,9 +55,9 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
           '"Nessa unidade do corpo místico não há muitos corpos nem muitas cabeças, mas um só corpo e uma só cabeça: o corpo é a fiel, e a cabeça é Nosso Senhor Jesus Cristo, que para isso padeceu; e nesta unidade a cabeça é São Pedro, e na pessoa de Pedro, o seu sucessor."',
       },
       {
-        numeroOuTitulo: 'Definição final sobre o primado romano',
+        numeroOuTitulo: 'Conclusão — Submissão ao Romano Pontífice',
         texto:
-          '"Declaramos,mos,mos..." — "É necessário para a salvação de toda criatura humana o homem estar submisso ao Sumo Pontífice Romano."',
+          '"É necessário para a salvação de toda criatura humana o homem estar submisso ao Sumo Pontífice Romano."',
       },
     ],
   },
@@ -75,12 +75,12 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
     ano: 1570,
     temaCentral: 'Sagrada Liturgia e Missal Romano',
     resumoContexto:
-      'Em cumprimento à reforma litúrgica determinada pelo Concílio de Trento (1545-1563), o Papa São Pio V promulgou a bula Quo Primum Tempore, que estabeleceu o Missal Romano como forma única e normativa da Sagrada Liturgia para toda a Igreja, salvo casos de particular costume centenário. A bula expresses a unidade litúrgica da Igreja ocidental e marcou o início da chamada "Missa Tridentina", que permaneceu como forma ordinária da celebratione romana por mais de quatro séculos.',
+      'Em cumprimento à reforma litúrgica determinada pelo Concílio de Trento (1545-1563), o Papa São Pio V promulgou a bula Quo Primum Tempore, que estabeleceu o Missal Romano como forma única e normativa da Sagrada Liturgia para toda a Igreja, salvo casos de particular costume centenário. A bula expressa a unidade litúrgica da Igreja ocidental e marcou o início da chamada "Missa Tridentina", que permaneceu como forma ordinária da celebração romana por mais de quatro séculos.',
     secoesEstudo: [
       {
         numeroOuTitulo: 'Promulgação do Novo Missal',
         texto:
-          '"De autoridade de Nosso Senhor Jesus Cristo, dos bem-aventurados apóstolos Pedro e Paulo, e da nossa,mos,mos..." — "Estatuímos, ordenamos e definimos pela presente bula que o presente livro do Missal Romano deve ser usado em toda a Igreja."',
+          '"Estatuímos, ordenamos e definimos pela presente bula que o presente livro do Missal Romano deve ser usado em toda a Igreja."',
       },
       {
         numeroOuTitulo: 'Cláusula de validade perpétua',
@@ -108,7 +108,7 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
       {
         numeroOuTitulo: 'Fórmula dogmática da definição',
         texto:
-          '"Declaramos,mos,mos..." — "Declaramos, pronunciamos e definimos que a doutrina que sustém que a Bem-aventurada Virgem Maria, no primeiro instante da sua conceição, pela singular graça e privilégio de Deus onipotente, em vista dos méritos de Jesus Cristo, Salvador do gênero humano, foi preservada imune de toda mancha de culpa original, está e deve ser crida firme e constantemente por todos os fiéis de Cristo."',
+          '"Declaramos, pronunciamos e definimos que a doutrina que sustém que a Bem-aventurada Virgem Maria, no primeiro instante da sua conceição, pela singular graça e privilégio de Deus onipotente, em vista dos méritos de Jesus Cristo, Salvador do gênero humano, foi preservada imune de toda mancha de culpa original, está e deve ser crida firme e constantemente por todos os fiéis de Cristo."',
       },
       {
         numeroOuTitulo: 'Sobre a plenitude da graça',
@@ -141,12 +141,12 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
       {
         numeroOuTitulo: 'Sobre o direito de propriedade',
         texto:
-          '"O direito de propriedade privada é sagrado e inviolável; e é injusto e gravemente lesivo ao gênero humano tentar tirar dos proprietários o que possuem, para distribuí-lo às classes工作."',
+          '"O direito de propriedade privada é sagrado e inviolável; e é injusto e gravemente lesivo ao gênero humano tentar tirar dos proprietários o que possuem, para distribuí-lo às classes trabalhadoras."',
       },
       {
         numeroOuTitulo: 'Sobre a justiça e o salário',
         texto:
-          '"A questão dos salários deve ser resolvida segundo a justiça e a equidade, e não apenas segundo a lei do mercado; pois o trabalho é pessoal, e quem trabalha tem direito ao sustento próprio."',
+          '"A questão dos salários deve ser resolvida segundo a justiça e a equidade; o trabalho é pessoal, e quem trabalha tem direito ao sustento próprio."',
       },
     ],
   },
@@ -164,12 +164,12 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
     ano: 1950,
     temaCentral: 'Mariologia — Dogma da Assunção de Nossa Senhora',
     resumoContexto:
-      'A Constituição Apostólica Munificentissimus Deus, promulgada por Pio XII em 1950, definiu solenemente o dogma da Assunção da Bem-aventurada Virgem Maria em corpo e alma à glória celeste, ao término do curso da sua vida terrena. É o último dogma mariológico definido ex cathedra e fundamenta-se na Tradição apostólica e no consenso dos fiéis. O documento afirma que Maria, cheia de graça e preservada de toda mancha de culpa original, foi assunta ao céu, participação plena na ressurreição de seu Filho.',
+      'A Constituição Apostólica Munificentissimus Deus, promulgada por Pio XII em 1950, definiu solenemente o dogma da Assunção da Bem-aventurada Virgem Maria em corpo e alma à glória celeste, ao término do curso da sua vida terrena. É o último dogma mariológico definido ex cathedra e fundamenta-se na Tradição apostólica e no consenso dos fiéis. O documento afirma que Maria, cheia de graça e preservada de toda mancha de culpa original, foi assunta ao céu, em participação plena na ressurreição de seu Filho.',
     secoesEstudo: [
       {
         numeroOuTitulo: 'Fórmula dogmática da definição',
         texto:
-          '"Declaramos,mos,mos..." — "Declaramos, pronunciamos e definimos que a Imaculada Mãe de Deus, a Bem-aventurada Virgem Maria, terminada o curso da sua vida terrena, foi assunta em corpo e alma à glória celeste."',
+          '"Declaramos, pronunciamos e definimos que a Imaculada Mãe de Deus, a Bem-aventurada Virgem Maria, terminada o curso da sua vida terrena, foi assunta em corpo e alma à glória celeste."',
       },
       {
         numeroOuTitulo: 'Sobre a participação na ressurreição de Cristo',
@@ -192,22 +192,22 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
     ano: 1964,
     temaCentral: 'Mistério da Igreja e Vocação Universal à Santidade',
     resumoContexto:
-      'A Constituição Dogmática Lumen Gentium ("Luz das Nações") é o primeiro documento dogmático promulgado pelo Concílio Vaticano II, aprovado por São Paulo VI em 21 de novembro de 1964. Ela apresenta a Igreja como sacramento de íntima união com Deus e de unidade de todo o gênero humano, desenvolve o mistério do Povo de Deus, o primado de Pedro e o episcopado, e chama todos os fiéis — hierarcas, religiosos e leigos — à vocação universal à santidade. O capítulo VIII dedica-se à Bem-aventurada Virgem Maria, sua maternidade materna e sua função na economia da graça.',
+      'A Constituição Dogmática Lumen Gentium ("Luz das Nações") é o primeiro documento dogmático promulgado pelo Concílio Vaticano II, aprovado por São Paulo VI em 21 de novembro de 1964. Ela apresenta a Igreja como sacramento de íntima união com Deus e de unidade de todo o gênero humano, desenvolve o mistério do Povo de Deus, o primado de Pedro e o episcopado, e chama todos os fiéis — hierarcas, religiosos e leigos — à vocação universal à santidade. O capítulo VIII dedica-se à Bem-aventurada Virgem Maria, sua maternidade e o seu papel na economia da graça.',
     secoesEstudo: [
       {
         numeroOuTitulo: 'Capítulo I — O Mistério da Igreja',
         texto:
-          '"A Igreja é,mos..." — "Esta Igreja,mos..." — "O Povo de Deus caminhando pela fé... a Igreja,mos..." — "A Igreja é,mos..." — A Igreja é "sacramento ou sinal de íntima união com Deus e da unidade de todo o gênero humano".',
+          '"A Igreja é sacramento ou sinal de íntima união com Deus e da unidade de todo o gênero humano."',
       },
       {
         numeroOuTitulo: 'Capítulo V — A vocação universal à santidade',
         texto:
-          '"Todos os discípulos de Cristo,mos..." — "Todos os fiéis de Cristo,mos..." — "Sede santos, porque eu,mos..." — "Todos são chamados à plenitude da medida da estatura de Cristo."',
+          '"Todos os discípulos de Cristo são chamados à plenitude da vida cristã e à perfeição da caridade."',
       },
       {
         numeroOuTitulo: 'Capítulo VIII — A Bem-aventurada Virgem Maria',
         texto:
-          '"A Bem-aventurada Virgem Maria,mos..." — "Mãe de Deus... cooperou com a obra do Salvador... maternalmente para gerar e alimentar os membros de Cristo, até que todos estejam na Igreja."',
+          '"A Bem-aventurada Virgem Maria, Mãe de Deus, cooperou com a obra do Salvador... maternalmente para gerar e alimentar os membros de Cristo, até que todos estejam na Igreja."',
       },
     ],
   },
@@ -230,17 +230,17 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
       {
         numeroOuTitulo: 'Sobre a Revelação divina',
         texto:
-          '"Deus... falou aos nossos pais... por meio dos profetas... mas, na plenitude dos tempos, falou-nos pelo Filho." — "Jesus Cristo,mos..." — "A Revelação... cumpre-se e consuma-se na Plenitude Revelada."',
+          '"Deus... falou aos nossos pais... por meio dos profetas... mas, na plenitude dos tempos, falou-nos pelo Filho."',
       },
       {
         numeroOuTitulo: 'Sobre a relação entre Tradição e Escritura',
         texto:
-          '"A Sagrada Tradição e a Sagrada Escritura... constituem como que uma única sagrada fonte... de que a Igreja,mos..." — "Tudo o que foi escrito pelos inspiradores... sob sugestão do Espírito Santo..."',
+          '"A Sagrada Tradição e a Sagrada Escritura constituem como que uma única sagrada fonte, de que a Igreja tira a plenitude de toda a revelação divina."',
       },
       {
         numeroOuTitulo: 'Sobre a interpretação da Escritura',
         texto:
-          '"Atenção especial deve ser dada ao conteúdo e à transmissão da verdade... deve-se investigar cuidadosamente o que os autores sagrados quiseram afirmar... e o que Deus quis transmitir por meio deles."',
+          '"Deve-se investigar cuidadosamente o que os autores sagrados quiseram afirmar... e o que Deus quis transmitir por meio deles."',
       },
     ],
   },
@@ -263,17 +263,17 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
       {
         numeroOuTitulo: 'Sobre o amor conjugal',
         texto:
-          '"O amor conjugal... deve ser... total... e... exclusivo... os cônjuges... entregam-se reciprocamente... num amor humano, verdadeiro e completo."',
+          '"O amor conjugal deve ser total e exclusivo; os cônjuges entregam-se reciprocamente num amor humano, verdadeiro e completo."',
       },
       {
         numeroOuTitulo: 'Sobre a transmissão da vida',
         texto:
-          '"O ato conjugal... deve ser... aberto à transmissão da vida... os cônjuges... são cooperadores da amorosidade mesma de Deus Criador... e não podem contradizer a lei de Deus."',
+          '"O ato conjugal deve ser aberto à transmissão da vida; os cônjuges são cooperadores da amorosidade mesma de Deus Criador."',
       },
       {
-        numeroOuTitulo: 'Sobre a defesa da vida',
+        numeroOuTitulo: 'Sobre a norma moral',
         texto:
-          '"A vida humana... deve ser respeitada... desde o momento da conceição... todo aborto é um gravíssimo ultraje à integridade da pessoa humana."',
+          '"É moralmente ilícito impedir, por meios diretamente intencionados, a transmissão da vida humana."',
       },
     ],
   },
@@ -291,7 +291,7 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
     ano: 1998,
     temaCentral: 'Harmonia entre Fé e Razão',
     resumoContexto:
-      'A encíclica Fides et Ratio ("Fé e Razão"), de São João Paulo II, foi promulgada em 14 de setembro de 1998, na solenidade da Bem-aventurada Virgem Maria de 14 de setembro, para celebrar o Ano Fé. Ela explora a relação entre a fé cristã e a razão humana, defendendo a harmonia entre ambas como condições para a busca da verdade última. O documento percorre a história da reflexão filosófica e teológica, mostra que a fé e a razão não se contradizem, mas se complementam, e exorta a Igreja e o mundo a um novo investimento na filosofia e no diálogo entre evangelho e cultura.',
+      'A encíclica Fides et Ratio ("Fé e Razão"), de São João Paulo II, foi promulgada em 14 de setembro de 1998, na solenidade da Exaltação da Santa Cruz, para celebrar o Ano Fé. Ela explora a relação entre a fé cristã e a razão humana, defendendo a harmonia entre ambas como condições para a busca da verdade última. O documento percorre a história da reflexão filosófica e teológica, mostra que a fé e a razão não se contradizem, mas se complementam, e exorta a Igreja e o mundo a um novo investimento na filosofia e no diálogo entre evangelho e cultura.',
     secoesEstudo: [
       {
         numeroOuTitulo: 'Início da Encíclica',
@@ -301,7 +301,7 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
       {
         numeroOuTitulo: 'Sobre a sede de verdade do homem',
         texto:
-          '"O homem tem... uma sede de infinito... a verdade... não pode contradizer a si mesma... a fé e a razão... não se opõem, mas se complementam."',
+          '"O homem tem uma sede de infinito; a verdade não pode contradizer a si mesma, e a fé e a razão não se opõem, mas se complementam."',
       },
     ],
   },
@@ -329,12 +329,12 @@ export const DOCUMENTOS_PAPAIS: DocumentoPapal[] = [
       {
         numeroOuTitulo: 'Sobre a unidade entre amor e justiça',
         texto:
-          '"A caridade... não pode substituir a justiça... mas purifica-a e leva-a à sua plenitude... o amor... é a alma de toda a missão da Igreja."',
+          '"A caridade não pode substituir a justiça, mas purifica-a e leva-a à sua plenitude... o amor é a alma de toda a missão da Igreja."',
       },
       {
         numeroOuTitulo: 'Sobre a fé e o amor',
         texto:
-          '"Se alguém diz: Amo a Deus, mas odeia seu irmão, émentiroso... a fé que não se traduz em amor... não edifica ninguém."',
+          '"Se alguém diz: Amo a Deus, mas odeia seu irmão, é mentiroso... a fé que não se traduz em amor não edifica ninguém."',
       },
     ],
   },

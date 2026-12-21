@@ -414,7 +414,7 @@ export default function Bible() {
           <div className="title-block">
             <h1 className="page-title">Bíblia Católica</h1>
             <p className="page-subtitle">
-              73 livros (46 Antigo Testamento + 27 Novo Testamento) ” leitura por capítulo e versículo.
+              73 livros (46 Antigo Testamento + 27 Novo Testamento) – leitura por capítulo e versículo.
             </p>
           </div>
           <div className="font-row">

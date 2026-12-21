@@ -47,6 +47,44 @@ const TRANSLATION_KEY = 'trilho_translation';
 const REMINDER_ENABLED_KEY = 'trilho_reminder_enabled';
 const REMINDER_TIME_KEY = 'trilho_reminder_time';
 
+type ProfileSectionHeaderProps = {
+  title: string;
+  expanded: boolean;
+  onToggle: () => void;
+};
+
+function ProfileSectionHeader({ title, expanded, onToggle }: ProfileSectionHeaderProps) {
+  return (
+    <button
+      type="button"
+      className="profile-section-header"
+      onClick={onToggle}
+      aria-expanded={expanded}
+    >
+      <span className="profile-section-heading">
+        <span className="profile-section-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+            <path d="M19 16l0.8 2.2L22 19l-2.2 0.8L19 22l-0.8-2.2L16 19l2.2-0.8L19 16z" />
+          </svg>
+        </span>
+        <span className="profile-section-title">{title}</span>
+      </span>
+      <span className="profile-section-chevron" aria-hidden="true">
+        {expanded ? (
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        ) : (
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        )}
+      </span>
+    </button>
+  );
+}
+
 export default function Profile() {
   const { user, configured, loading: authLoading, signIn, signUp, signOut, sendPasswordReset } =
     useSupabaseAuth();
@@ -344,29 +382,22 @@ export default function Profile() {
           </button>
         </div>
       )}
-      <div className="page-header">
-        <h1 className="page-title">Perfil do Usuário</h1>
+      <div className="profile-content">
+        <div className="page-header">
+          <h1 className="page-title">Perfil do Usuário</h1>
         <p className="page-subtitle">
           Preferências de leitura e notificações do aplicativo.
         </p>
       </div>
 
-      <div
-  onClick={() => setIsExpandedContaNuvem(!isExpandedContaNuvem)}
-  style={{ cursor: 'pointer' }}
->
-  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Conta na Nuvem</span>
-    <span style={{
-      transform: isExpandedContaNuvem ? 'rotate(180deg)' : 'rotate(0deg)',
-      transition: 'transform 0.3s ease',
-      display: 'inline-block',
-      fontSize: '0.8rem'
-    }}>▸</span>
-  </div>
-
-  {isExpandedContaNuvem && (
-    <div style={{ marginBottom: '32px' }}>
+        <div className="profile-section-card">
+          <ProfileSectionHeader
+            title="Conta na Nuvem"
+            expanded={isExpandedContaNuvem}
+            onToggle={() => setIsExpandedContaNuvem(!isExpandedContaNuvem)}
+          />
+          {isExpandedContaNuvem && (
+            <div className="profile-section-body">
       {!configured ? (
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
           Supabase não configurado neste build.
@@ -491,22 +522,14 @@ export default function Profile() {
   )}
 </div>
 
-      <div
-  onClick={() => setIsExpandedPreferenciasLeitura(!isExpandedPreferenciasLeitura)}
-  style={{ cursor: 'pointer' }}
->
-  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Preferências de Leitura</span>
-    <span style={{
-      transform: isExpandedPreferenciasLeitura ? 'rotate(180deg)' : 'rotate(0deg)',
-      transition: 'transform 0.3s ease',
-      display: 'inline-block',
-      fontSize: '0.8rem'
-    }}>▸</span>
-  </div>
-
-  {isExpandedPreferenciasLeitura && (
-    <div style={{ marginBottom: '32px' }}>
+        <div className="profile-section-card">
+          <ProfileSectionHeader
+            title="Preferências de Leitura"
+            expanded={isExpandedPreferenciasLeitura}
+            onToggle={() => setIsExpandedPreferenciasLeitura(!isExpandedPreferenciasLeitura)}
+          />
+          {isExpandedPreferenciasLeitura && (
+            <div className="profile-section-body">
       <div style={{ marginBottom: '16px' }}>
         <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
           Tamanho da fonte de leitura
@@ -551,19 +574,14 @@ export default function Profile() {
   )}
 </div>
 
-      <div style={{ marginBottom: '32px' }}>
-        <div onClick={() => setIsExpandedTraduoBblica(!isExpandedTraduoBblica)} style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', cursor: 'pointer' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Tradução Bíblica Preferida</span>
-          <span style={{
-            transform: isExpandedTraduoBblica ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.3s ease',
-            display: 'inline-block',
-            fontSize: '0.8rem'
-          }}>▼</span>
-        </div>
-
-        {isExpandedTraduoBblica && (
-          <div style={{ marginBottom: '32px' }}>
+        <div className="profile-section-card">
+          <ProfileSectionHeader
+            title="Tradução Bíblica Preferida"
+            expanded={isExpandedTraduoBblica}
+            onToggle={() => setIsExpandedTraduoBblica(!isExpandedTraduoBblica)}
+          />
+          {isExpandedTraduoBblica && (
+            <div className="profile-section-body">
             <div style={{ marginBottom: '20px' }}>
               <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 Tradução carregada no aplicativo
@@ -615,19 +633,14 @@ export default function Profile() {
         )}
       </div>
 
-      <div onClick={() => setIsExpandedLembreteDiario(!isExpandedLembreteDiario)} style={{ cursor: 'pointer' }}>
-  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Lembrete Diário de Oração</span>
-    <span style={{
-      transform: isExpandedLembreteDiario ? 'rotate(180deg)' : 'rotate(0deg)',
-      transition: 'transform 0.3s ease',
-      display: 'inline-block',
-      fontSize: '0.8rem'
-    }}>▸</span>
-  </div>
-
-  {isExpandedLembreteDiario && (
-    <div style={{ marginBottom: '32px' }}>
+        <div className="profile-section-card">
+          <ProfileSectionHeader
+            title="Lembrete Diário de Oração"
+            expanded={isExpandedLembreteDiario}
+            onToggle={() => setIsExpandedLembreteDiario(!isExpandedLembreteDiario)}
+          />
+          {isExpandedLembreteDiario && (
+            <div className="profile-section-body">
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
         <input
           type="checkbox"
@@ -654,22 +667,14 @@ export default function Profile() {
 </div>
 
       {/* Backup e Recuperação */}
-      <div
-  onClick={() => setIsExpandedBackup(!isExpandedBackup)}
-  style={{ cursor: 'pointer' }}
->
-  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Backup e Recuperação</span>
-    <span style={{
-      transform: isExpandedBackup ? 'rotate(180deg)' : 'rotate(0deg)',
-      transition: 'transform 0.3s ease',
-      display: 'inline-block',
-      fontSize: '0.8rem'
-    }}>▸</span>
-  </div>
-
-  {isExpandedBackup && (
-    <div style={{ marginBottom: '32px' }}>
+        <div className="profile-section-card">
+          <ProfileSectionHeader
+            title="Backup e Recuperação"
+            expanded={isExpandedBackup}
+            onToggle={() => setIsExpandedBackup(!isExpandedBackup)}
+          />
+          {isExpandedBackup && (
+            <div className="profile-section-body">
       {!user ? (
         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
           Entre na sua conta na página Perfil para acessar backups e recuperação de dados.
@@ -858,19 +863,14 @@ export default function Profile() {
   )}
 </div>
 
-      <div style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Frases dos Santos (Notificações)</span>
-    <span style={{
-      transform: isExpandedFrasesSantos ? 'rotate(180deg)' : 'rotate(0deg)',
-      transition: 'transform 0.3s ease',
-      display: 'inline-block',
-      fontSize: '0.8rem'
-    }}>▸</span>
-  </div>
-
-  {isExpandedFrasesSantos && (
-    <div style={{ marginBottom: '32px' }}>
+        <div className="profile-section-card">
+          <ProfileSectionHeader
+            title="Frases dos Santos (Notificações)"
+            expanded={isExpandedFrasesSantos}
+            onToggle={() => setIsExpandedFrasesSantos(!isExpandedFrasesSantos)}
+          />
+          {isExpandedFrasesSantos && (
+            <div className="profile-section-body">
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
           <input
             type="checkbox"
@@ -952,6 +952,7 @@ export default function Profile() {
         )}
       </div>
 
+      </div>
     </section>
   );
 }

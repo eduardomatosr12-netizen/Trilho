@@ -1807,4 +1807,95 @@ select:focus, input[type="text"]:focus, input[type="time"]:focus, input[type="da
   font-size: 1.1rem;
 }
 
+.profile-content {
+  max-width: 672px;
+  margin: 0 auto;
+}
 
+.profile-section-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(44, 38, 33, 0.1);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(44, 38, 33, 0.06);
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.dark .profile-section-card {
+  border-color: rgba(234, 230, 223, 0.1);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.profile-section-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.profile-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-section-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(156, 123, 67, 0.12);
+  color: var(--accent-start);
+}
+
+.dark .profile-section-icon {
+  background: rgba(200, 157, 76, 0.14);
+}
+
+.profile-section-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.profile-section-chevron {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--card-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.profile-section-header:hover .profile-section-chevron {
+  color: var(--accent-start);
+}
+
+.profile-section-body {
+  border-top: 1px solid rgba(44, 38, 33, 0.1);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.dark .profile-section-body {
+  border-top-color: rgba(234, 230, 223, 0.1);
+}

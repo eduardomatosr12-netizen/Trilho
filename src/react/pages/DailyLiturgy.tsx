@@ -375,7 +375,6 @@ export default function DailyLiturgy() {
         <div className="header-top">
           <div className="title-block">
             <h1 className="page-title">Liturgia do Dia</h1>
-            <p className="page-subtitle">{currentInfo.season} • Leitura segundo o calendário litúrgico católico.</p>
           </div>
           <div className="font-row">
             <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>

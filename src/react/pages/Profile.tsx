@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useReadingSettings } from '@/context/ReadingSettingsContext';
 import { useSupabaseAuth } from '@/context/SupabaseAuthContext';
 import { useSaintNotifications } from '@/hooks/useSaintNotifications';
@@ -24,22 +24,22 @@ type BackupItem = {
   size: number;
 };
 
-/* Ãšnico texto bÃ­blico disponÃ­vel no aplicativo: o JSON local
-   (src/data/biblia-catolica.json). As demais traduÃ§Ãµes (NVI, JFA,
-   RevisÃ£o Valera) foram removidas por nÃ£o estarem no projeto. */
+/* ênico texto bíblico disponível no aplicativo: o JSON local
+   (src/data/biblia-catolica.json). As demais traduções (NVI, JFA,
+   Revisão Valera) foram removidas por não estarem no projeto. */
 const TRANSLATIONS = [
-  { value: 'catolica', label: 'BÃ­blia CatÃ³lica (texto local do aplicativo)' },
+  { value: 'catolica', label: 'Bíblia Católica (texto local do aplicativo)' },
 ];
 
 const FONT_SIZES = [
   { value: 'small', label: 'Pequena (16px)' },
-  { value: 'medium', label: 'MÃ©dia (20px)' },
+  { value: 'medium', label: 'Média (20px)' },
   { value: 'large', label: 'Grande (24px)' },
 ];
 
 const LINE_SPACING_OPTIONS = [
   { value: 'compact', label: 'Compacto' },
-  { value: 'comfortable', label: 'ConfortÃ¡vel' },
+  { value: 'comfortable', label: 'Confortável' },
 ];
 
 const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers';
@@ -158,14 +158,14 @@ export default function Profile() {
       setAuthMessage({
         text: result.success
           ? authMode === 'login'
-            ? 'Conectado ao Supabase. Seus dados serÃ£o sincronizados.'
-            : 'Conta criada. Verifique seu e-mail se a confirmaÃ§Ã£o estiver ativada.'
-          : result.message || 'NÃ£o foi possÃ­vel concluir.',
+            ? 'Conectado ao Supabase. Seus dados serão sincronizados.'
+            : 'Conta criada. Verifique seu e-mail se a confirmação estiver ativada.'
+          : result.message || 'Não foi possível concluir.',
         type: result.success ? 'success' : 'error',
       });
       if (result.success) setPassword('');
     } catch (err: any) {
-      setAuthMessage({ text: err?.message || 'Erro de autenticaÃ§Ã£o.', type: 'error' });
+      setAuthMessage({ text: err?.message || 'Erro de autenticação.', type: 'error' });
     } finally {
       setAuthSubmitting(false);
     }
@@ -173,7 +173,7 @@ export default function Profile() {
 
   const handleSignOut = async () => {
     await signOut();
-    setAuthMessage({ text: 'VocÃª saiu da conta na nuvem.', type: 'info' });
+    setAuthMessage({ text: 'Você saiu da conta na nuvem.', type: 'info' });
   };
 
   const handleSyncNow = async () => {
@@ -181,9 +181,9 @@ export default function Profile() {
     setCloudSyncing(true);
     try {
       await syncUserData(user.id);
-      setAuthMessage({ text: 'SincronizaÃ§Ã£o concluÃ­da.', type: 'success' });
+      setAuthMessage({ text: 'Sincronização concluída.', type: 'success' });
     } catch {
-      setAuthMessage({ text: 'Falha na sincronizaÃ§Ã£o. Os dados locais foram mantidos.', type: 'error' });
+      setAuthMessage({ text: 'Falha na sincronização. Os dados locais foram mantidos.', type: 'error' });
     } finally {
       setCloudSyncing(false);
     }
@@ -228,7 +228,7 @@ export default function Profile() {
       // @ts-ignore - catolicoAPI injetado pelo preload do Electron
       const result = await window.catolicoAPI.deleteBackup(id)
       if (result.success) {
-        showMessage('Backup excluÃ­do.', 'success')
+        showMessage('Backup excluído.', 'success')
         await refreshBackups()
       } else {
         showMessage(result.message || 'Erro ao excluir backup.', 'error')
@@ -267,12 +267,12 @@ export default function Profile() {
       if (result.success) {
         setRecoveryKey(result.recoveryKey)
         setShowRecoveryKey(true)
-        showMessage('Chave de recuperaÃ§Ã£o gerada. Guarde-a em local seguro.', 'success')
+        showMessage('Chave de recuperação gerada. Guarde-a em local seguro.', 'success')
       } else {
-        showMessage(result.message || 'Erro ao gerar chave de recuperaÃ§Ã£o.', 'error')
+        showMessage(result.message || 'Erro ao gerar chave de recuperação.', 'error')
       }
     } catch (err: any) {
-      showMessage(err?.message || 'Erro ao gerar chave de recuperaÃ§Ã£o.', 'error')
+      showMessage(err?.message || 'Erro ao gerar chave de recuperação.', 'error')
     } finally {
       setGeneratingRecovery(false)
     }
@@ -325,7 +325,7 @@ export default function Profile() {
             <span style={{ fontSize: '1.4rem' }}>ðŸ””</span>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-start)' }}>
-                Frase do Dia â€” {saintNotifications.toast.quote.saint}
+                Frase do Dia ” {saintNotifications.toast.quote.saint}
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
                 {saintNotifications.toast.quote.titleOrFeast}
@@ -333,7 +333,7 @@ export default function Profile() {
             </div>
           </div>
           <p style={{ margin: '0 0 10px 0', fontFamily: 'var(--font-serif)', fontStyle: 'italic', lineHeight: 1.5 }}>
-            â€œ{saintNotifications.toast.quote.quote}â€
+            ″{saintNotifications.toast.quote.quote}”
           </p>
           <button
             type="button"
@@ -345,9 +345,9 @@ export default function Profile() {
         </div>
       )}
       <div className="page-header">
-        <h1 className="page-title">Perfil do UsuÃ¡rio</h1>
+        <h1 className="page-title">Perfil do Usuário</h1>
         <p className="page-subtitle">
-          PreferÃªncias de leitura e notificaÃ§Ãµes do aplicativo.
+          Preferências de leitura e notificações do aplicativo.
         </p>
       </div>
 
@@ -362,18 +362,18 @@ export default function Profile() {
       transition: 'transform 0.3s ease',
       display: 'inline-block',
       fontSize: '0.8rem'
-    }}>â–¼</span>
+    }}>▸</span>
   </div>
 
   {isExpandedContaNuvem && (
     <div style={{ marginBottom: '32px' }}>
       {!configured ? (
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-          Supabase nÃ£o configurado neste build.
+          Supabase não configurado neste build.
         </p>
       ) : authLoading ? (
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-          Carregando sessÃ£oâ€¦
+          Carregando sessão…
         </p>
       ) : user ? (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
@@ -386,7 +386,7 @@ export default function Profile() {
             disabled={cloudSyncing}
             className="pill-btn"
           >
-            {cloudSyncing ? 'Sincronizandoâ€¦' : 'Sincronizar agora'}
+            {cloudSyncing ? 'Sincronizando…' : 'Sincronizar agora'}
           </button>
           <button
             type="button"
@@ -459,7 +459,7 @@ export default function Profile() {
             style={{ alignSelf: 'flex-start' }}
           >
             {authSubmitting
-              ? 'Aguardeâ€¦'
+              ? 'Aguarde…'
               : authMode === 'login'
                 ? 'Entrar e sincronizar'
                 : 'Criar conta e sincronizar'}
@@ -470,7 +470,7 @@ export default function Profile() {
               onClick={async () => {
                 const result = await sendPasswordReset(email);
                 setAuthMessage({
-                  text: result.success ? 'Link de redefiniÃ§Ã£o enviado.' : result.message || 'NÃ£o foi possÃ­vel enviar.',
+                  text: result.success ? 'Link de redefinição enviado.' : result.message || 'Não foi possível enviar.',
                   type: result.success ? 'success' : 'error',
                 });
               }}
@@ -496,13 +496,13 @@ export default function Profile() {
   style={{ cursor: 'pointer' }}
 >
   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>PreferÃªncias de Leitura</span>
+    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Preferências de Leitura</span>
     <span style={{
       transform: isExpandedPreferenciasLeitura ? 'rotate(180deg)' : 'rotate(0deg)',
       transition: 'transform 0.3s ease',
       display: 'inline-block',
       fontSize: '0.8rem'
-    }}>â–¼</span>
+    }}>▸</span>
   </div>
 
   {isExpandedPreferenciasLeitura && (
@@ -523,13 +523,13 @@ export default function Profile() {
           ))}
         </div>
         <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
-          Aplica-se Ã  BÃ­blia e Ã s oraÃ§Ãµes.
+          Aplica-se à Bíblia e às orações.
         </p>
       </div>
 
       <div style={{ marginBottom: '16px' }}>
         <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-          EspaÃ§amento entre linhas
+          Espaçamento entre linhas
         </label>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {LINE_SPACING_OPTIONS.map((ls) => (
@@ -543,7 +543,7 @@ export default function Profile() {
           ))}
         </div>
         <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
-          Aplica-se Ã  leitura da BÃ­blia CatÃ³lica.
+          Aplica-se à leitura da Bíblia Católica.
         </p>
       </div>
 
@@ -617,13 +617,13 @@ export default function Profile() {
 
       <div onClick={() => setIsExpandedLembreteDiario(!isExpandedLembreteDiario)} style={{ cursor: 'pointer' }}>
   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Lembrete DiÃ¡rio de OraÃ§Ã£o</span>
+    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Lembrete Diário de Oração</span>
     <span style={{
       transform: isExpandedLembreteDiario ? 'rotate(180deg)' : 'rotate(0deg)',
       transition: 'transform 0.3s ease',
       display: 'inline-block',
       fontSize: '0.8rem'
-    }}>â–¼</span>
+    }}>▸</span>
   </div>
 
   {isExpandedLembreteDiario && (
@@ -635,11 +635,11 @@ export default function Profile() {
           onChange={() => changeReminderEnabled(!reminderEnabled)}
           style={{ width: '20px', height: '20px', accentColor: 'var(--accent-start)' }}
         />
-        <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar lembrete diÃ¡rio</label>
+        <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar lembrete diário</label>
       </div>
       <div style={{ marginLeft: '42px' }}>
         <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-          HorÃ¡rio do lembrete
+          Horário do lembrete
         </label>
         <input
           type="time"
@@ -653,26 +653,26 @@ export default function Profile() {
   )}
 </div>
 
-      {/* Backup e RecuperaÃ§Ã£o */}
+      {/* Backup e Recuperação */}
       <div
   onClick={() => setIsExpandedBackup(!isExpandedBackup)}
   style={{ cursor: 'pointer' }}
 >
   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Backup e RecuperaÃ§Ã£o</span>
+    <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Backup e Recuperação</span>
     <span style={{
       transform: isExpandedBackup ? 'rotate(180deg)' : 'rotate(0deg)',
       transition: 'transform 0.3s ease',
       display: 'inline-block',
       fontSize: '0.8rem'
-    }}>â–¼</span>
+    }}>▸</span>
   </div>
 
   {isExpandedBackup && (
     <div style={{ marginBottom: '32px' }}>
       {!user ? (
         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
-          Entre na sua conta na pÃ¡gina Perfil para acessar backups e recuperaÃ§Ã£o de dados.
+          Entre na sua conta na página Perfil para acessar backups e recuperação de dados.
         </p>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -682,7 +682,7 @@ export default function Profile() {
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Criar backup</span>
             </div>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-              O backup inclui todo o banco de dados local (leituras, oraÃ§Ãµes, terÃ§o, confissÃ£o, perfil) e Ã© criptografado com a sua senha. SÃ³ vocÃª poderÃ¡ restaurar com esta senha.
+              O backup inclui todo o banco de dados local (leituras, orações, terço, confissão, perfil) e é criptografado com a sua senha. Só você poderá restaurar com esta senha.
             </p>
             <form onSubmit={handleCreateBackup} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
@@ -697,18 +697,18 @@ export default function Profile() {
                   style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
                 />
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '6px' }}>
-                  Sem esta senha, ninguÃ©m (incluindo vocÃª) poderÃ¡ restaurar este backup.
+                  Sem esta senha, ninguém (incluindo você) poderá restaurar este backup.
                 </p>
               </div>
               <div>
                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                  RÃ³tulo (opcional)
+                  Rótulo (opcional)
                 </label>
                 <input
                   type="text"
                   value={backupLabel}
                   onChange={(e) => setBackupLabel(e.target.value)}
-                  placeholder="Ex: Backup antes de atualizaÃ§Ã£o"
+                  placeholder="Ex: Backup antes de atualização"
                   style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
                 />
               </div>
@@ -717,7 +717,7 @@ export default function Profile() {
                 disabled={creating || !backupPassword}
                 style={{ padding: '12px 24px', fontSize: '1rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: creating || !backupPassword ? 'not-allowed' : 'pointer' }}
               >
-                {creating ? 'Criando backupâ€¦' : 'Criar backup criptografado'}
+                {creating ? 'Criando backup…' : 'Criar backup criptografado'}
               </button>
             </form>
           </div>
@@ -735,10 +735,10 @@ export default function Profile() {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
                 <thead>
                   <tr style={{ textAlign: 'left', color: 'var(--text-secondary)', marginBottom: '8px' }}>
-                    <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '40%' }}>RÃ³tulo</th>
+                    <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '40%' }}>Rótulo</th>
                     <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '30%' }}>Data</th>
                     <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '15%' }}>Tamanho</th>
-                    <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '15%' }}>AÃ§Ã£o</th>
+                    <th style={{ padding: '8px 0', borderBottom: '1px solid var(--border)', width: '15%' }}>Ação</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -768,7 +768,7 @@ export default function Profile() {
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Restaurar backup</span>
             </div>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-              Ao restaurar, o banco de dados atual serÃ¡ substituÃ­do pelo backup selecionado. A integridade Ã© validada antes da restauraÃ§Ã£o.
+              Ao restaurar, o banco de dados atual será substituído pelo backup selecionado. A integridade é validada antes da restauração.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
@@ -783,7 +783,7 @@ export default function Profile() {
                   <option value="">Selecione um backup</option>
                   {backups.map((b) => (
                     <option key={b.id} value={b.id}>
-                      {b.label} â€” {formatDate(b.timestamp)}
+                      {b.label} ” {formatDate(b.timestamp)}
                     </option>
                   ))}
                 </select>
@@ -805,26 +805,26 @@ export default function Profile() {
                 disabled={restoring || !restoreBackupId || !restorePassword}
                 style={{ padding: '12px 24px', fontSize: '1rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: restoring || !restoreBackupId || !restorePassword ? 'not-allowed' : 'pointer' }}
               >
-                {restoring ? 'Restaurandoâ€¦' : 'Restaurar backup selecionado'}
+                {restoring ? 'Restaurando…' : 'Restaurar backup selecionado'}
               </button>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '10x' }}>
-                âš ï¸ Esta aÃ§Ã£o substitui todos os dados atuais. NÃ£o hÃ¡ como desfazer.
+                ⚠️ï¸ Esta ação substitui todos os dados atuais. Não há como desfazer.
               </p>
             </div>
           </div>
 
-          {/* Chave de recuperaÃ§Ã£o */}
+          {/* Chave de recuperação */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Chave de recuperaÃ§Ã£o</span>
+              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Chave de recuperação</span>
             </div>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-              Se esquecer sua senha, a chave de recuperaÃ§Ã£o permite redefini-la e recuperar o acesso. Guarde-a em um local seguro, fora do aplicativo.
+              Se esquecer sua senha, a chave de recuperação permite redefini-la e recuperar o acesso. Guarde-a em um local seguro, fora do aplicativo.
             </p>
             {showRecoveryKey ? (
               <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: '20px', marginBottom: '16px' }}>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700 }}>
-                  Sua chave de recuperaÃ§Ã£o (guarde-a!)
+                  Sua chave de recuperação (guarde-a!)
                 </div>
                 <div style={{ fontFamily: 'monospace', fontSize: '1.1rem', letterSpacing: '2px', color: 'var(--accent-start)', marginBottom: '12px', wordBreak: 'break-all' }}>
                   {recoveryKey}
@@ -840,7 +840,7 @@ export default function Profile() {
                 disabled={generatingRecovery}
                 style={{ padding: '12px 24px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: 'none', background: 'var(--accent-start)', color: '#fff', cursor: generatingRecovery ? 'not-allowed' : 'pointer' }}
               >
-                {generatingRecovery ? 'Gerandoâ€¦' : 'Gerar chave de recuperaÃ§Ã£o'}
+                {generatingRecovery ? 'Gerando…' : 'Gerar chave de recuperação'}
               </button>
               {showRecoveryKey && (
                 <button
@@ -860,13 +860,13 @@ export default function Profile() {
 
       <div style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Frases dos Santos (NotificaÃ§Ãµes)</span>
+          <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>Frases dos Santos (Notificações)</span>
     <span style={{
       transform: isExpandedFrasesSantos ? 'rotate(180deg)' : 'rotate(0deg)',
       transition: 'transform 0.3s ease',
       display: 'inline-block',
       fontSize: '0.8rem'
-    }}>â–¼</span>
+    }}>▸</span>
   </div>
 
   {isExpandedFrasesSantos && (
@@ -883,10 +883,10 @@ export default function Profile() {
 
         <div style={{ marginBottom: '10px' }}>
           <span style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-            PermissÃ£o do dispositivo
+            Permissão do dispositivo
           </span>
           <span style={{ display: 'inline-block', marginLeft: '10px', fontSize: '0.85rem', fontWeight: 700, color: saintNotifications.permission === 'granted' ? 'var(--accent-start)' : 'var(--text-secondary)' }}>
-            {saintNotifications.permission === 'granted' ? 'Ativada' : saintNotifications.permission === 'denied' ? 'Bloqueada' : 'NÃ£o definida'}
+            {saintNotifications.permission === 'granted' ? 'Ativada' : saintNotifications.permission === 'denied' ? 'Bloqueada' : 'Não definida'}
           </span>
           <button
             type="button"
@@ -894,13 +894,13 @@ export default function Profile() {
             disabled={saintNotifications.permission === 'granted'}
             style={{ marginLeft: '12px', padding: '8px 14px', fontSize: '0.85rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer' }}
           >
-            Ativar NotificaÃ§Ãµes no Dispositivo
+            Ativar Notificações no Dispositivo
           </button>
         </div>
 
         <div style={{ marginBottom: '10px' }}>
           <span style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-            FrequÃªncia
+            Frequência
           </span>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {(['1x', '2x'] as const).map((f) => (
@@ -917,7 +917,7 @@ export default function Profile() {
 
         <div style={{ marginBottom: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-            <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>1Âª notificaÃ§Ã£o (ManhÃ£)</label>
+            <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>1ª notificação (Manhã)</label>
             <input
               type="time"
               value={saintNotifications.settings.morningTime}
@@ -928,7 +928,7 @@ export default function Profile() {
           </div>
           {saintNotifications.settings.frequency === '2x' && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>2Âª notificaÃ§Ã£o (Noite)</label>
+              <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>2ª notificação (Noite)</label>
               <input
                 type="time"
                 value={saintNotifications.settings.eveningTime}
@@ -946,7 +946,7 @@ export default function Profile() {
           disabled={!saintNotifications.settings.enabled}
           style={{ marginTop: '8px', padding: '10px 16px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer' }}
         >
-          Testar NotificaÃ§Ã£o Agora
+          Testar Notificação Agora
         </button>
       </div>
         )}

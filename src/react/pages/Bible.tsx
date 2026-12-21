@@ -1,4 +1,4 @@
-﻿import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react'
+import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react'
 import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext'
 import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
 import {
@@ -12,7 +12,7 @@ import {
 } from '@/lib/cloudData'
 
 /* ==========================================================================
-   73 Livros da BÍblia Catã³lica (46 AT + 27 NT) com contagem exata de capÃ­tulos
+   73 Livros da Bíblia Católica (46 AT + 27 NT) com contagem exata de capítulos
    ========================================================================== */
 
 type Testament = 'AT' | 'NT'
@@ -146,8 +146,8 @@ function setCachedChapter(bookId: string, chapter: number, data: ChapterData): v
 }
 
 async function loadBibleJson(): Promise<Record<string, any>> {
-  /* Import literal: o Vite/Rollup sÃ³ resolve o caminho quando Ã© string fixa,
-     caso contrÃ¡rio o navegador tenta buscar "@/data/..." como URL e falha. */
+  /* Import literal: o Vite/Rollup só resolve o caminho quando é string fixa,
+     caso contrário o navegador tenta buscar "@/data/..." como URL e falha. */
   const mod = await import('@/data/biblia-catolica.json')
   return (mod as any).default || mod
 }
@@ -308,7 +308,7 @@ export default function Bible() {
           setCachedChapter(b.id, ch, data)
           await loadHighlights(b, ch)
         } else {
-          throw new Error('Capítulo nÃ£o encontrado no JSON local')
+          throw new Error('Capítulo não encontrado no JSON local')
         }
       } catch {
         setError(true)
@@ -318,7 +318,7 @@ export default function Bible() {
           verses: [
             {
               verse: 1,
-              text: `Texto de exemplo â€” ${b.name}, capÃ­tulo ${ch}.`,
+              text: `Texto de exemplo ” ${b.name}, capítulo ${ch}.`,
             },
           ],
         })
@@ -333,7 +333,7 @@ export default function Bible() {
     loadChapter(book, chapter)
   }, [book, chapter, loadChapter])
 
-  /* Retorna a cor do destaque para um versÃ­culo, se houver */
+  /* Retorna a cor do destaque para um versículo, se houver */
   const getVerseHighlight = useCallback(
     (verseNum: number): CloudHighlight | undefined => {
       return chapterHighlights.find(
@@ -343,7 +343,7 @@ export default function Bible() {
     [chapterHighlights]
   )
 
-  /* Verifica se um versÃ­culo estÃ¡ selecionado */
+  /* Verifica se um versículo está selecionado */
   const isVerseSelected = useCallback(
     (verseNum: number) => selectedVerse === verseNum,
     [selectedVerse]
@@ -412,9 +412,9 @@ export default function Bible() {
       <div className="page-header">
         <div className="header-row">
           <div className="title-block">
-            <h1 className="page-title">BÃ­blia Catã³lica</h1>
+            <h1 className="page-title">Bíblia Católica</h1>
             <p className="page-subtitle">
-              73 livros (46 Antigo Testamento + 27 Novo Testamento) â€” leitura por capÃ­tulo e versÃ­culo.
+              73 livros (46 Antigo Testamento + 27 Novo Testamento) ” leitura por capítulo e versículo.
             </p>
           </div>
           <div className="font-row">
@@ -596,7 +596,7 @@ export default function Bible() {
             </div>
           </div>
           <div className="chapter-row">
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)' }}>CapÃ­tulo</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)' }}>Capítulo</span>
             <div className="chapter-controls">
               <button
                 onClick={() => setChapter(chapter - 1)}
@@ -621,7 +621,7 @@ export default function Bible() {
                 disabled={chapter >= book.chapters}
                 className="bible-nav-btn"
               >
-                PrÃ³ximo
+                Próximo
               </button>
             </div>
           </div>
@@ -631,7 +631,7 @@ export default function Bible() {
       {error && !chapterData && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
           <p style={{ margin: 0, fontSize: '0.95rem' }}>
-            NÃ£o foi possÃ­vel carregar este capÃ­tulo.
+            Não foi possível carregar este capítulo.
           </p>
           <button
             onClick={() => loadChapter(book, chapter)}
@@ -644,7 +644,7 @@ export default function Bible() {
 
       {loading && !chapterData && !error && (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem 0', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-          Carregando capÃ­tuloâ€¦
+          Carregando capítulo…
         </div>
       )}
 
@@ -662,7 +662,7 @@ export default function Bible() {
                   className={`verse-row ${isSelected ? 'selected' : ''}`}
                   onClick={(e) => toggleVerseSelection(v.verse)}
                   onMouseDown={(e) => {
-                    // Reposiciona a paleta prÃ³xima ao versÃ­culo clicado
+                    // Reposiciona a paleta próxima ao versículo clicado
                     if (selectedVerse !== null) {
                       setPalettePosition({ x: e.clientX, y: e.clientY })
                     }
@@ -714,7 +714,7 @@ export default function Bible() {
                         fontWeight: 700,
                       }}
                     >
-                      âœ“
+                      ✓
                     </span>
                   )}
                 </p>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo, useCallback } from 'react'
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { useSupabaseAuth } from '@/context/SupabaseAuthContext'
 import {
   getAllNotes,
@@ -17,20 +17,20 @@ type BibleBook = {
 
 const CATHOLIC_BOOKS: BibleBook[] = [
   /* Antigo Testamento - 46 livros */
-  { id: 'genesis', name: 'GÃªnesis', testament: 'AT', chapters: 50 },
-  { id: 'exodo', name: 'ÃŠxodo', testament: 'AT', chapters: 40 },
-  { id: 'levitico', name: 'LevÃ­tico', testament: 'AT', chapters: 27 },
-  { id: 'numeros', name: 'NÃºmeros', testament: 'AT', chapters: 36 },
-  { id: 'deuteronomio', name: 'DeuteronÃ´mio', testament: 'AT', chapters: 34 },
-  { id: 'josue', name: 'JosuÃ©', testament: 'AT', chapters: 24 },
-  { id: 'juizes', name: 'JuÃ­zes', testament: 'AT', chapters: 21 },
+  { id: 'genesis', name: 'Gênesis', testament: 'AT', chapters: 50 },
+  { id: 'exodo', name: 'Êxodo', testament: 'AT', chapters: 40 },
+  { id: 'levitico', name: 'Levítico', testament: 'AT', chapters: 27 },
+  { id: 'numeros', name: 'Números', testament: 'AT', chapters: 36 },
+  { id: 'deuteronomio', name: 'Deuteronômio', testament: 'AT', chapters: 34 },
+  { id: 'josue', name: 'Josué', testament: 'AT', chapters: 24 },
+  { id: 'juizes', name: 'Juízes', testament: 'AT', chapters: 21 },
   { id: 'rute', name: 'Rute', testament: 'AT', chapters: 4 },
   { id: '1-samuel', name: '1 Samuel', testament: 'AT', chapters: 31 },
   { id: '2-samuel', name: '2 Samuel', testament: 'AT', chapters: 24 },
   { id: '1-reis', name: '1 Reis', testament: 'AT', chapters: 22 },
   { id: '2-reis', name: '2 Reis', testament: 'AT', chapters: 25 },
-  { id: '1-cronicas', name: '1 CrÃ´nicas', testament: 'AT', chapters: 29 },
-  { id: '2-cronicas', name: '2 CrÃ´nicas', testament: 'AT', chapters: 36 },
+  { id: '1-cronicas', name: '1 Crônicas', testament: 'AT', chapters: 29 },
+  { id: '2-cronicas', name: '2 Crônicas', testament: 'AT', chapters: 36 },
   { id: 'esdras', name: 'Esdras', testament: 'AT', chapters: 10 },
   { id: 'neemias', name: 'Neemias', testament: 'AT', chapters: 13 },
   { id: 'tobias', name: 'Tobias', testament: 'AT', chapters: 14 },
@@ -38,22 +38,22 @@ const CATHOLIC_BOOKS: BibleBook[] = [
   { id: 'ester', name: 'Ester', testament: 'AT', chapters: 10 },
   { id: '1-macabeus', name: '1 Macabeus', testament: 'AT', chapters: 16 },
   { id: '2-macabeus', name: '2 Macabeus', testament: 'AT', chapters: 15 },
-  { id: 'jo', name: 'JÃ³', testament: 'AT', chapters: 42 },
+  { id: 'jo', name: 'Jó', testament: 'AT', chapters: 42 },
   { id: 'salmos', name: 'Salmos', testament: 'AT', chapters: 150 },
-  { id: 'proverbios', name: 'ProvÃ©rbios', testament: 'AT', chapters: 31 },
+  { id: 'proverbios', name: 'Provérbios', testament: 'AT', chapters: 31 },
   { id: 'eclesiastes', name: 'Eclesiastes', testament: 'AT', chapters: 12 },
   { id: 'cantares', name: 'Cantares', testament: 'AT', chapters: 8 },
   { id: 'sabedoria', name: 'Sabedoria', testament: 'AT', chapters: 19 },
-  { id: 'eclesiastico', name: 'EclesiÃ¡stico', testament: 'AT', chapters: 51 },
-  { id: 'isaias', name: 'IsaÃ­as', testament: 'AT', chapters: 66 },
+  { id: 'eclesiastico', name: 'Eclesiástico', testament: 'AT', chapters: 51 },
+  { id: 'isaias', name: 'Isaías', testament: 'AT', chapters: 66 },
   { id: 'jeremias', name: 'Jeremias', testament: 'AT', chapters: 52 },
-  { id: 'lamentacoes', name: 'LamentaÃ§Ãµes', testament: 'AT', chapters: 5 },
+  { id: 'lamentacoes', name: 'Lamentações', testament: 'AT', chapters: 5 },
   { id: 'baruc', name: 'Baruc', testament: 'AT', chapters: 6 },
   { id: 'ezequiel', name: 'Ezequiel', testament: 'AT', chapters: 48 },
   { id: 'daniel', name: 'Daniel', testament: 'AT', chapters: 14 },
   { id: 'oseias', name: 'Oseias', testament: 'AT', chapters: 14 },
   { id: 'joel', name: 'Joel', testament: 'AT', chapters: 3 },
-  { id: 'amos', name: 'AmÃ³s', testament: 'AT', chapters: 9 },
+  { id: 'amos', name: 'Amós', testament: 'AT', chapters: 9 },
   { id: 'obadias', name: 'Obadias', testament: 'AT', chapters: 1 },
   { id: 'jonas', name: 'Jonas', testament: 'AT', chapters: 4 },
   { id: 'miqueias', name: 'Miqueias', testament: 'AT', chapters: 7 },
@@ -68,28 +68,28 @@ const CATHOLIC_BOOKS: BibleBook[] = [
   { id: 'mateus', name: 'Mateus', testament: 'NT', chapters: 28 },
   { id: 'marcos', name: 'Marcos', testament: 'NT', chapters: 16 },
   { id: 'lucas', name: 'Lucas', testament: 'NT', chapters: 24 },
-  { id: 'joao', name: 'JoÃ£o', testament: 'NT', chapters: 21 },
-  { id: 'atos', name: 'Atos dos ApÃ³stolos', testament: 'NT', chapters: 28 },
+  { id: 'joao', name: 'João', testament: 'NT', chapters: 21 },
+  { id: 'atos', name: 'Atos dos Apóstolos', testament: 'NT', chapters: 28 },
   { id: 'romanos', name: 'Romanos', testament: 'NT', chapters: 16 },
-  { id: '1-corintios', name: '1 CorÃ­ntios', testament: 'NT', chapters: 16 },
-  { id: '2-corintios', name: '2 CorÃ­ntios', testament: 'NT', chapters: 13 },
-  { id: 'galatas', name: 'GÃ¡latas', testament: 'NT', chapters: 6 },
-  { id: 'efesios', name: 'EfÃ©sios', testament: 'NT', chapters: 6 },
+  { id: '1-corintios', name: '1 Coríntios', testament: 'NT', chapters: 16 },
+  { id: '2-corintios', name: '2 Coríntios', testament: 'NT', chapters: 13 },
+  { id: 'galatas', name: 'Gálatas', testament: 'NT', chapters: 6 },
+  { id: 'efesios', name: 'Efésios', testament: 'NT', chapters: 6 },
   { id: 'filipenses', name: 'Filipenses', testament: 'NT', chapters: 4 },
   { id: 'colossenses', name: 'Colossenses', testament: 'NT', chapters: 4 },
   { id: '1-tessalonicenses', name: '1 Tessalonicenses', testament: 'NT', chapters: 5 },
   { id: '2-tessalonicenses', name: '2 Tessalonicenses', testament: 'NT', chapters: 3 },
-  { id: '1-timoteo', name: '1 TimÃ³teo', testament: 'NT', chapters: 6 },
-  { id: '2-timoteo', name: '2 TimÃ³teo', testament: 'NT', chapters: 4 },
+  { id: '1-timoteo', name: '1 Timóteo', testament: 'NT', chapters: 6 },
+  { id: '2-timoteo', name: '2 Timóteo', testament: 'NT', chapters: 4 },
   { id: 'tito', name: 'Tito', testament: 'NT', chapters: 3 },
   { id: 'filemon', name: 'Filemom', testament: 'NT', chapters: 1 },
   { id: 'hebreus', name: 'Hebreus', testament: 'NT', chapters: 13 },
   { id: 'tiago', name: 'Tiago', testament: 'NT', chapters: 5 },
   { id: '1-pedro', name: '1 Pedro', testament: 'NT', chapters: 5 },
   { id: '2-pedro', name: '2 Pedro', testament: 'NT', chapters: 3 },
-  { id: '1-joao', name: '1 JoÃ£o', testament: 'NT', chapters: 5 },
-  { id: '2-joao', name: '2 JoÃ£o', testament: 'NT', chapters: 1 },
-  { id: '3-joao', name: '3 JoÃ£o', testament: 'NT', chapters: 1 },
+  { id: '1-joao', name: '1 João', testament: 'NT', chapters: 5 },
+  { id: '2-joao', name: '2 João', testament: 'NT', chapters: 1 },
+  { id: '3-joao', name: '3 João', testament: 'NT', chapters: 1 },
   { id: 'judas', name: 'Judas', testament: 'NT', chapters: 1 },
   { id: 'apocalipse', name: 'Apocalipse', testament: 'NT', chapters: 22 },
 ]
@@ -231,12 +231,12 @@ export default function Notes() {
   }
 
   const handleRemoveNote = async (id: number) => {
-    if (!window.confirm('Remover esta anotaÃ§Ã£o?')) return
+    if (!window.confirm('Remover esta anotação?')) return
     try {
       await removeNoteCloud(id, user?.id ?? null)
       setNotes((prev) => prev.filter((n) => n.id !== id))
     } catch {
-      window.alert('Erro ao remover anotaÃ§Ã£o.')
+      window.alert('Erro ao remover anotação.')
     }
   }
 
@@ -246,15 +246,15 @@ export default function Notes() {
         <div className="page-header">
           <div className="header-row">
             <div className="title-block">
-              <h1 className="page-title">Minhas AnotaÃ§Ãµes</h1>
+              <h1 className="page-title">Minhas Anotações</h1>
               <p className="page-subtitle">
-                Suas anotaÃ§Ãµes livres e vinculadas Ã s passagens bÃ­blicas.
+                Suas anotações livres e vinculadas às passagens bíblicas.
               </p>
             </div>
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem 0', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-          Carregando anotaÃ§Ãµesâ€¦
+          Carregando anotações…
         </div>
       </section>
     )
@@ -266,8 +266,8 @@ export default function Notes() {
         <div className="page-header">
           <div className="header-row">
             <div className="title-block">
-              <h1 className="page-title">Minhas AnotaÃ§Ãµes</h1>
-              <p className="page-subtitle">NÃ£o foi possÃ­vel carregar as anotaÃ§Ãµes.</p>
+              <h1 className="page-title">Minhas Anotações</h1>
+              <p className="page-subtitle">Não foi possível carregar as anotações.</p>
             </div>
           </div>
         </div>
@@ -295,9 +295,9 @@ export default function Notes() {
       <div className="page-header">
         <div className="header-row">
           <div className="title-block">
-            <h1 className="page-title">Minhas AnotaÃ§Ãµes</h1>
+            <h1 className="page-title">Minhas Anotações</h1>
             <p className="page-subtitle">
-              {notes.length} anotaÃ§Ã£o{notes.length !== 1 ? 's' : ''} salva(s). Toque em um item para mais opÃ§Ãµes.
+              {notes.length} anotação{notes.length !== 1 ? 's' : ''} salva(s). Toque em um item para mais opções.
             </p>
           </div>
         </div>
@@ -318,7 +318,7 @@ export default function Notes() {
             cursor: 'pointer',
           }}
         >
-          + Nova anotaÃ§Ã£o
+          + Nova anotação
         </button>
       </div>
 
@@ -332,11 +332,11 @@ export default function Notes() {
           marginBottom: '24px',
         }}>
           <h3 style={{ marginTop: 0, marginBottom: '20px', fontSize: '1.2rem' }}>
-Nova AnotaÃ§Ã£o
+Nova Anotação
 </h3>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
-              TÃ­tulo
+              Título
             </label>
             <input
               value={newNote.title}
@@ -358,7 +358,7 @@ Nova AnotaÃ§Ã£o
           </div>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
-              ConteÃºdo
+              Conteúdo
             </label>
             <textarea
               value={newNote.content}
@@ -381,7 +381,7 @@ Nova AnotaÃ§Ã£o
           </div>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
-              Vincular Ã  passagem
+              Vincular à passagem
             </label>
             <select
               value={newNote.bookId || ''}
@@ -397,7 +397,7 @@ Nova AnotaÃ§Ã£o
                 marginBottom: '8px',
               }}
             >
-              <option value="">Nenhum (anotaÃ§Ã£o livre)</option>
+              <option value="">Nenhum (anotação livre)</option>
               {CATHOLIC_BOOKS.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
@@ -406,14 +406,14 @@ Nova AnotaÃ§Ã£o
             </select>
             {newNote.bookId && (
               <div style={{ marginTop: '8px', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                CapÃ­tulo <input
+                Capítulo <input
                   type="number"
                   value={newNote.chapter ?? ''}
                   onChange={(e) =>
                     setNewNote((prev) => ({ ...prev, chapter: e.target.value ? Number(e.target.value) : null }))
                   }
                   style={{ width: '50px', marginLeft: '8px' }}
-                /> VersÃ­culo <input
+                /> Versículo <input
                   type="number"
                   value={newNote.verseStart ?? ''}
                   onChange={(e) =>
@@ -669,13 +669,13 @@ Nova AnotaÃ§Ã£o
             color: 'var(--text-muted)',
           }}>
             <p style={{ margin: 0, fontSize: '0.95rem' }}>
-              Nenhuma anotaÃ§Ã£o encontrada.
+              Nenhuma anotação encontrada.
             </p>
             <button
               onClick={() => setShowNewNoteForm(true)}
               className="btn-primary"
             >
-              + Criar primeira anotaÃ§Ã£o
+              + Criar primeira anotação
             </button>
           </div>
         )}

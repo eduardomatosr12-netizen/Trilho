@@ -178,20 +178,10 @@ async function getChapterFromJson(bookId: string, chapter: number): Promise<Chap
    ========================================================================== */
 
 const HIGHLIGHT_COLORS = [
-  { value: '#FFF9C4', label: 'Amarelo' },
-  { value: '#DCEDC8', label: 'Verde' },
-  { value: '#BBDEFB', label: 'Azul' },
-  { value: '#F8BBD0', label: 'Rosa' },
-  { value: '#E1BEE7', label: 'Roxo' },
-  { value: '#FFCCBC', label: 'Laranja' },
-  { value: '#FFF59D', label: 'Amarelo Claro' },
-]
-
-const warmColors = [
-  { value: '#FFF9C4', label: 'Dourado' },
-  { value: '#DCEDC8', label: 'Verde' },
-  { value: '#BBDEFB', label: 'Azul' },
-  { value: '#F8BBD0', label: 'Rosa' },
+  { id: 'gold', label: 'Dourado', swatch: '#FBBF24', bg: 'rgba(251, 191, 36, 0.28)' },
+  { id: 'green', label: 'Verde', swatch: '#34D399', bg: 'rgba(52, 211, 153, 0.25)' },
+  { id: 'blue', label: 'Azul', swatch: '#38BDF8', bg: 'rgba(56, 189, 248, 0.25)' },
+  { id: 'rose', label: 'Rosa', swatch: '#FB7185', bg: 'rgba(251, 113, 133, 0.25)' },
 ]
 
 export default function Bible() {
@@ -222,8 +212,12 @@ export default function Bible() {
 
   /* Sele??o de vers?culos para marca??o */
   const [selectedVerse, setSelectedVerse] = useState<number | null>(null)
+  const [currentVerseColor, setCurrentVerseColor] = useState<string | null>(null)
   const [showPalette, setShowPalette] = useState(false)
   const [palettePosition, setPalettePosition] = useState({ x: 0, y: 0 })
+
+  const isDarkMode =
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
 
   const filteredBookOptions = useMemo(() => {
     const q = bookQuery.trim().toLowerCase()
@@ -405,6 +399,50 @@ export default function Bible() {
     } catch (err) {
       showMessage('Erro ao copiar versículo', 'error')
     }
+  }
+
+  const handleHighlightVerse = async (verseNum: number, colorId: string) => {
+    if (selectedVerse === null) return
+    const color = HIGHLIGHT_COLORS.find((c) => c.id === colorId)
+    if (!color) return
+    setCurrentVerseColor(colorId)
+    const verseStart = selectedVerse
+    const verseEnd = selectedVerse
+    try {
+      await saveHighlightCloud(
+        book.id,
+        chapter,
+        verseStart,
+        verseEnd,
+        color.swatch,
+        user?.id ?? null
+      )
+      await loadHighlights(book, chapter)
+      setSelectedVerse(null)
+      setShowPalette(false)
+    } catch {
+      // erro silencioso
+    }
+  }
+
+  const handleRemoveHighlight = async (verseNum: number) => {
+    if (selectedVerse === null) return
+    const highlight = chapterHighlights.find(
+      (h) => h.verse_start <= selectedVerse && h.verse_end >= selectedVerse
+    )
+    if (highlight) {
+      await removeHighlightCloud(highlight.id, user?.id ?? null)
+      await loadHighlights(book, chapter)
+    }
+    setSelectedVerse(null)
+    setShowPalette(false)
+    setCurrentVerseColor(null)
+  }
+
+  const handleCopyVerse = async (verseNum: number) => {
+    copyVerse(verseNum)
+    setSelectedVerse(null)
+    setShowPalette(false)
   }
 
   return (
@@ -635,6 +673,9 @@ export default function Bible() {
           <div className="reading-card">
             {chapterData.verses.map((v) => {
               const highlight = getVerseHighlight(v.verse)
+              const highlightObj = highlight
+                ? HIGHLIGHT_COLORS.find((c) => c.swatch === highlight.color)
+                : null
               const isSelected = isVerseSelected(v.verse)
               const verseId = `${chapterData.book_id}_${chapterData.chapter}_${v.verse}`
               return (
@@ -657,13 +698,14 @@ export default function Bible() {
                     position: 'relative',
                     cursor: 'pointer',
                     borderLeft: isSelected ? '3px solid var(--accent-start)' : '3px solid transparent',
-                    backgroundColor: highlight ? highlight.color : 'transparent',
+                    backgroundColor: highlightObj ? highlightObj.bg : 'transparent',
                     paddingLeft: '8px',
                     transition: 'background-color 0.2s ease, border-left-color 0.2s ease',
-                    borderRadius: highlight ? 'var(--radius-xl)' : '0',
-                    padding: highlight ? '4px 8px' : '0',
-                    marginLeft: highlight ? '-8px' : '0',
-                    marginRight: highlight ? '-8px' : '0',
+                    borderRadius: highlightObj ? '10px' : '0',
+                    padding: highlightObj ? '6px 10px' : '0',
+                    marginLeft: highlightObj ? '-8px' : '0',
+                    marginRight: highlightObj ? '-8px' : '0',
+                    outline: isSelected ? '1px dashed rgba(156, 123, 67, 0.6)' : 'none',
                   }}
                 >
                   {showVerseNumbers && (
@@ -703,42 +745,131 @@ export default function Bible() {
               )
             })}
 
-            {/* Paleta flutuante de cores */}
-            {showPalette && selectedVerse !== null && (
+            {selectedVerse !== null && (
               <div
-                className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[92vw] w-full bg-[#F2EFE9]/95 dark:bg-[#1C1A18]/95 backdrop-blur-md border-[#2C2621]/15 dark:border-[#EAE6DF]/15 rounded-full shadow-xl p-2.5 flex flex-col md:flex-row items-center justify-center gap-2"
+                style={{
+                  position: 'fixed',
+                  bottom: '28px',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  zIndex: 9999,
+                  display: 'flex',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: '12px',
+                  padding: '10px 18px',
+                  borderRadius: '9999px',
+                  backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
+                  border: '1px solid rgba(156, 123, 67, 0.45)',
+                  boxShadow: '0 14px 36px rgba(0, 0, 0, 0.28)',
+                  maxWidth: '94vw',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                }}
               >
-                <div className="text-sm font-medium text-gray-800 dark:text-gray-300">
-                  Destacar versículo
+                <span
+                  style={{
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    color: isDarkMode ? '#EAE6DF' : '#2C2621',
+                    marginRight: '4px',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Destacar v.{selectedVerse}:
+                </span>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  {HIGHLIGHT_COLORS.map((color) => {
+                    const isCurrent = currentVerseColor === color.id
+                    return (
+                      <button
+                        key={color.id}
+                        type="button"
+                        title={color.label}
+                        onClick={() => handleHighlightVerse(selectedVerse, color.id)}
+                        style={{
+                          width: '28px',
+                          height: '28px',
+                          minWidth: '28px',
+                          minHeight: '28px',
+                          borderRadius: '50%',
+                          backgroundColor: color.swatch,
+                          border: isCurrent
+                            ? `3px solid ${isDarkMode ? '#FFFFFF' : '#2C2621'}`
+                            : '2px solid rgba(255, 255, 255, 0.75)',
+                          boxShadow: '0 2px 6px rgba(0,0,0,0.18)',
+                          cursor: 'pointer',
+                          padding: 0,
+                          outline: 'none',
+                          display: 'inline-block',
+                          transform: isCurrent ? 'scale(1.12)' : 'scale(1)',
+                          transition: 'transform 0.15s ease',
+                        }}
+                      />
+                    )
+                  })}
                 </div>
-                <div className="flex items-center gap-2">
-                  {warmColors.map((c) => (
-                    <button
-                      key={c.value}
-                      onClick={() => applyHighlight(c.value)}
-                      className="w-8 h-8 rounded-full border-2 border-[#2C2621]/15 dark:border-[#EAE6DF]/15 bg-[#F2EFE9]/95 dark:bg-[#1C1A18]/95"
-                      title={c.label}
-                    />
-                  ))}
-                  <button
-                    onClick={handleRemove}
-                    className="px-2 py-1 text-sm font-medium text-gray-800 dark:text-gray-300 border-2 border-[#2C2621]/15 dark:border-[#EAE6DF]/15 bg-[#F2EFE9]/95 dark:bg-[#1C1A18]/95 rounded-full"
-                  >
-                    Remover
-                  </button>
-                  <button
-                    onClick={() => copyVerse(selectedVerse)}
-                    className="px-2 py-1 text-sm font-medium text-white bg-[#0F1826] rounded-full"
-                  >
-                    Copiar
-                  </button>
-                  <button
-                    onClick={() => setShowPalette(false)}
-                    className="px-1 py-0.5 text-sm text-gray-600 dark:text-gray-400 border-2 border-[#2C2621]/15 dark:border-[#EAE6DF]/15 bg-[#F2EFE9]/95 dark:bg-[#1C1A18]/95 rounded-full"
-                  >
-                    ×
-                  </button>
-                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleRemoveHighlight(selectedVerse)}
+                  style={{
+                    appearance: 'none',
+                    border: 'none',
+                    borderRadius: '9999px',
+                    padding: '6px 12px',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    backgroundColor: 'rgba(244, 63, 94, 0.14)',
+                    color: isDarkMode ? '#FDA4AF' : '#BE123C',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Remover
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleCopyVerse(selectedVerse)}
+                  style={{
+                    appearance: 'none',
+                    border: 'none',
+                    borderRadius: '9999px',
+                    padding: '6px 12px',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    backgroundColor: 'rgba(156, 123, 67, 0.18)',
+                    color: isDarkMode ? '#E0B866' : '#7A5E2E',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Copiar
+                </button>
+
+                <button
+                  type="button"
+                  title="Fechar"
+                  onClick={() => setSelectedVerse(null)}
+                  style={{
+                    appearance: 'none',
+                    border: 'none',
+                    width: '28px',
+                    height: '28px',
+                    borderRadius: '50%',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '15px',
+                    fontWeight: 700,
+                    backgroundColor: isDarkMode ? 'rgba(255,255,255,0.1)' : 'rgba(44,38,33,0.1)',
+                    color: isDarkMode ? '#EAE6DF' : '#2C2621',
+                    cursor: 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  ×
+                </button>
               </div>
             )}
 

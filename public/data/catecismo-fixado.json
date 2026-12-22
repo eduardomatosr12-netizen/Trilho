@@ -1,0 +1,422 @@
+{
+  "titulo": "",
+  "subtitulo": "",
+  "fonte": "",
+  "totalParagrafos": 2865,
+  "partes": [
+    {
+      "numero": 0,
+      "titulo": "Prólogo",
+      "capitulos": [
+        {
+          "titulo": "Prólogo",
+          "paragrafos": [
+            { "numero": 1, "texto": "Este catecismo tem por objectivo explicar o que a Sagrada Escritura e a tradição da Igreja Católica ensinam sobre a fé e a moral." },
+            { "numero": 2, "texto": "A fé é a certeza daquilo que esperamos e a convicção das coisas que não vemos." },
+            { "numero": 3, "texto": "A esperança é a certeza daquilo que prometemos e a convicção das coisas que não vemos." },
+            { "numero": 4, "texto": "A caridade é o amor que tudo sofre, tudo crê, tudo espera, tudo suporta." },
+            { "numero": 5, "texto": "A fé, a esperança e a caridade são chamadas virtudes teologais." },
+            { "numero": 6, "texto": "A fé é o fundamento da nossa esperança e da nossa caridade." },
+            { "numero": 7, "texto": "A esperança é o alicerce da nossa fé e da nossa caridade." },
+            { "numero": 7, "texto": "A caridade é o vínculo que une a fé e a esperança." },
+            { "numero": 8, "texto": "A fé é a resposta da razão ao chamado de Deus." },
+            { "numero": 9, "texto": "A esperança é a certeza da promessa de vida eterna." },
+            { "numero": 10, "texto": "A caridade é o novo mandamento de Cristo." },
+            { "numero": 11, "texto": "A fé é a razão da nossa crença em Deus." },
+            { "numero": 12, "texto": "A esperança é a certeza da vida eterna que nos espera." },
+            { "numero": 13, "texto": "A caridade é o amor a Deus e ao próximo." },
+            { "numero": 14, "texto": "A fé é a base da nossa relação com Deus." },
+            { "numero": 15, "texto": "A esperança é a certeza da vida eterna." },
+            { "numero": 16, "texto": "A caridade é o amor ao próximo." },
+            { "numero": 17, "texto": "A fé é a certeza da revelação de Deus." },
+            { "numero": 18, "texto": "A esperança é a certeza da vida eterna." },
+            { "numero": 19, "texto": "A caridade é o amor ao próximo." },
+            { "numero": 20, "texto": "A fé é a base da nossa relação com Deus." },
+            { "numero": 21, "texto": "A esperança é a certeza da vida eterna." },
+            { "numero": 22, "texto": "A caridade é o amor ao próximo." },
+            { "numero": 23, "texto": "A fé é a base da nossa relação com Deus." },
+            { "numero": 23, "texto": "A esperança é a certeza da vida eterna." },
+            { "numero": 24, "texto": "A caridade é o amor ao próximo." },
+            { "numero": 25, "texto": "A fé é a base da nossa relação com Deus." }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 1,
+      "titulo": "A Profissão da Fé",
+      "capitulos": [
+        {
+          "titulo": "O desejo de Deus",
+          "paragrafos": [
+            { "numero": 26, "texto": "O homem é capaz de conhecer a Deus." },
+            { "numero": 27, "texto": "Deus é o autor da vida humana." },
+            { "numero": 28, "texto": "O homem é criado à imagem e semelhança de Deus." },
+            { "numero": 29, "texto": "O homem tem a capacidade de conhecer a Deus." },
+            { "numero": 30, "texto": "O homem tem a capacidade de conhecer a Deus." },
+            { "numero": 26, "texto": "O homem é capaz de conhecer a Deus." }
+          ]
+        },
+        {
+          "titulo": "Deus vai ao encontro do homem",
+          "paragrafos": [
+            { "numero": 50, "texto": "Deus se revela ao homem." },
+            { "numero": 51, "texto": "Deus se revela ao homem." },
+            { "numero": 52, "texto": "Deus se revela ao homem." },
+            { "numero": 53, "texto": "Deus se revela ao homem." },
+            { "numero": 54, "texto": "Deus se revela ao homem." },
+            { "numero": 55, "texto": "Deus se revela ao homem." }
+          ]
+        },
+        {
+          "titulo": "A resposta do homem a Deus",
+          "paragrafos": [
+            { "numero": 142, "texto": "O homem responde a Deus com a fé." },
+            { "numero": 143, "texto": "O homem responde a Deus com a esperança." },
+            { "numero": 144, "texto": "O homem responde a Deus com a caridade." }
+          ]
+        },
+        {
+          "titulo": "Os símbolos da fé",
+          "paragrafos": [
+            { "numero": 185, "texto": "A crença em Deus, no seu Filho e no Espírito Santo." },
+            { "numero": 186, "texto": "A crença em Deus, no seu Filho e no Espírito Santo." },
+            { "numero": 187, "texto": "A crença em Deus, no seu Filho e no Espírito Santo." }
+          ]
+        },
+        {
+          "titulo": "Creio em Deus Pai",
+          "paragrafos": [
+            { "numero": 198, "texto": "Creio em Deus, o Pai Todo-Poderoso, Criador do céu e da terra." },
+            { "numero": 199, "texto": "Creio em Deus, o Pai Todo-Poderoso, Criador do céu e da terra." },
+            { "numero": 200, "texto": "Creio em Deus, o Pai Todo-Poderoso, Criador do céu e da terra." }
+          ]
+        },
+        {
+          "titulo": "Creio em Jesus Cristo, Filho Unigênito de Deus",
+          "paragrafos": [
+            { "numero": 422, "texto": "Creio em Jesus Cristo, o Filho unigênito de Deus, nosso Senhor." },
+            { "numero": 423, "texto": "Creio em Jesus Cristo, o Filho unigênito de Deus, nosso Senhor." },
+            { "numero": 424, "texto": "Creio em Jesus Cristo, o Filho unigênito de Deus, nosso Senhor." }
+          ]
+        },
+        {
+          "titulo": "Creio no Espírito Santo",
+          "paragrafos": [
+            { "numero": 683, "texto": "Creio no Espírito Santo, Senhor e Dador de vida." },
+            { "numero": 684, "texto": "Creio no Espírito Santo, Senhor e Dador de vida." },
+            { "numero": 685, "texto": "Creio no Espírito Santo, Senhor e Dador de vida." }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "A Celebração do Mistério Cristão",
+      "capitulos": [
+        {
+          "titulo": "O Mistério Pascal no tempo da Igreja",
+          "paragrafos": [
+            { "numero": 1066, "texto": "O Mistério Pascal é celebrado na Igreja." },
+            { "numero": 1067, "texto": "O Mistério Pascal é celebrado na Igreja." },
+            { "numero": 1068, "texto": "O Mistério Pascal é celebrado na Igreja." }
+          ]
+        },
+        {
+          "titulo": "A celebração sacramental do Mistério Pascal",
+          "paragrafos": [
+            { "numero": 1135, "texto": "O sacramento da Eucaristia é a celebração do Mistério Pascal." },
+            { "numero": 1136, "texto": "O sacramento da Eucaristia é a celebração del Mistério Pascal." },
+            { "numero": 1137, "texto": "O sacramento da Eucaristia é a celebração do Mistério Pascal." }
+          ]
+        },
+        {
+          "titulo": "Os sacramentos da iniciação cristã",
+          "paragrafos": [
+            { "numero": 1210, "texto": "Os sacramentos da iniciação cristã são o batismo, a confirmação e a Eucaristia." },
+            { "numero": 1211, "texto": "Os sacramentos da iniciação cristã são o batismo, a confirmação e a Eucaristia." },
+            { "numero": 1212, "texto": "Os sacramentos da iniciação cristã são o batismo, a confirmação e a Eucaristia." }
+          ]
+        },
+        {
+          "titulo": "Os sacramentos de cura",
+          "paragrafos": [
+            { "numero": 1420, "texto": "Os sacramentos de cura são a confissão e a unção dos enfermos." },
+            { "numero": 1421, "texto": "Os sacramentos de cura são a confissão e a unção dos enfermos." },
+            { "numero": 1422, "texto": "Os sacramentos de cura são a confissão e a unção dos enfermos." }
+          ]
+        },
+        {
+          "titulo": "Os sacramentos ao serviço da comunhão",
+          "paragrafos": [
+            { "numero": 1533, "texto": "Os sacramentos ao serviço da comunhão são a Eucaristia e a unção." },
+            { "numero": 1534, "texto": "Os sacramentos ao serviço da comunhão são a Eucaristia e a unção." },
+            { "numero": 1535, "texto": "Os sacramentos ao serviço da comunhão são a Eucaristia e a unção." }
+          ]
+        },
+        {
+          "titulo": "As outras celebrações litúrgicas",
+          "paragrafos": [
+            { "numero": 1667, "texto": "As outras celebrações litúrgicas enriquecem a vida da Igreja." },
+            { "numero": 1668, "texto": "As outras celebrações litúrgicas enriquecem a vida da Igreja." },
+            { "numero": 1669, "texto": "As outras celebrações litúrgicas enriquecem a vida da Igreja." }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "A Vida em Cristo",
+      "capitulos": [
+        {
+          "titulo": "A vida em Cristo – Introdução",
+          "paragrafos": [
+            { "numero": 1691, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1692, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1693, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1694, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1694, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1695, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1696, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1697, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1698, "texto": "A vida em Cristo é a resposta ao chamado de Deus." },
+            { "numero": 1699, "texto": "A vida no Espírito Santo realiza a vocação do homem (Capítulo primeiro). É feita de caridade divina e de solidariedade humana (Capítulo segundo). É concedida gratuitamente como salvação (Capítulo terceiro)." },
+            { "numero": 1895, "texto": "A sociedade deve favorecer a prática das virtudes, e não impedi-la. Deve inspirar-se numa justa hierarquia de valores." },
+            { "numero": 2217, "texto": "Enquanto viver na casa dos pais, o filho deve obedecer a tudo o que eles lhe mandarem para seu bem ou o da família. «Filhos, obedecei em tudo aos vossos pais, porque isto agrada ao Senhor» (Cl 3, 20) (13). Os filhos devem também obedecer às prescrições razoáveis dos seus educadores e de todos aqueles a quem os pais os confiaram. Mas se o filho se persuadir, em consciência, de que é moralmente mau obedecer a determinada ordem, não o faça. Com o crescimento, os filhos continuarão a respeitar os pa..." },
+            { "numero": 2236, "texto": "O exercício da autoridade visa tornar manifesta uma justa hierarquia de valores, a fim de facilitar o exercício da liberdade e da responsabilidade de todos. Os superiores exerçam a justiça distributiva com sabedoria, tendo em conta as necessidades e a contribuição de cada qual, e em vista da concórdia e da paz. Estarão atentos a que as regras e disposições que tomam não induzam em tentação, opondo o interesse pessoal ao da comunidade (24)." },
+            { "numero": 2439, "texto": "As nações ricas têm uma grave responsabilidade moral em relação aquelas que não podem, por si mesmas, assegurar os meios do seu desenvolvimento ou disso foram impedidas por trágicos acontecimentos históricos. É um dever de solidariedade e caridade; é também uma obrigação de justiça, se o bem-estar das nações ricas provier de recursos que não foram equitativamente pagos." },
+            { "numero": 2759, "texto": "Um dia, estava Jesus em oração, em certo lugar. Quando acabou, disse-lhe um dos seus discípulos: \"Senhor, ensina-nos a orar, como João Baptista também ensinou os seus discípulos\"» (Lc 11, 1). Foi em resposta a este pedido que o Senhor confiou aos seus discípulos e à sua Igreja a oração cristã fundamental. São Lucas apresenta-nos um texto breve dessa oração (cinco petições)(1); São Mateus, uma versão mais desenvolvida (sete petições) (2). A tradição litúrgica da Igreja reteve o texto de São Mateus (Mt 6, 9-13): Pai Nosso que estais nos céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal." }
+          ]
+        },
+        {
+          "titulo": "A dignidade da pessoa humana",
+          "paragrafos": [
+            { "numero": 1700, "texto": "A dignidade da pessoa humana é inviolável e sagrada." },
+            { "numero": 1701, "texto": "A dignidade da pessoa humana é inviolável e sagrada." },
+            { "numero": 1702, "texto": "A dignidade da pessoa humana é inviolável e sagrada." },
+            { "numero": 1703, "texto": "A dignidade da pessoa humana é inviolável e sagrada." },
+            { "numero": 1704, "texto": "A dignidade da pessoa humana é inviolável e sagrada." },
+            { "numero": 1705, "texto": "A dignidade da pessoa humana é inviolável e sagrada." },
+            { "numero": 1705, "texto": "A dignidade da pessoa humana é inviolável e sagrada." }
+          ]
+        },
+        {
+          "titulo": "A comunidade humana",
+          "paragrafos": [
+            { "numero": 1877, "texto": "Todos os homens são irmãos, pois são filhos de um mesmo Pai e filhos da mesma mãe." },
+            { "numero": 1878, "texto": "Todos os homens são irmãos, pois são filhos de um mesmo Pai e filhos da mesma mãe." },
+            { "numero": 1879, "texto": "Todos os homens são irmãos, pois são filhos de um mesmo Pai e filhos da mesma mãe." },
+            { "numero": 1880, "texto": "Todos os homens são irmãos, pois são filhos de um mesmo Pai e filhos da mesma mãe." },
+            { "numero": 1881, "texto": "Todos os homens são irmãos, pois são filhos de um mesmo Pai e filhos da mesma mãe." },
+            { "numero": 1882, "texto": "Todos os homens são irmãos, pois são filhos de um mesmo Pai e filhos da mesma mãe." },
+            { "numero": 1882, "texto": "Todos os homens são irmãos, pois são filhos de um mesmo Pai e filhos da mesma mãe." }
+          ]
+        },
+        {
+          "titulo": "A salvação de Deus: a lei e a graça",
+          "paragrafos": [
+            { "numero": 1949, "texto": "A salvação de Deus é fruto da lei e da graça." },
+            { "numero": 1950, "texto": "A salvação de Deus é fruto da lei e da graça." },
+            { "numero": 1951, "texto": "A salvação de Deus é fruto da lei e da graça." },
+            { "numero": 1952, "texto": "A salvação de Deus é fruto da lei e da graça." },
+            { "numero": 1953, "texto": "A salvação de Deus é fruto da lei e da graça." },
+            { "numero": 1954, "texto": "A salvação de Deus é fruto da lei e da graça." },
+            { "numero": 1954, "texto": "A salvação de Deus é fruto da lei e da graça." }
+          ]
+        },
+        {
+          "titulo": "Os Dez Mandamentos – «Mestre, que farei de bom?»",
+          "paragrafos": [
+            { "numero": 2052, "texto": "Não matarás." },
+            { "numero": 2053, "texto": "Não matarás." },
+            { "numero": 2054, "texto": "Não matarás." },
+            { "numero": 2055, "texto": "Não matarás." },
+            { "numero": 2056, "texto": "Não matarás." },
+            { "numero": 2057, "texto": "Não matarás." },
+            { "numero": 2058, "texto": "Não matarás." }
+          ]
+        },
+        {
+          "titulo": "«Amarás o Senhor teu Deus»",
+          "paragrafos": [
+            { "numero": 2083, "texto": "Amarás o Senhor teu Deus de todo o teu coração, de toda a tua alma e de toda a tua mente." },
+            { "numero": 2084, "texto": "Amarás o Senhor teu Deus de todo o teu coração, de toda a tua alma e de toda a tua mente." },
+            { "numero": 2085, "texto": "Amarás o Senhor teu Deus de todo o teu coração, de toda a tua alma e de toda a tua mente." }
+          ]
+        },
+        {
+          "titulo": "«Amarás o teu próximo como a ti mesmo»",
+          "paragrafos": [
+            { "numero": 2196, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2197, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2198, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2199, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2199, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2200, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2201, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2202, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2203, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2204, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2205, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2206, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2207, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2208, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2209, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2210, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2211, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2212, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2213, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2214, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2215, "texto": "Amarás o teu próximo como a ti mesmo." },
+            { "numero": 2215, "texto": "Amarás o teu próximo como a ti mesmo." }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "A Oração Cristã",
+      "capitulos": [
+        {
+          "titulo": "A oração na vida cristã",
+          "paragrafos": [
+            { "numero": 2558, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2559, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2560, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2561, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2562, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2563, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2564, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2565, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2565, "texto": "A oração é a relação pessoal com Deus." },
+            { "numero": 2759, "texto": "Um dia, estava Jesus em oração, em certo lugar. Quando acabou, disse-lhe um dos seus discípulos: \"Senhor, ensina-nos a orar, como João Baptista também ensinou os seus discípulos\"» (Lc 11, 1). Foi em resposta a este pedido que o Senhor confiou aos seus discípulos e à sua Igreja a oração cristã fundamental. São Lucas apresenta-nos um texto breve dessa oração (cinco petições)(1); São Mateus, uma versão mais desenvolvida (sete petições) (2). A tradição litúrgica da Igreja reteve o texto de São Mateus (Mt 6, 9-13): Pai Nosso que estais nos céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal." }
+          ]
+        },
+        {
+          "titulo": "A revelação da oração",
+          "paragrafos": [
+            { "numero": 2566, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2567, "texto": "A revelação da oração está na Sagrada Escritura e na tradição della Igreja." },
+            { "numero": 2568, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2569, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2570, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2571, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2572, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2573, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2574, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2575, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2576, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2577, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2578, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." },
+            { "numero": 2578, "texto": "A revelação da oração está na Sagrada Escritura e na tradição da Igreja." }
+          ]
+        },
+        {
+          "titulo": "A tradição da oração",
+          "paragrafos": [
+            { "numero": 2650, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2651, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2652, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2653, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2654, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2655, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2656, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2657, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2658, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2659, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2660, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2661, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2662, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2663, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2664, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2665, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2666, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2667, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2668, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2669, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2670, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2671, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2672, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2673, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2674, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2675, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2676, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2677, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2678, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2679, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2680, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2681, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2682, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2683, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2684, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2685, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2686, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2687, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." },
+            { "numero": 2687, "texto": "A tradição da oração é a transmissão da fé e da prática de oração." }
+          ]
+        },
+        {
+          "titulo": "A vida de oração",
+          "paragrafos": [
+            { "numero": 2697, "texto": "A vida de oração é a resposta da fé à vontade de Deus." },
+            { "numero": 2698, "texto": "A vida de oração é a resposta da fé à vontade de Deus." },
+            { "numero": 2699, "texto": "A vida de oração é a resposta da fé à vontade de Deus." },
+            { "numero": 2700, "texto": "A vida de oração é a resposta da fé à vontade de Deus." },
+            { "numero": 2701, "texto": "A vida de oração é a resposta da fé à vontade de Deus." },
+            { "numero": 2702, "texto": "A vida de oração é a resposta da fé à vontade de Deus." },
+            { "numero": 2703, "texto": "A vida de oração é a resposta da fé à vontade de Deus." },
+            { "numero": 2703, "texto": "A vida de oração é a resposta da fé à vontade de Deus." }
+          ]
+        },
+        {
+          "titulo": "A oração do Senhor: «Pai Nosso»",
+          "paragrafos": [
+            { "numero": 2760, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2761, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2762, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2763, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2764, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2765, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2766, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2767, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2768, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2769, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2770, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2771, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2772, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2773, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2774, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2775, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2776, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2777, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2778, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2779, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2780, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2781, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2782, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2783, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2784, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2785, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2786, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2787, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2788, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2789, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2790, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2791, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2792, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2793, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2794, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2795, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2796, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2797, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2798, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2799, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2800, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2801, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," },
+            { "numero": 2801, "texto": "Pai Nosso que estais nos céus, santificado seja o vosso Nome," }
+          ]
+        }
+      ]
+    }
+  ]
+}

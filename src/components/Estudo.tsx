@@ -97,16 +97,17 @@ export default function Estudo() {
   const canIncrease = fontSizePx < FONT_MAX
 
   const pillBaseStyle: React.CSSProperties = {
-    display: 'flex',
+    display: 'inline-flex',
     alignItems: 'center',
     gap: '8px',
-    padding: '12px 20px',
-    borderRadius: '32px',
+    padding: '8px 18px',
+    borderRadius: '9999px',
     fontFamily: 'inherit',
     fontSize: '0.9rem',
-    fontWeight: '700',
+    fontWeight: 600,
+    border: 'none',
     cursor: 'pointer',
-    transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s',
+    transition: 'background-color 0.3s, color 0.3s, box-shadow 0.3s',
   }
 
   const copyBtnStyle: React.CSSProperties = {
@@ -174,6 +175,43 @@ export default function Estudo() {
           {DOC_SUBTITLE}
         </p>
       </div>
+
+      {/* ============ ABAS INTERNAS: CATECISMO / DOCUMENTOS PAPAIS ============ */}
+      <div
+        style={{
+          display: 'flex',
+          gap: '10px',
+          flexWrap: 'wrap',
+          marginBottom: '8px',
+        }}
+      >
+        {(
+          [
+            { id: 'catecismo', label: 'Catecismo (CIC)' },
+            { id: 'documentos', label: 'Documentos e Bulas Papais' },
+            { id: 'dogmas', label: 'Dogmas da Igreja' },
+          ] as const
+        ).map((aba) => {
+          const isActive = activeTab === aba.id
+          return (
+            <button
+              key={aba.id}
+              type="button"
+              onClick={() => setActiveTab(aba.id)}
+              style={{
+                ...pillBaseStyle,
+                backgroundColor: isActive ? '#9C7B43' : (isDarkMode ? '#1C1A18' : '#F2EFE9'),
+                color: isActive ? '#FFFFFF' : (isDarkMode ? '#EAE6DF' : '#2C2621'),
+                border: 'none',
+                boxShadow: isActive ? '0 4px 12px rgba(156, 123, 67, 0.35)' : 'none',
+              }}
+            >
+              {aba.label}
+            </button>
+          )
+        })}
+      </div>
+
 
       {/* Controles de fonte (A- / A+) alinhados à direita */}
       <div
@@ -253,44 +291,6 @@ export default function Estudo() {
         >
           A+
         </button>
-      </div>
-
-      {/* ============ ABAS INTERNAS: CATECISMO / DOCUMENTOS PAPAIS ============ */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '10px',
-          flexWrap: 'wrap',
-          marginBottom: '8px',
-        }}
-      >
-        {(
-          [
-            { id: 'catecismo', label: 'Catecismo (CIC)' },
-            { id: 'documentos', label: 'Documentos e Bulas Papais' },
-            { id: 'dogmas', label: 'Dogmas da Igreja' },
-          ] as const
-        ).map((aba) => {
-          const isActive = activeTab === aba.id
-          return (
-            <button
-              key={aba.id}
-              type="button"
-              onClick={() => setActiveTab(aba.id)}
-              style={{
-                ...pillBaseStyle,
-                background: isActive ? ACCENT_GRADIENT : cardBg,
-                border: `1px solid ${isActive ? ACCENT_END : borderColor}`,
-                color: isActive ? '#fff' : textSecondary,
-                boxShadow: isActive
-                  ? '0 4px 12px rgba(156, 123, 67, 0.35)'
-                  : 'inset 0 2px 4px rgba(44, 38, 33, 0.04)',
-              }}
-            >
-              {aba.label}
-            </button>
-          )
-        })}
       </div>
 
       {activeTab === 'catecismo' && (

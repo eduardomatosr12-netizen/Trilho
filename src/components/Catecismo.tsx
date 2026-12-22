@@ -275,10 +275,9 @@ export default function Catecismo() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-        <div className="text-center p-8 bg-white dark:bg-gray-700 rounded-lg shadow-md">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-500 dark:border-gray-300 mx-auto mb-4"></div>
-          <p className="text-lg font-medium text-gray-700 dark:text-gray-300">Carregando o Catecismo...</p>
+      <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: isDarkMode ? '#121110' : '#FAF8F5', color: textColor }}>
+        <div style={{ textAlign: 'center', padding: '32px', backgroundColor: cardBg, borderRadius: '20px', border: `1px solid ${borderColor}` }}>
+          <p style={{ fontSize: '15px', fontWeight: 600, color: textSecondary, margin: 0 }}>Carregando o Catecismo...</p>
         </div>
       </div>
     )
@@ -286,13 +285,14 @@ export default function Catecismo() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-        <div className="text-center p-8 bg-white dark:bg-gray-700 rounded-lg shadow-md">
-          <h1 className="text-xl font-bold text-red-600 dark:text-red-400">Erro</h1>
-          <p className="text-gray-600 dark:text-gray-300">{error}</p>
+      <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: isDarkMode ? '#121110' : '#FAF8F5', color: textColor }}>
+        <div style={{ textAlign: 'center', padding: '32px', backgroundColor: cardBg, borderRadius: '20px', border: `1px solid ${borderColor}` }}>
+          <h1 style={{ fontSize: '18px', fontWeight: 700, color: '#BE123C', margin: '0 0 10px' }}>Erro</h1>
+          <p style={{ color: textSecondary, margin: '0 0 16px' }}>{error}</p>
           <button
+            type="button"
             onClick={() => window.location.reload()}
-            className="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+            style={{ appearance: 'none', border: 'none', borderRadius: '9999px', padding: '8px 18px', backgroundColor: ACCENT_GRADIENT, color: '#FFFFFF', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
           >
             Recarregar
           </button>
@@ -301,166 +301,212 @@ export default function Catecismo() {
     )
   }
 
+  const searchInputStyle: React.CSSProperties = {
+    width: '100%',
+    boxSizing: 'border-box',
+    padding: '12px 16px',
+    borderRadius: '14px',
+    border: '1px solid rgba(156, 123, 67, 0.35)',
+    backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
+    color: isDarkMode ? '#EAE6DF' : '#2C2621',
+    fontSize: '14px',
+    marginBottom: '12px',
+    outline: 'none',
+  }
+
+  const selectStyle: React.CSSProperties = {
+    padding: '9px 14px',
+    borderRadius: '12px',
+    border: '1px solid rgba(156, 123, 67, 0.35)',
+    backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
+    color: isDarkMode ? '#EAE6DF' : '#2C2621',
+    fontSize: '14px',
+    fontWeight: 500,
+    cursor: 'pointer',
+    maxWidth: '100%',
+  }
+
+  const navButtonStyle: React.CSSProperties = {
+    appearance: 'none',
+    border: '1px solid rgba(156, 123, 67, 0.35)',
+    borderRadius: '9999px',
+    padding: '9px 16px',
+    fontSize: '13px',
+    fontWeight: 600,
+    backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
+    color: isDarkMode ? '#EAE6DF' : '#2C2621',
+    cursor: 'pointer',
+  }
+
+  const copyButtonStyle: React.CSSProperties = {
+    appearance: 'none',
+    border: 'none',
+    borderRadius: '9999px',
+    padding: '4px 12px',
+    fontSize: '12px',
+    fontWeight: 600,
+    backgroundColor: 'rgba(156, 123, 67, 0.16)',
+    color: isDarkMode ? '#E0B866' : '#7A5E2E',
+    cursor: 'pointer',
+  }
+
+  const badgeStyle: React.CSSProperties = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '9999px',
+    padding: '4px 12px',
+    fontSize: '12px',
+    fontWeight: 700,
+    backgroundColor: ACCENT_GRADIENT,
+    color: '#FFFFFF',
+  }
+
+  const renderParagrafo = (paragrafo: ParagrafoCatecismoCIC, key: string | number) => {
+    const notas = typeof (paragrafo as any).notas === 'string' ? (paragrafo as any).notas.trim() : ''
+    return (
+      <div
+        key={key}
+        id={`paragraph-${paragrafo.numero}`}
+        style={{
+          backgroundColor: cardBg,
+          border: `1px solid ${borderColor}`,
+          borderRadius: '20px',
+          padding: '24px',
+          marginBottom: '16px',
+          boxShadow: '0 8px 24px rgba(44, 38, 33, 0.06), inset 0 2px 4px rgba(44, 38, 33, 0.04)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', paddingBottom: '14px', marginBottom: '16px', borderBottom: `1px solid ${borderColor}` }}>
+          <span style={badgeStyle}>? {paragrafo.numero}</span>
+          <button type="button" onClick={() => handleCopyParagraph(paragrafo)} style={copyButtonStyle}>
+            Copiar
+          </button>
+        </div>
+        <p style={{ fontSize: `${fontSizePx || 18}px`, lineHeight: lineHeight || 1.85, color: textColor, margin: 0, whiteSpace: 'pre-wrap' }}>
+          {paragrafo.texto}
+        </p>
+        {notas && (
+          <details style={{ marginTop: '18px', borderTop: `1px solid ${borderColor}`, paddingTop: '12px' }}>
+            <summary style={{ cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: isDarkMode ? '#E0B866' : '#7A5E2E' }}>
+              Notas e Refer?ncias
+            </summary>
+            <p style={{ fontSize: '12px', lineHeight: 1.7, color: textSecondary, margin: '10px 0 0' }}>
+              {notas}
+            </p>
+          </details>
+        )}
+      </div>
+    )
+  }
+
   return (
-    <div className={`min-h-screen py-8 px-4 bg-${isDarkMode ? 'dark' : 'light'} card-bg-light rounded-lg shadow-lg`}>
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-6">
-          <div className="flex justify-between items-center mb-4">
-            <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-200">Catecismo</h1>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handlePrevChapter}
-                className="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md text-sm"
-              >
-                Anterior
-              </button>
-              <button
-                onClick={handleNextChapter}
-                className="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md text-sm"
-              >
-                Próximo
-              </button>
-            </div>
-          </div>
+    <div style={{ backgroundColor: isDarkMode ? '#121110' : '#FAF8F5', color: textColor, padding: '24px 16px 48px', fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}>
+      <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+          <h2 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.5rem', fontWeight: 700, color: textColor, margin: 0 }}>
+            Catecismo da Igreja Cat?lica
+          </h2>
+          <span style={{ fontSize: '12px', fontWeight: 600, color: textSecondary }}>
+            {partes.length} partes ? {catecismo.totalParagrafos || 2865} par?grafos
+          </span>
+        </div>
 
-          <div className="flex justify-between items-center mb-4">
-            <div className="w-full">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar parágrafo ou palavra-chave"
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-700 dark:text-gray-200 placeholder-gray-500 dark:placeholder-gray-400"
-                aria-label="Buscar parágrafo ou palavra-chave"
-              />
-            </div>
-            <div className="flex items-center gap-2">
-              <select
-                value={activeParteIndex}
-                onChange={(e) => handleParteChange(Number(e.target.value))}
-                className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-700 dark:text-gray-200"
-              >
-                {partes.map((parte, index) => (
-                  <option key={index} value={index}>
-                    {parte.titulo || parte.nome || `Parte ${index + 1}`}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={activeChapterIndex}
-                onChange={(e) => handleChapterChange(Number(e.target.value))}
-                className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-700 dark:text-gray-200"
-              >
-                {(Array.isArray(partes[activeParteIndex]?.capitulos) ? partes[activeParteIndex]!.capitulos : []).map((cap, index) => (
-                  <option key={index} value={index}>
-                    {cap.titulo || cap.nome || `Cap??tulo ${index + 1}`}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Buscar por n?mero de par?grafo (ex: 1324) ou palavra-chave..."
+          aria-label="Buscar por n?mero de par?grafo ou palavra-chave"
+          style={searchInputStyle}
+        />
 
-          <div className="flex flex-col gap-4">
-            {flatChaptersOfParte.map((flatChapter, flatIndex) => {
-              const parte = partes[flatChapter.parteIndex]
-              const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
-              const capitulo = capitulos[flatChapter.chapterIndex]
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
+          <select
+            value={activeParteIndex}
+            onChange={(e) => handleParteChange(Number(e.target.value))}
+            aria-label="Selecionar parte"
+            style={selectStyle}
+          >
+            {partes.map((parte, index) => (
+              <option key={index} value={index}>
+                {parte.titulo || parte.nome || `Parte ${index + 1}`}
+              </option>
+            ))}
+          </select>
+          <select
+            value={activeChapterIndex}
+            onChange={(e) => handleChapterChange(Number(e.target.value))}
+            aria-label="Selecionar cap?tulo"
+            style={selectStyle}
+          >
+            {(Array.isArray(partes[activeParteIndex]?.capitulos) ? partes[activeParteIndex]!.capitulos : []).map((cap, index) => (
+              <option key={index} value={index}>
+                {cap.titulo || cap.nome || `Cap?tulo ${index + 1}`}
+              </option>
+            ))}
+          </select>
+          <button type="button" onClick={handlePrevChapter} disabled={activeParteIndex <= 0} style={{ ...navButtonStyle, opacity: activeParteIndex <= 0 ? 0.45 : 1, cursor: activeParteIndex <= 0 ? 'not-allowed' : 'pointer' }}>
+            ? Anterior
+          </button>
+          <button type="button" onClick={handleNextChapter} disabled={activeParteIndex >= partes.length - 1} style={{ ...navButtonStyle, opacity: activeParteIndex >= partes.length - 1 ? 0.45 : 1, cursor: activeParteIndex >= partes.length - 1 ? 'not-allowed' : 'pointer' }}>
+            Pr?ximo ?
+          </button>
+        </div>
 
-              return (
-                <div
-                  key={flatIndex}
-                  className={`mb-4 rounded-lg overflow-hidden shadow-sm transition-all duration-300 ${
-                    flatIndex === currentFlatIndex ? 'border-2 border-indigo-500 dark:border-indigo-300' : 'border-b-0'
-                  }`}
-                >
-                  <div className="p-4">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        {parte?.nome} • Capítulo {capitulo?.nome}
-                      </h3>
-                      <span className="inline-flex items-center px-2 py-1 border border-gray-200 dark:border-gray-700 text-xs font-medium rounded-full ${
-                        flatIndex === currentFlatIndex ? 'bg-indigo-50 dark:bg-indigo-800 text-indigo-800 dark:text-indigo-200' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
-                      }">
-                        {flatChapter.parteIndex + 1}
-                      </span>
-                    </div>
-
-                    <div
-                      id={`chapter-${flatChapter.parteIndex}-${flatChapter.chapterIndex}`}
-                      className="mt-2 text-gray-700 dark:text-gray-300 line-height-relaxed"
-                    >
-                      {(Array.isArray(capitulo?.paragrafos) ? capitulo.paragrafos : []).map((paragrafo, parIndex) => (
-                        <div
-                          key={parIndex}
-                          className={`mb-2 rounded-lg p-2 cursor-pointer ${
-                            selectedParagrafo?.parteIndex === flatChapter.parteIndex &&
-                            selectedParagrafo?.chapterIndex === flatChapter.chapterIndex &&
-                            selectedParagrafo?.numero === paragrafo.numero ? 'bg-indigo-50 dark:bg-indigo-800 text-indigo-800 dark:text-indigo-200' : 'hover:bg-gray-50 dark:hover:bg-gray-700'
-                          }`}
-                          onClick={() => setSelectedParagrafo({ parteIndex: flatChapter.parteIndex, chapterIndex: flatChapter.chapterIndex, numero: paragrafo.numero })}
-                        >
-                          <p className="text-gray-600 dark:text-gray-300 line-clamp-3">{paragrafo.texto}</p>
-                          <div className="flex items-center justify-between mt-2">
-                            <span className="text-xs font-light text-gray-500 dark:text-gray-400">
-                              § {paragrafo.numero}
-                            </span>
-                            <button
-                              onClick={() => handleCopyParagraph(paragrafo)}
-                              className="text-indigo-600 hover:text-indigo-800 text-xs"
-                            >
-                              Copiar
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-
-            {searchResults.length > 0 && (
-              <div className="mt-6">
-                <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-200">Resultados da Busca</h2>
-                <div className="mt-2">
-                  {searchResults.map((result, index) => (
-                    <div
-                      key={index}
-                      className={`mb-3 rounded-lg overflow-hidden shadow-sm transition-all duration-300 ${
-                        index === 0 && numericSearchResult ? 'border-2 border-indigo-500 dark:border-indigo-300' : 'border-b-0'
-                      }`}
-                    >
-                      <div className="p-4">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                            {result.parteIndex + 1} - Capítulo {result.capitulo?.nome}
-                          </h4>
-                          <span className="inline-flex items-center px-2 py-1 border border-gray-200 dark:border-gray-700 text-xs font-medium rounded-full ${
-                            index === 0 && numericSearchResult ? 'bg-indigo-50 dark:bg-indigo-800 text-indigo-800 dark:text-indigo-200' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
-                          }">
-                            {result.paragrafo.numero}
-                          </span>
-                        </div>
-                        <p className="mt-2 text-gray-600 dark:text-gray-300 line-clamp-3">{result.paragrafo.texto}</p>
-                        <div className="flex items-center justify-between mt-2">
-                          <span className="text-xs font-light text-gray-500 dark:text-gray-400">
-                            {result.parteIndex + 1} - Capítulo {result.capitulo?.nome}
-                          </span>
-                          <button
-                            onClick={() => setSelectedParagrafo({ parteIndex: result.parteIndex, chapterIndex: result.chapterIndex, numero: result.paragrafo.numero })}
-                            className="text-indigo-600 hover:text-indigo-800 text-xs"
-                          >
-                            Selecionar
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+        {searchQuery.trim() && (
+          <div style={{ marginBottom: '24px' }}>
+            {numericSearchResult && (
+              <div style={{ marginBottom: '16px' }}>
+                <p style={{ fontSize: '12px', fontWeight: 700, color: isDarkMode ? '#E0B866' : '#7A5E2E', margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  Par?grafo ? {numericSearchResult.paragrafo.numero}
+                </p>
+                {renderParagrafo(numericSearchResult.paragrafo, `numeric-${numericSearchResult.paragrafo.numero}`)}
               </div>
             )}
+            <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: '0 0 12px' }}>
+              Resultados da Busca ({searchResults.length})
+            </h3>
+            {searchResults.length === 0 && !numericSearchResult && (
+              <p style={{ fontSize: '14px', color: textSecondary, margin: 0 }}>
+                Nenhum par?grafo encontrado para "{searchQuery}".
+              </p>
+            )}
+            {searchResults.slice(0, 60).map((result, index) => (
+              <div key={`${result.parteIndex}-${result.chapterIndex}-${result.paragrafo.numero}-${index}`}>
+                <p style={{ fontSize: '12px', fontWeight: 600, color: textSecondary, margin: '0 0 6px' }}>
+                  {result.parte?.titulo || `Parte ${result.parteIndex + 1}`} ? {result.capitulo?.titulo || result.capitulo?.nome || `Cap?tulo ${result.chapterIndex + 1}`}
+                </p>
+                {renderParagrafo(result.paragrafo, `search-${index}`)}
+              </div>
+            ))}
+            {searchResults.length > 60 && (
+              <p style={{ fontSize: '12px', color: textSecondary, textAlign: 'center' }}>
+                Mostrando os primeiros 60 resultados. Refine a busca para ver mais.
+              </p>
+            )}
           </div>
-        </div>
+        )}
+
+        {!searchQuery.trim() && flatChaptersOfParte.map((flatChapter, flatIndex) => {
+          const parte = partes[flatChapter.parteIndex]
+          const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
+          const capitulo = capitulos[flatChapter.chapterIndex]
+          const paragrafos = Array.isArray(capitulo?.paragrafos) ? capitulo.paragrafos : []
+          return (
+            <section key={`${flatChapter.parteIndex}-${flatChapter.chapterIndex}-${flatIndex}`} style={{ marginBottom: '28px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingBottom: '12px', marginBottom: '16px', borderBottom: `1px solid ${borderColor}` }}>
+                <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: 0 }}>
+                  {capitulo?.titulo || capitulo?.nome || `Cap?tulo ${flatChapter.chapterIndex + 1}`}
+                </h3>
+                <span style={{ fontSize: '12px', fontWeight: 600, color: textSecondary }}>
+                  {parte?.titulo || `Parte ${flatChapter.parteIndex + 1}`}
+                </span>
+              </div>
+              {paragrafos.map((paragrafo, parIndex) => renderParagrafo(paragrafo, `${flatChapter.parteIndex}-${flatChapter.chapterIndex}-${parIndex}`))}
+            </section>
+          )
+        })}
       </div>
     </div>
   )

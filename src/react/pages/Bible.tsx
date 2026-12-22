@@ -167,22 +167,16 @@ const BIBLE_TRANSLATIONS: BibleTranslation[] = [
 const TRANSLATION_KEY = 'trilho_translation'
 
 // Preload all Bible translations
-// Bible translations - loaded at runtime via fetch for offline support
-const bibliaCatolicaPromise = fetch('/data/biblia-catolica.json').then(r => r.json())
-const bibliaMatosSoaresPromise = fetch('/data/biblia-matos-soares.json').then(r => r.json())
-const bibliaVulgataPromise = fetch('/data/biblia-vulgata-latim.json').then(r => r.json())
-const bibliaDouayRheimsPromise = fetch('/data/biblia-douay-rheims.json').then(r => r.json())
+import bibliaCatolica from '@/data/biblia-catolica.json'
+import bibliaMatosSoares from '@/data/biblia-matos-soares.json'
+import bibliaVulgata from '@/data/biblia-vulgata-latim.json'
+import bibliaDouayRheims from '@/data/biblia-douay-rheims.json'
 
-let bibliaCatolica: Record<string, any> = {}
-let bibliaMatosSoares: Record<string, any> = {}
-let bibliaVulgata: Record<string, any> = {}
-let bibliaDouayRheims: Record<string, any> = {}
-
-const BIBLE_DATA: Record<BibleTranslationKey, Promise<Record<string, any>>> = {
-  'ave-maria': bibliaCatolicaPromise,
-  'matos-soares': bibliaMatosSoaresPromise,
-  'vulgata-latim': bibliaVulgataPromise,
-  'douay-rheims': bibliaDouayRheimsPromise,
+const BIBLE_DATA: Record<BibleTranslationKey, Record<string, any>> = {
+  'ave-maria': bibliaCatolica,
+  'matos-soares': bibliaMatosSoares,
+  'vulgata-latim': bibliaVulgata,
+  'douay-rheims': bibliaDouayRheims,
 }
 
 function getActiveTranslation(): BibleTranslationKey {
@@ -196,8 +190,7 @@ function getActiveTranslation(): BibleTranslationKey {
 
 async function loadBibleJson(filename?: string): Promise<Record<string, any>> {
   const activeTranslation = getActiveTranslation()
-  const data = await BIBLE_DATA[activeTranslation] || BIBLE_DATA['ave-maria']
-  return data
+  return BIBLE_DATA[activeTranslation] || BIBLE_DATA['ave-maria']
 }
 
 async function getChapterFromJson(bookId: string, chapter: number, filename?: string): Promise<ChapterData | null> {

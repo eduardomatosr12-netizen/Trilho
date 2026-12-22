@@ -286,6 +286,7 @@ export async function syncUserData(userId: string) {
   }
 
   await flushQueue(userId)
+  await flushNotesQueue(userId)
 
   try {
     const { data } = await supabase.auth.getUser()

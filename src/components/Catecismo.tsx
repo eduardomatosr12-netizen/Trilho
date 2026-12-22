@@ -80,6 +80,7 @@ export default function Catecismo() {
   const { fontSizePx, lineHeight, lineSpacing, fontSize } = useReadingSettings()
   const parteDropdownRef = useRef<HTMLDivElement>(null)
   const chapterDropdownRef = useRef<HTMLDivElement>(null)
+  const readingCardRef = useRef<HTMLDivElement>(null)
 
   const partes: ParteCatecismoCIC[] = Array.isArray(catecismo.partes) ? catecismo.partes : []
 
@@ -134,39 +135,48 @@ export default function Catecismo() {
     return null
   }
 
-  const searchResults = useMemo(() => {
-    const q = searchQuery.trim()
-    if (!q) return []
+  function normalizeText(value: string): string {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  }
 
-    const qLower = q.toLowerCase()
+  function formatParteLabel(parteIndex: number, parte?: ParteCatecismoCIC): string {
+    const ordinals = ['1ª', '2ª', '3ª', '4ª', '5ª']
+    return `${ordinals[parteIndex] || `${parteIndex + 1}ª`} Parte${parte?.titulo ? ` — ${parte.titulo.replace(/^(Primeira|Segunda|Terceira|Quarta|Quinta) Parte\s*[—-]\s*/i, '')}` : ''}`
+  }
+
+  const numericQuery = useMemo(() => {
+    const match = /^§?\s*(\d+)\s*$/.exec(searchQuery.trim())
+    return match ? parseInt(match[1], 10) : null
+  }, [searchQuery])
+
+  const numericSearchResult = useMemo(() => {
+    if (numericQuery === null) return null
+    const found = findParagrafoByNumber(numericQuery)
+    if (!found) return null
+    const parte = partes[found.parteIndex]
+    const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
+    const capitulo = capitulos[found.chapterIndex]
+    return parte && capitulo ? { ...found, parte, capitulo } : null
+  }, [numericQuery, partes])
+
+  const searchResults = useMemo(() => {
+    const q = normalizeText(searchQuery.trim())
+    if (numericQuery !== null || q.length < 2) return []
+
     const results: Array<{ parteIndex: number; chapterIndex: number; paragrafo: ParagrafoCatecismoCIC; parte: ParteCatecismoCIC; capitulo: CapituloCatecismoCIC }> = []
     partes.forEach((parte, pi) => {
       const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
       capitulos.forEach((cap, ci) => {
         const paragrafos = Array.isArray(cap?.paragrafos) ? cap.paragrafos : []
         paragrafos.forEach((par) => {
-          const haystack = `${par.texto}`.toLowerCase()
-          if (haystack.includes(qLower)) {
+          if (normalizeText(par.texto).includes(q)) {
             results.push({ parteIndex: pi, chapterIndex: ci, paragrafo: par, parte, capitulo: cap })
           }
         })
       })
     })
     return results
-  }, [searchQuery, partes])
-
-  const numericSearchResult = useMemo(() => {
-    const q = searchQuery.trim()
-    if (!q) return null
-    const asNumber = parseInt(q, 10)
-    if (isNaN(asNumber)) return null
-    const found = findParagrafoByNumber(asNumber)
-    if (!found) return null
-    const parte = partes[found.parteIndex]
-    const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
-    const capitulo = capitulos[found.chapterIndex]
-    return parte && capitulo ? { ...found, parte, capitulo } : null
-  }, [searchQuery, partes])
+  }, [searchQuery, numericQuery, partes])
 
   const handleCopyParagraph = useCallback((paragrafo: ParagrafoCatecismoCIC) => {
     const reference = `Catecismo da Igreja Católica, § ${paragrafo.numero}`
@@ -266,6 +276,12 @@ export default function Catecismo() {
   useEffect(() => {
     handleScrollToSelectedParagraph()
   }, [selectedParagrafo])
+
+  useEffect(() => {
+    if (readingCardRef.current) {
+      readingCardRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [activeParteIndex, activeChapterIndex, searchQuery])
 
   if (loading) {
     return (
@@ -447,55 +463,94 @@ export default function Catecismo() {
           </button>
         </div>
 
-        {searchQuery.trim() && (
+        {searchQuery.trim() && numericQuery !== null && (
           <div style={{ marginBottom: '24px' }}>
-            {numericSearchResult && (
-              <div style={{ marginBottom: '16px' }}>
-                <p style={{ fontSize: '12px', fontWeight: 700, color: isDarkMode ? '#E0B866' : '#7A5E2E', margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Parágrafo § {numericSearchResult.paragrafo.numero}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
+              <p style={{ fontSize: '12px', fontWeight: 700, color: isDarkMode ? '#E0B866' : '#7A5E2E', margin: 0 }}>
+                {numericSearchResult
+                  ? `${formatParteLabel(numericSearchResult.parteIndex, numericSearchResult.parte)} › ${numericSearchResult.capitulo?.titulo || numericSearchResult.capitulo?.nome || `Capítulo ${numericSearchResult.chapterIndex + 1}`}`
+                  : `Nenhum parágrafo § ${numericQuery} encontrado`}
+              </p>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                {numericSearchResult && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveParteIndex(numericSearchResult.parteIndex)
+                      setActiveChapterIndex(numericSearchResult.chapterIndex)
+                      setSelectedParagrafo(null)
+                      setSearchQuery('')
+                    }}
+                    style={copyButtonStyle}
+                  >
+                    Abrir capítulo completo
+                  </button>
+                )}
+                <button type="button" onClick={() => setSearchQuery('')} style={navButtonStyle}>
+                  Limpar filtro (×)
+                </button>
+              </div>
+            </div>
+            {numericSearchResult ? (
+              <div ref={readingCardRef} style={readingCardStyle}>
+                {renderParagrafo(numericSearchResult.paragrafo, `numeric-${numericSearchResult.paragrafo.numero}`)}
+              </div>
+            ) : (
+              <div style={readingCardStyle}>
+                <p style={{ fontSize: '14px', color: textSecondary, margin: 0 }}>
+                  Nenhum parágrafo encontrado para "{searchQuery}".
                 </p>
-                <div style={readingCardStyle}>
-                  {renderParagrafo(numericSearchResult.paragrafo, `numeric-${numericSearchResult.paragrafo.numero}`)}
-                </div>
               </div>
             )}
-            <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: '0 0 12px' }}>
-              Resultados da Busca ({searchResults.length})
-            </h3>
-            {searchResults.length === 0 && !numericSearchResult && (
-              <p style={{ fontSize: '14px', color: textSecondary, margin: 0 }}>
-                Nenhum parágrafo encontrado para "{searchQuery}".
-              </p>
-            )}
-            <div style={readingCardStyle}>
-              {searchResults.slice(0, 60).map((result, index) => (
-                <div key={`${result.parteIndex}-${result.chapterIndex}-${result.paragrafo.numero}-${index}`}>
-                  <p style={{ fontSize: '12px', fontWeight: 600, color: textSecondary, margin: '0 0 6px' }}>
-                    {result.parte?.titulo || `Parte ${result.parteIndex + 1}`} • {result.capitulo?.titulo || result.capitulo?.nome || `Capítulo ${result.chapterIndex + 1}`}
-                  </p>
-                  {renderParagrafo(result.paragrafo, `search-${index}`)}
-                </div>
-              ))}
+          </div>
+        )}
+
+        {searchQuery.trim() && numericQuery === null && (
+          <div style={{ marginBottom: '24px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
+              <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: 0 }}>
+                {searchQuery.trim().length < 2
+                  ? 'Digite pelo menos 2 caracteres ou um número de parágrafo'
+                  : `${searchResults.length} ${searchResults.length === 1 ? 'parágrafo encontrado' : 'parágrafos encontrados'} para '${searchQuery.trim()}'`}
+              </h3>
+              <button type="button" onClick={() => setSearchQuery('')} style={navButtonStyle}>
+                Limpar filtro (×)
+              </button>
             </div>
-            {searchResults.length > 60 && (
-              <p style={{ fontSize: '12px', color: textSecondary, textAlign: 'center' }}>
-                Mostrando os primeiros 60 resultados. Refine a busca para ver mais.
-              </p>
+            {searchQuery.trim().length >= 2 && (
+              <div ref={readingCardRef} style={readingCardStyle}>
+                {searchResults.length === 0 ? (
+                  <p style={{ fontSize: '14px', color: textSecondary, margin: 0 }}>
+                    Nenhum parágrafo encontrado para "{searchQuery}".
+                  </p>
+                ) : (
+                  searchResults.map((result, index) => (
+                    <div key={`${result.parteIndex}-${result.chapterIndex}-${result.paragrafo.numero}-${index}`}>
+                      <p style={{ fontSize: '12px', fontWeight: 600, color: textSecondary, margin: '0 0 6px' }}>
+                        {formatParteLabel(result.parteIndex, result.parte)} › {result.capitulo?.titulo || result.capitulo?.nome || `Capítulo ${result.chapterIndex + 1}`}
+                      </p>
+                      {renderParagrafo(result.paragrafo, `search-${index}`)}
+                    </div>
+                  ))
+                )}
+              </div>
             )}
           </div>
         )}
 
         {!searchQuery.trim() && (
           <section style={{ marginBottom: '28px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingBottom: '12px', marginBottom: '16px', borderBottom: `1px solid ${borderColor}` }}>
-              <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: 0 }}>
-                {currentChapter?.titulo || currentChapter?.nome || `Capítulo ${activeChapterIndex + 1}`}
-              </h3>
-              <span style={{ fontSize: '12px', fontWeight: 600, color: textSecondary }}>
-                {currentParte?.titulo || `Parte ${safeParteIndex + 1}`}
-              </span>
-            </div>
-            <div style={readingCardStyle}>
+            <div ref={readingCardRef} style={readingCardStyle}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingBottom: '14px', marginBottom: '18px', borderBottom: '1px solid rgba(156, 123, 67, 0.18)' }}>
+                <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: 0 }}>
+                  {currentChapter?.titulo || currentChapter?.nome || `Capítulo ${activeChapterIndex + 1}`}
+                </h3>
+                <span style={{ display: 'inline-flex', alignItems: 'center', borderRadius: '9999px', padding: '4px 12px', backgroundColor: 'rgba(156, 123, 67, 0.15)', color: isDarkMode ? '#E0B866' : '#7A5E2E', fontSize: '12px', fontWeight: 600 }}>
+                  {currentParagrafos.length > 0
+                    ? `§§ ${currentParagrafos[0].numero} a ${currentParagrafos[currentParagrafos.length - 1].numero} • ${currentParagrafos.length} ${currentParagrafos.length === 1 ? 'parágrafo' : 'parágrafos'}`
+                    : 'Nenhum parágrafo'}
+                </span>
+              </div>
               {currentParagrafos.map((paragrafo, parIndex) => renderParagrafo(paragrafo, `${safeParteIndex}-${activeChapterIndex}-${parIndex}`))}
             </div>
           </section>

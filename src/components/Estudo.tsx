@@ -2,6 +2,17 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react'
 import Catecismo from './Catecismo'
 import { DOCUMENTOS_PAPAIS, type DocumentoPapal, type SecaoDocumento, type TipoDocumentoPapal } from '@/data/documentos-papais'
 
+const DOCUMENTOS_LIST: DocumentoPapal[] = Array.isArray(DOCUMENTOS_PAPAIS) ? DOCUMENTOS_PAPAIS : []
+
+const DOGMAS_DA_IGREJA: Array<{ titulo: string; descricao: string }> = [
+  { titulo: 'Sant??ssima Trindade', descricao: 'Um s?? Deus em tr?s Pessoas distintas: Pai, Filho e Esp??rito Santo.' },
+  { titulo: 'Encarna???o', descricao: 'O Filho de Deus assumiu a natureza humana na pessoa de Jesus Cristo, verdadeiro Deus e verdadeiro homem.' },
+  { titulo: 'Maternidade Divina de Maria', descricao: 'Maria ? M?e de Deus (Theotokos), por ser m?e de Jesus Cristo, verdadeiro Deus e verdadeiro homem.' },
+  { titulo: 'Imaculada Concei???o', descricao: 'Maria foi preservada imune de toda mancha do pecado original desde o primeiro instante de sua concei???o.' },
+  { titulo: 'Assun???o de Maria', descricao: 'Ao t?rmino de sua vida terrena, Maria foi elevada em corpo e alma ?? gl??ria celeste.' },
+  { titulo: 'Presen??a Real de Cristo na Eucaristia', descricao: 'Jesus Cristo est? verdadeira, real e substancialmente presente no Sant??ssimo Sacramento da Eucaristia.' },
+]
+
 const DOC_TITLE = 'Estudo'
 const DOC_SUBTITLE = 'Formação católica: Catecismo da Igreja Católica (CIC) e Documentos e Bulas Papais'
 const ACCENT_START = '#9C7B43'
@@ -32,7 +43,7 @@ const TIPOS_FILTRO: Array<'Todos' | TipoDocumentoPapal> = [
 
 export default function Estudo() {
   /* ============ ABAS INTERNAS ============ */
-  const [activeTab, setActiveTab] = useState<'catecismo' | 'documentos'>('catecismo')
+  const [activeTab, setActiveTab] = useState<'catecismo' | 'documentos' | 'dogmas'>('catecismo')
 
   /* ============ ESTADO DOS DOCUMENTOS PAPAIS ============ */
   const [docSearchQuery, setDocSearchQuery] = useState('')
@@ -55,7 +66,8 @@ export default function Estudo() {
   /* ============ FILTRO E BUSCA DOS DOCUMENTOS PAPAIS ============ */
   const filteredDocs = useMemo(() => {
     const q = docSearchQuery.trim().toLowerCase()
-    return DOCUMENTOS_PAPAIS.filter((doc) => {
+    const docs = Array.isArray(DOCUMENTOS_LIST) ? DOCUMENTOS_LIST : []
+    return docs.filter((doc) => {
       if (docTypeFilter !== 'Todos' && doc.tipo !== docTypeFilter) return false
       if (!q) return true
       const haystack = `${doc.tituloLatim} ${doc.tituloPortugues} ${doc.papa} ${doc.ano} ${doc.temaCentral}`.toLowerCase()
@@ -64,7 +76,7 @@ export default function Estudo() {
   }, [docSearchQuery, docTypeFilter])
 
   const selectedDoc: DocumentoPapal | null = selectedDocId
-    ? DOCUMENTOS_PAPAIS.find((d) => d.id === selectedDocId) || null
+    ? (Array.isArray(DOCUMENTOS_LIST) ? DOCUMENTOS_LIST.find((d) => d.id === selectedDocId) || null : null)
     : null
 
   const handleCopyCitation = useCallback((doc: DocumentoPapal, secao: SecaoDocumento) => {
@@ -256,6 +268,7 @@ export default function Estudo() {
           [
             { id: 'catecismo', label: 'Catecismo (CIC)' },
             { id: 'documentos', label: 'Documentos e Bulas Papais' },
+            { id: 'dogmas', label: 'Dogmas da Igreja' },
           ] as const
         ).map((aba) => {
           const isActive = activeTab === aba.id
@@ -736,6 +749,30 @@ export default function Estudo() {
           ? 'Catecismo da Igreja Católica — conteúdo 100% offline'
           : 'Documentos e Bulas Papais — conteúdo 100% offline'}
       </p>
+
+      {activeTab === 'dogmas' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {(Array.isArray(DOGMAS_DA_IGREJA) ? DOGMAS_DA_IGREJA : []).map((dogma, idx) => (
+            <div
+              key={`${dogma.titulo}-${idx}`}
+              style={{
+                background: cardBg,
+                border: `1px solid ${borderColor}`,
+                borderRadius: '24px',
+                padding: '24px',
+                boxShadow: '0 10px 30px rgba(44, 38, 33, 0.06), inset 0 2px 4px rgba(44, 38, 33, 0.04)',
+              }}
+            >
+              <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.2rem', fontWeight: 700, color: textColor, margin: '0 0 10px' }}>
+                {dogma.titulo}
+              </h3>
+              <p style={{ fontSize: `${fontSizePx}px`, lineHeight, color: textColor, margin: 0 }}>
+                {dogma.descricao}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

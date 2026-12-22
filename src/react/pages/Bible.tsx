@@ -145,16 +145,58 @@ function setCachedChapter(bookId: string, chapter: number, data: ChapterData): v
   }
 }
 
-async function loadBibleJson(): Promise<Record<string, any>> {
-  /* Import literal: o Vite/Rollup só resolve o caminho quando é string fixa,
-     caso contrário o navegador tenta buscar "@/data/..." como URL e falha. */
-  const mod = await import('@/data/biblia-catolica.json')
-  return (mod as any).default || mod
+/* ==========================================================================
+   Traduções bíblicas suportadas - mapeamento por chave
+   ========================================================================== */
+type BibleTranslationKey = 'ave-maria' | 'matos-soares' | 'vulgata-latim' | 'douay-rheims'
+
+interface BibleTranslation {
+  key: BibleTranslationKey
+  label: string
+  language: 'Português' | 'Latim' | 'Inglês'
+  filename: string
 }
 
-async function getChapterFromJson(bookId: string, chapter: number): Promise<ChapterData | null> {
+const BIBLE_TRANSLATIONS: BibleTranslation[] = [
+  { key: 'ave-maria', label: 'Bíblia Ave Maria', language: 'Português', filename: 'biblia-catolica.json' },
+  { key: 'matos-soares', label: 'Bíblia Matos Soares', language: 'Português', filename: 'biblia-matos-soares.json' },
+  { key: 'vulgata-latim', label: 'Vulgata Clementina', language: 'Latim', filename: 'biblia-vulgata-latim.json' },
+  { key: 'douay-rheims', label: 'Douay-Rheims', language: 'Inglês', filename: 'biblia-douay-rheims.json' },
+]
+
+const TRANSLATION_KEY = 'trilho_translation'
+
+// Preload all Bible translations
+import bibliaCatolica from '@/data/biblia-catolica.json'
+import bibliaMatosSoares from '@/data/biblia-matos-soares.json'
+import bibliaVulgata from '@/data/biblia-vulgata-latim.json'
+import bibliaDouayRheims from '@/data/biblia-douay-rheims.json'
+
+const BIBLE_DATA: Record<BibleTranslationKey, Record<string, any>> = {
+  'ave-maria': bibliaCatolica,
+  'matos-soares': bibliaMatosSoares,
+  'vulgata-latim': bibliaVulgata,
+  'douay-rheims': bibliaDouayRheims,
+}
+
+function getActiveTranslation(): BibleTranslationKey {
   try {
-    const bible = await loadBibleJson()
+    const saved = localStorage.getItem(TRANSLATION_KEY)
+    return (saved as BibleTranslationKey) || 'ave-maria'
+  } catch {
+    return 'ave-maria'
+  }
+}
+
+async function loadBibleJson(filename?: string): Promise<Record<string, any>> {
+  const activeTranslation = getActiveTranslation()
+  return BIBLE_DATA[activeTranslation] || BIBLE_DATA['ave-maria']
+}
+
+async function getChapterFromJson(bookId: string, chapter: number, filename?: string): Promise<ChapterData | null> {
+  try {
+    const file = filename || BIBLE_TRANSLATIONS.find(t => t.key === getActiveTranslation())?.filename || 'biblia-catolica.json'
+    const bible = await loadBibleJson(file)
     const bookData = bible[bookId]
     if (!bookData || !bookData.chapters_data) return null
 
@@ -189,6 +231,7 @@ export default function Bible() {
   const [showHighlights, setShowHighlights] = useState(false)
   const [allHighlights, setAllHighlights] = useState<CloudHighlight[]>([])
   const [highlightsLoading, setHighlightsLoading] = useState(false)
+  const [translation, setTranslation] = useState<BibleTranslationKey>(getActiveTranslation)
   const [book, setBook] = useState<BibleBook>(() => {
     const joao = CATHOLIC_BOOKS.find((b) => b.id === 'joao')
     return joao || CATHOLIC_BOOKS[0]
@@ -209,6 +252,13 @@ export default function Bible() {
   const [bookDropdownOpen, setBookDropdownOpen] = useState(false)
   const [bookQuery, setBookQuery] = useState('')
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null)
+  const [message, setMessage] = useState({ text: '', type: 'info' as 'info' | 'success' | 'error' })
+
+  /* Mensagem de feedback */
+  const showMessage = (text: string, type: 'info' | 'success' | 'error') => {
+    setMessage({ text, type })
+    setTimeout(() => setMessage({ text: '', type: 'info' }), 6000)
+  }
 
   /* Sele??o de vers?culos para marca??o */
   const [selectedVerse, setSelectedVerse] = useState<number | null>(null)
@@ -296,7 +346,9 @@ export default function Bible() {
       }
 
       try {
-        const data = await getChapterFromJson(b.id, ch)
+        const activeTranslation = BIBLE_TRANSLATIONS.find(t => t.key === translation)
+        const filename = activeTranslation?.filename || 'biblia-catolica.json'
+        const data = await getChapterFromJson(b.id, ch, filename)
         if (data && data.verses.length > 0) {
           setChapterData(data)
           setCachedChapter(b.id, ch, data)
@@ -320,12 +372,21 @@ export default function Bible() {
         setLoading(false)
       }
     },
-    [loadHighlights]
+    [loadHighlights, translation]
   )
 
   useEffect(() => {
     loadChapter(book, chapter)
   }, [book, chapter, loadChapter])
+
+  // Persistir tradução
+  useEffect(() => {
+    try {
+      localStorage.setItem(TRANSLATION_KEY, translation)
+    } catch {
+      // ignore storage errors
+    }
+  }, [translation])
 
   /* Retorna a cor do destaque para um versículo, se houver */
   const getVerseHighlight = useCallback(
@@ -487,6 +548,54 @@ export default function Bible() {
             >
               {showHighlights ? 'Fechar' : 'Meus Destaques'}
             </button>
+          </div>
+        </div>
+      </div>
+
+      {message.text && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '80px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 1000,
+            maxWidth: '90%',
+            padding: '12px 20px',
+            borderRadius: 'var(--radius-xl)',
+            background: message.type === 'success' ? 'rgba(40, 167, 69, 0.15)' : message.type === 'error' ? 'rgba(220, 50, 50, 0.15)' : 'rgba(99, 110, 250, 0.15)',
+            border: `1px solid ${message.type === 'success' ? 'rgba(40, 167, 69, 0.3)' : message.type === 'error' ? 'rgba(220, 50, 50, 0.3)' : 'rgba(99, 110, 250, 0.3)'}`,
+            color: 'var(--text)',
+            fontSize: '0.9rem',
+            boxShadow: 'var(--shadow)',
+          }}
+        >
+          {message.text}
+        </div>
+      )}
+
+      {/* Seletor de tradução */}
+      <div className="card bible-filter-card" style={{ marginTop: '12px' }}>
+        <div className="controls-group">
+          <div className="translation-row">
+            <span className="bible-control-label">Tradução</span>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              {BIBLE_TRANSLATIONS.map(t => (
+                <button
+                  key={t.key}
+                  onClick={() => setTranslation(t.key)}
+                  className={`pill-btn ${translation === t.key ? 'active' : ''}`}
+                  style={{
+                    fontSize: '0.85rem',
+                    padding: '6px 12px',
+                    background: t.language === 'Português' ? 'var(--accent-start)' : 'var(--bg-secondary, rgba(156, 123, 67, 0.1))',
+                    color: 'white',
+                  }}
+                >
+                  {t.label} ({t.language})
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

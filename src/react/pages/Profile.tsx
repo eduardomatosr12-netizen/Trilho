@@ -24,11 +24,12 @@ type BackupItem = {
   size: number;
 };
 
-/* ênico texto bíblico disponível no aplicativo: o JSON local
-   (src/data/biblia-catolica.json). As demais traduções (NVI, JFA,
-   Revisão Valera) foram removidas por não estarem no projeto. */
+/* Traduções bíblicas católicas 100% gratuitas e em domínio público */
 const TRANSLATIONS = [
-  { value: 'catolica', label: 'Bíblia Católica (texto local do aplicativo)' },
+  { value: 'ave-maria', label: 'Bíblia Ave Maria (Português)' },
+  { value: 'matos-soares', label: 'Bíblia Matos Soares (Português)' },
+  { value: 'vulgata-latim', label: 'Vulgata Clementina (Latim)' },
+  { value: 'douay-rheims', label: 'Douay-Rheims (Inglês)' },
 ];
 
 const FONT_SIZES = [

@@ -191,7 +191,7 @@ export default function Catecismo() {
   }, [searchQuery, partes])
 
   const handleCopyParagraph = useCallback((paragrafo: ParagrafoCatecismoCIC) => {
-    const reference = `Catecismo da Igreja Cat?lica, ? ${paragrafo.numero}`
+    const reference = `Catecismo da Igreja Católica, § ${paragrafo.numero}`
     const content = `${reference}\n\n${paragrafo.texto}`
     navigator.clipboard.writeText(content).catch(() => {})
   }, [])
@@ -330,7 +330,7 @@ export default function Catecismo() {
     appearance: 'none',
     border: '1px solid rgba(156, 123, 67, 0.35)',
     borderRadius: '9999px',
-    padding: '9px 16px',
+    padding: '8px 18px',
     fontSize: '13px',
     fontWeight: 600,
     backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
@@ -351,15 +351,17 @@ export default function Catecismo() {
   }
 
   const badgeStyle: React.CSSProperties = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: '9999px',
-    padding: '4px 12px',
-    fontSize: '12px',
+    color: '#9C7B43',
+    fontSize: '14px',
     fontWeight: 700,
-    backgroundColor: ACCENT_GRADIENT,
-    color: '#FFFFFF',
+  }
+
+  const readingCardStyle: React.CSSProperties = {
+    backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
+    borderRadius: '20px',
+    padding: '24px',
+    border: '1px solid rgba(156, 123, 67, 0.18)',
+    boxShadow: '0 8px 24px rgba(0,0,0,0.05)',
   }
 
   const renderParagrafo = (paragrafo: ParagrafoCatecismoCIC, key: string | number) => {
@@ -369,16 +371,13 @@ export default function Catecismo() {
         key={key}
         id={`paragraph-${paragrafo.numero}`}
         style={{
-          backgroundColor: cardBg,
-          border: `1px solid ${borderColor}`,
-          borderRadius: '20px',
-          padding: '24px',
-          marginBottom: '16px',
-          boxShadow: '0 8px 24px rgba(44, 38, 33, 0.06), inset 0 2px 4px rgba(44, 38, 33, 0.04)',
+          borderBottom: '1px solid rgba(156, 123, 67, 0.12)',
+          paddingBottom: '18px',
+          marginBottom: '18px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', paddingBottom: '14px', marginBottom: '16px', borderBottom: `1px solid ${borderColor}` }}>
-          <span style={badgeStyle}>? {paragrafo.numero}</span>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+          <span style={badgeStyle}>§ {paragrafo.numero}</span>
           <button type="button" onClick={() => handleCopyParagraph(paragrafo)} style={copyButtonStyle}>
             Copiar
           </button>
@@ -387,9 +386,9 @@ export default function Catecismo() {
           {paragrafo.texto}
         </p>
         {notas && (
-          <details style={{ marginTop: '18px', borderTop: `1px solid ${borderColor}`, paddingTop: '12px' }}>
+          <details style={{ marginTop: '14px', paddingTop: '10px', borderTop: '1px solid rgba(156, 123, 67, 0.12)' }}>
             <summary style={{ cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: isDarkMode ? '#E0B866' : '#7A5E2E' }}>
-              Notas e Refer?ncias
+              Notas e Referências
             </summary>
             <p style={{ fontSize: '12px', lineHeight: 1.7, color: textSecondary, margin: '10px 0 0' }}>
               {notas}
@@ -405,10 +404,10 @@ export default function Catecismo() {
       <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
           <h2 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.5rem', fontWeight: 700, color: textColor, margin: 0 }}>
-            Catecismo da Igreja Cat?lica
+            Catecismo da Igreja Católica
           </h2>
           <span style={{ fontSize: '12px', fontWeight: 600, color: textSecondary }}>
-            {partes.length} partes ? {catecismo.totalParagrafos || 2865} par?grafos
+            {partes.length} partes • {catecismo.totalParagrafos || 2865} parágrafos
           </span>
         </div>
 
@@ -416,8 +415,8 @@ export default function Catecismo() {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Buscar por n?mero de par?grafo (ex: 1324) ou palavra-chave..."
-          aria-label="Buscar por n?mero de par?grafo ou palavra-chave"
+          placeholder="Buscar por número de parágrafo ou palavra-chave..."
+          aria-label="Buscar por número de parágrafo ou palavra-chave"
           style={searchInputStyle}
         />
 
@@ -437,20 +436,20 @@ export default function Catecismo() {
           <select
             value={activeChapterIndex}
             onChange={(e) => handleChapterChange(Number(e.target.value))}
-            aria-label="Selecionar cap?tulo"
+            aria-label="Selecionar capítulo"
             style={selectStyle}
           >
             {(Array.isArray(partes[activeParteIndex]?.capitulos) ? partes[activeParteIndex]!.capitulos : []).map((cap, index) => (
               <option key={index} value={index}>
-                {cap.titulo || cap.nome || `Cap?tulo ${index + 1}`}
+                {cap.titulo || cap.nome || `Capítulo ${index + 1}`}
               </option>
             ))}
           </select>
           <button type="button" onClick={handlePrevChapter} disabled={activeParteIndex <= 0} style={{ ...navButtonStyle, opacity: activeParteIndex <= 0 ? 0.45 : 1, cursor: activeParteIndex <= 0 ? 'not-allowed' : 'pointer' }}>
-            ? Anterior
+            ← Anterior
           </button>
           <button type="button" onClick={handleNextChapter} disabled={activeParteIndex >= partes.length - 1} style={{ ...navButtonStyle, opacity: activeParteIndex >= partes.length - 1 ? 0.45 : 1, cursor: activeParteIndex >= partes.length - 1 ? 'not-allowed' : 'pointer' }}>
-            Pr?ximo ?
+            Próximo →
           </button>
         </div>
 
@@ -459,9 +458,11 @@ export default function Catecismo() {
             {numericSearchResult && (
               <div style={{ marginBottom: '16px' }}>
                 <p style={{ fontSize: '12px', fontWeight: 700, color: isDarkMode ? '#E0B866' : '#7A5E2E', margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Par?grafo ? {numericSearchResult.paragrafo.numero}
+                  Parágrafo § {numericSearchResult.paragrafo.numero}
                 </p>
-                {renderParagrafo(numericSearchResult.paragrafo, `numeric-${numericSearchResult.paragrafo.numero}`)}
+                <div style={readingCardStyle}>
+                  {renderParagrafo(numericSearchResult.paragrafo, `numeric-${numericSearchResult.paragrafo.numero}`)}
+                </div>
               </div>
             )}
             <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: '0 0 12px' }}>
@@ -469,17 +470,19 @@ export default function Catecismo() {
             </h3>
             {searchResults.length === 0 && !numericSearchResult && (
               <p style={{ fontSize: '14px', color: textSecondary, margin: 0 }}>
-                Nenhum par?grafo encontrado para "{searchQuery}".
+                Nenhum parágrafo encontrado para "{searchQuery}".
               </p>
             )}
-            {searchResults.slice(0, 60).map((result, index) => (
-              <div key={`${result.parteIndex}-${result.chapterIndex}-${result.paragrafo.numero}-${index}`}>
-                <p style={{ fontSize: '12px', fontWeight: 600, color: textSecondary, margin: '0 0 6px' }}>
-                  {result.parte?.titulo || `Parte ${result.parteIndex + 1}`} ? {result.capitulo?.titulo || result.capitulo?.nome || `Cap?tulo ${result.chapterIndex + 1}`}
-                </p>
-                {renderParagrafo(result.paragrafo, `search-${index}`)}
-              </div>
-            ))}
+            <div style={readingCardStyle}>
+              {searchResults.slice(0, 60).map((result, index) => (
+                <div key={`${result.parteIndex}-${result.chapterIndex}-${result.paragrafo.numero}-${index}`}>
+                  <p style={{ fontSize: '12px', fontWeight: 600, color: textSecondary, margin: '0 0 6px' }}>
+                    {result.parte?.titulo || `Parte ${result.parteIndex + 1}`} • {result.capitulo?.titulo || result.capitulo?.nome || `Capítulo ${result.chapterIndex + 1}`}
+                  </p>
+                  {renderParagrafo(result.paragrafo, `search-${index}`)}
+                </div>
+              ))}
+            </div>
             {searchResults.length > 60 && (
               <p style={{ fontSize: '12px', color: textSecondary, textAlign: 'center' }}>
                 Mostrando os primeiros 60 resultados. Refine a busca para ver mais.
@@ -497,13 +500,15 @@ export default function Catecismo() {
             <section key={`${flatChapter.parteIndex}-${flatChapter.chapterIndex}-${flatIndex}`} style={{ marginBottom: '28px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingBottom: '12px', marginBottom: '16px', borderBottom: `1px solid ${borderColor}` }}>
                 <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: 0 }}>
-                  {capitulo?.titulo || capitulo?.nome || `Cap?tulo ${flatChapter.chapterIndex + 1}`}
+                  {capitulo?.titulo || capitulo?.nome || `Capítulo ${flatChapter.chapterIndex + 1}`}
                 </h3>
                 <span style={{ fontSize: '12px', fontWeight: 600, color: textSecondary }}>
                   {parte?.titulo || `Parte ${flatChapter.parteIndex + 1}`}
                 </span>
               </div>
-              {paragrafos.map((paragrafo, parIndex) => renderParagrafo(paragrafo, `${flatChapter.parteIndex}-${flatChapter.chapterIndex}-${parIndex}`))}
+              <div style={readingCardStyle}>
+                {paragrafos.map((paragrafo, parIndex) => renderParagrafo(paragrafo, `${flatChapter.parteIndex}-${flatChapter.chapterIndex}-${parIndex}`))}
+              </div>
             </section>
           )
         })}

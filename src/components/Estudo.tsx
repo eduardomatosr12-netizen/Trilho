@@ -1,20 +1,12 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react'
 import Catecismo from './Catecismo'
 import { DOCUMENTOS_PAPAIS, type DocumentoPapal, type SecaoDocumento, type TipoDocumentoPapal } from '@/data/documentos-papais'
+import { DOGMAS_DA_IGREJA } from '@/data/dogmas'
 
 const DOCUMENTOS_LIST: DocumentoPapal[] = Array.isArray(DOCUMENTOS_PAPAIS) ? DOCUMENTOS_PAPAIS : []
 
-const DOGMAS_DA_IGREJA: Array<{ titulo: string; descricao: string }> = [
-  { titulo: 'Sant??ssima Trindade', descricao: 'Um s?? Deus em tr?s Pessoas distintas: Pai, Filho e Esp??rito Santo.' },
-  { titulo: 'Encarna???o', descricao: 'O Filho de Deus assumiu a natureza humana na pessoa de Jesus Cristo, verdadeiro Deus e verdadeiro homem.' },
-  { titulo: 'Maternidade Divina de Maria', descricao: 'Maria ? M?e de Deus (Theotokos), por ser m?e de Jesus Cristo, verdadeiro Deus e verdadeiro homem.' },
-  { titulo: 'Imaculada Concei???o', descricao: 'Maria foi preservada imune de toda mancha do pecado original desde o primeiro instante de sua concei???o.' },
-  { titulo: 'Assun???o de Maria', descricao: 'Ao t?rmino de sua vida terrena, Maria foi elevada em corpo e alma ?? gl??ria celeste.' },
-  { titulo: 'Presen??a Real de Cristo na Eucaristia', descricao: 'Jesus Cristo est? verdadeira, real e substancialmente presente no Sant??ssimo Sacramento da Eucaristia.' },
-]
-
 const DOC_TITLE = 'Estudo'
-const DOC_SUBTITLE = 'Formação católica: Catecismo da Igreja Católica (CIC) e Documentos e Bulas Papais'
+const DOC_SUBTITLE = 'Formação católica: Catecismo da Igreja Católica (CIC), Documentos e Bulas Papais e Dogmas da Igreja'
 const ACCENT_START = '#9C7B43'
 const ACCENT_END = '#C89D4C'
 const ACCENT_GRADIENT = `linear-gradient(135deg, ${ACCENT_START}, ${ACCENT_END})`
@@ -144,153 +136,134 @@ export default function Estudo() {
         fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       }}
     >
-      {/* ============ CABEÇALHO DA TELA ============ */}
+      {/* ============ CABEÇALHO FIXO: TÍTULO, FONTE E ABAS ============ */}
       <div
         style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px',
-          marginBottom: '8px',
+          position: 'sticky',
+          top: 0,
+          zIndex: 30,
+          backgroundColor: isDarkMode ? '#121110' : '#FAF8F5',
+          paddingBottom: '14px',
+          marginBottom: '-8px',
+          borderBottom: `1px solid ${borderColor}`,
         }}
       >
-        <h1
+        <div
           style={{
-            fontFamily: 'Georgia, "Times New Roman", serif',
-            fontSize: '2.25rem',
-            fontWeight: '700',
-            color: textColor,
-            margin: 0,
-            letterSpacing: '-0.01em',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+            flexWrap: 'wrap',
+            marginBottom: '14px',
           }}
         >
-          {DOC_TITLE}
-        </h1>
-        <p
-          style={{
-            fontSize: '1rem',
-            color: textSecondary,
-            margin: 0,
-          }}
-        >
-          {DOC_SUBTITLE}
-        </p>
-      </div>
-
-      {/* ============ ABAS INTERNAS: CATECISMO / DOCUMENTOS PAPAIS ============ */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '10px',
-          flexWrap: 'wrap',
-          marginBottom: '8px',
-        }}
-      >
-        {(
-          [
-            { id: 'catecismo', label: 'Catecismo (CIC)' },
-            { id: 'documentos', label: 'Documentos e Bulas Papais' },
-            { id: 'dogmas', label: 'Dogmas da Igreja' },
-          ] as const
-        ).map((aba) => {
-          const isActive = activeTab === aba.id
-          return (
-            <button
-              key={aba.id}
-              type="button"
-              onClick={() => setActiveTab(aba.id)}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <h1
               style={{
-                ...pillBaseStyle,
-                backgroundColor: isActive ? '#9C7B43' : (isDarkMode ? '#1C1A18' : '#F2EFE9'),
-                color: isActive ? '#FFFFFF' : (isDarkMode ? '#EAE6DF' : '#2C2621'),
-                border: 'none',
-                boxShadow: isActive ? '0 4px 12px rgba(156, 123, 67, 0.35)' : 'none',
+                fontFamily: 'Georgia, "Times New Roman", serif',
+                fontSize: '2.25rem',
+                fontWeight: '700',
+                color: textColor,
+                margin: 0,
+                letterSpacing: '-0.01em',
               }}
             >
-              {aba.label}
+              {DOC_TITLE}
+            </h1>
+            <p style={{ fontSize: '0.95rem', color: textSecondary, margin: 0 }}>
+              {DOC_SUBTITLE}
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '10px' }}>
+            <button
+              type="button"
+              onClick={() => setFontSizePx((s) => Math.max(FONT_MIN, s - FONT_STEP))}
+              disabled={!canDecrease}
+              aria-label="Diminuir tamanho da fonte"
+              style={{
+                width: '2.25rem',
+                height: '2.25rem',
+                minWidth: '2.25rem',
+                appearance: 'none',
+                borderRadius: '9999px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 0,
+                backgroundColor: cardBg,
+                border: `1px solid ${borderColor}`,
+                color: textColor,
+                fontFamily: 'inherit',
+                fontSize: '1rem',
+                fontWeight: 700,
+                cursor: canDecrease ? 'pointer' : 'not-allowed',
+                opacity: canDecrease ? 1 : 0.4,
+              }}
+            >
+              A-
             </button>
-          )
-        })}
-      </div>
+            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: textSecondary, minWidth: '64px', textAlign: 'center', whiteSpace: 'nowrap' }}>
+              {fontLabel}
+            </span>
+            <button
+              type="button"
+              onClick={() => setFontSizePx((s) => Math.min(FONT_MAX, s + FONT_STEP))}
+              disabled={!canIncrease}
+              aria-label="Aumentar tamanho da fonte"
+              style={{
+                width: '2.25rem',
+                height: '2.25rem',
+                minWidth: '2.25rem',
+                appearance: 'none',
+                borderRadius: '9999px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 0,
+                backgroundColor: cardBg,
+                border: `1px solid ${borderColor}`,
+                color: textColor,
+                fontFamily: 'inherit',
+                fontSize: '1rem',
+                fontWeight: 700,
+                cursor: canIncrease ? 'pointer' : 'not-allowed',
+                opacity: canIncrease ? 1 : 0.4,
+              }}
+            >
+              A+
+            </button>
+          </div>
+        </div>
 
-
-      {/* Controles de fonte (A- / A+) alinhados à direita */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          alignItems: 'center',
-          gap: '10px',
-          marginBottom: '24px',
-          paddingTop: '16px',
-          borderTop: `1px solid ${borderColor}`,
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => setFontSizePx((s) => Math.max(FONT_MIN, s - FONT_STEP))}
-          disabled={!canDecrease}
-          aria-label="Diminuir tamanho da fonte"
-          style={{
-            width: '2.25rem',
-            height: '2.25rem',
-            minWidth: '2.25rem',
-            borderRadius: '9999px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 0,
-            background: cardBg,
-            border: `1px solid ${borderColor}`,
-            color: textColor,
-            fontFamily: 'inherit',
-            fontSize: '1rem',
-            fontWeight: '700',
-            cursor: canDecrease ? 'pointer' : 'not-allowed',
-            opacity: canDecrease ? 1 : 0.4,
-            transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s',
-          }}
-        >
-          A-
-        </button>
-        <span
-          style={{
-            fontSize: '0.85rem',
-            fontWeight: '700',
-            color: textSecondary,
-            minWidth: '64px',
-            textAlign: 'center',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {fontLabel}
-        </span>
-        <button
-          type="button"
-          onClick={() => setFontSizePx((s) => Math.min(FONT_MAX, s + FONT_STEP))}
-          disabled={!canIncrease}
-          aria-label="Aumentar tamanho da fonte"
-          style={{
-            width: '2.25rem',
-            height: '2.25rem',
-            minWidth: '2.25rem',
-            borderRadius: '9999px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 0,
-            background: cardBg,
-            border: `1px solid ${borderColor}`,
-            color: textColor,
-            fontFamily: 'inherit',
-            fontSize: '1rem',
-            fontWeight: '700',
-            cursor: canIncrease ? 'pointer' : 'not-allowed',
-            opacity: canIncrease ? 1 : 0.4,
-            transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s',
-          }}
-        >
-          A+
-        </button>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          {(
+            [
+              { id: 'catecismo', label: 'Catecismo (CIC)' },
+              { id: 'documentos', label: 'Documentos e Bulas Papais' },
+              { id: 'dogmas', label: 'Dogmas da Igreja' },
+            ] as const
+          ).map((aba) => {
+            const isActive = activeTab === aba.id
+            return (
+              <button
+                key={aba.id}
+                type="button"
+                onClick={() => setActiveTab(aba.id)}
+                style={{
+                  ...pillBaseStyle,
+                  backgroundColor: isActive ? '#9C7B43' : (isDarkMode ? '#1C1A18' : '#F2EFE9'),
+                  color: isActive ? '#FFFFFF' : (isDarkMode ? '#EAE6DF' : '#2C2621'),
+                  border: isActive ? 'none' : `1px solid ${borderColor}`,
+                  boxShadow: isActive ? '0 4px 12px rgba(156, 123, 67, 0.35)' : 'none',
+                }}
+              >
+                {aba.label}
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       {activeTab === 'catecismo' && (
@@ -735,20 +708,6 @@ export default function Estudo() {
           </div>
         )
       )}
-
-      <p
-        style={{
-          fontSize: '0.85rem',
-          color: textSecondary,
-          fontStyle: 'italic',
-          marginTop: '2rem',
-          textAlign: 'center',
-        }}
-      >
-        {activeTab === 'catecismo'
-          ? 'Catecismo da Igreja Católica — conteúdo 100% offline'
-          : 'Documentos e Bulas Papais — conteúdo 100% offline'}
-      </p>
 
       {activeTab === 'dogmas' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

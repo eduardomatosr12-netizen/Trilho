@@ -580,21 +580,26 @@ export default function Bible() {
           <div className="translation-row">
             <span className="bible-control-label">Tradução</span>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              {BIBLE_TRANSLATIONS.map(t => (
-                <button
-                  key={t.key}
-                  onClick={() => setTranslation(t.key)}
-                  className={`pill-btn ${translation === t.key ? 'active' : ''}`}
-                  style={{
-                    fontSize: '0.85rem',
-                    padding: '6px 12px',
-                    background: t.language === 'Português' ? 'var(--accent-start)' : 'var(--bg-secondary, rgba(156, 123, 67, 0.1))',
-                    color: 'white',
-                  }}
-                >
-                  {t.label} ({t.language})
-                </button>
-              ))}
+              {BIBLE_TRANSLATIONS.map(t => {
+                const isActive = translation === t.key
+                const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+                return (
+                  <button
+                    key={t.key}
+                    onClick={() => setTranslation(t.key)}
+                    className={`pill-btn ${isActive ? 'active' : ''}`}
+                    style={{
+                      fontSize: '0.85rem',
+                      padding: '6px 12px',
+                      fontWeight: isActive ? 600 : 500,
+                      background: isActive ? '#9C7B43' : (isDark ? '#262320' : '#EAE5DC'),
+                      color: isActive ? '#FFFFFF' : (isDark ? '#EAE6DF' : '#2C2621'),
+                    }}
+                  >
+                    {t.label} ({t.language})
+                  </button>
+                )
+              })}
             </div>
           </div>
         </div>

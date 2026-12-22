@@ -109,7 +109,7 @@ const COLOR_LABEL = Object.fromEntries(
 )
 
 async function loadBibleJson(): Promise<Record<string, any>> {
-  const mod = await import('@/data/biblia-catolica.json')
+  const mod = await fetch('/data/biblia-catolica.json').then(r => r.json())
   return (mod as any).default || mod
 }
 

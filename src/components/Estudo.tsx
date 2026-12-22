@@ -57,12 +57,6 @@ export default function Estudo() {
     return !isNaN(saved) && saved >= FONT_MIN && saved <= FONT_MAX ? saved : FONT_DEFAULT
   })
 
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(FONT_SIZE_KEY, String(fontSizePx))
-    }
-  }, [fontSizePx])
-
   /* ============ FILTRO E BUSCA DOS DOCUMENTOS PAPAIS ============ */
   const filteredDocs = useMemo(() => {
     const q = docSearchQuery.trim().toLowerCase()
@@ -127,6 +121,12 @@ export default function Estudo() {
     cursor: 'pointer',
     marginTop: '6px',
   }
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(FONT_SIZE_KEY, String(fontSizePx))
+    }
+  }, [fontSizePx])
 
   return (
     <div

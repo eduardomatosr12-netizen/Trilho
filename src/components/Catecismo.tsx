@@ -74,33 +74,14 @@ export default function Catecismo() {
   const [parteDropdownOpen, setParteDropdownOpen] = useState(false)
   const [chapterDropdownOpen, setChapterDropdownOpen] = useState(false)
   const [chapterQuery, setChapterQuery] = useState('')
-
-  const { fontSizePx, lineHeight, lineSpacing, fontSize } = useReadingSettings()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  const { fontSizePx, lineHeight, lineSpacing, fontSize } = useReadingSettings()
   const parteDropdownRef = useRef<HTMLDivElement>(null)
   const chapterDropdownRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    let mounted = true
-    import('../data/catecismo-completo.json')
-      .then((mod) => {
-        if (!mounted) return
-        const normalized = normalizeCatecismo(mod?.default ?? mod)
-        setCatecismo(normalized)
-        const firstWithChapters = normalized.partes.findIndex((p) => Array.isArray(p.capitulos) && p.capitulos.length > 0)
-        setActiveParteIndex(firstWithChapters >= 0 ? firstWithChapters : 0)
-        setActiveChapterIndex(0)
-        setLoading(false)
-      })
-      .catch((err) => {
-        if (!mounted) return
-        setError('Erro ao carregar o Catecismo: ' + (err?.message || String(err)))
-        setLoading(false)
-      })
-    return () => { mounted = false }
-  }, [])
+  const partes: ParteCatecismoCIC[] = Array.isArray(catecismo.partes) ? catecismo.partes : []
 
   const isDarkMode = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
   const cardBg = isDarkMode ? CARD_BG_DARK : CARD_BG_LIGHT
@@ -118,7 +99,7 @@ export default function Catecismo() {
     fontSize: '0.9rem',
     fontWeight: '700',
     cursor: 'pointer',
-    transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s',
+    transition: 'background-color 0.3s, color 0.3s, border-color: 0.3s, box-shadow: 0.3s',
   }
 
   const handleParteChange = useCallback((newParteIndex: number) => {
@@ -158,8 +139,6 @@ export default function Catecismo() {
       setSearchQuery('')
     }
   }, [activeParteIndex, partes.length])
-
-  const partes = Array.isArray(catecismo.partes) ? catecismo.partes : []
 
   const findParagrafoByNumber = (numero: number) => {
     for (let pi = 0; pi < partes.length; pi++) {
@@ -206,12 +185,13 @@ export default function Catecismo() {
     const found = findParagrafoByNumber(asNumber)
     if (!found) return null
     const parte = partes[found.parteIndex]
-    const capitulo = Array.isArray(parte?.capitulos) ? parte.capitulos[found.chapterIndex] : undefined
+    const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
+    const capitulo = capitulos[found.chapterIndex]
     return parte && capitulo ? { ...found, parte, capitulo } : null
   }, [searchQuery, partes])
 
   const handleCopyParagraph = useCallback((paragrafo: ParagrafoCatecismoCIC) => {
-    const reference = `Catecismo da Igreja Católica, § ${paragrafo.numero}`
+    const reference = `Catecismo da Igreja Cat?lica, ? ${paragrafo.numero}`
     const content = `${reference}\n\n${paragrafo.texto}`
     navigator.clipboard.writeText(content).catch(() => {})
   }, [])
@@ -224,11 +204,6 @@ export default function Catecismo() {
       setChapterDropdownOpen(false)
     }
   }
-
-  useEffect(() => {
-    document.addEventListener('mousedown', handleMouseDown)
-    return () => document.removeEventListener('mousedown', handleMouseDown)
-  }, [])
 
   const handleScrollToSelectedParagraph = () => {
     if (selectedParagrafo === null) return
@@ -244,6 +219,55 @@ export default function Catecismo() {
       }
     }
   }
+
+  const allChapters = useMemo<FlatChapter[]>(() => {
+    const list: FlatChapter[] = []
+    partes.forEach((parte, pi) => {
+      const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
+      capitulos.forEach((cap, ci) => {
+        list.push({ parteIndex: pi, chapterIndex: ci, chapter: cap })
+      })
+    })
+    return list
+  }, [partes])
+
+  const currentFlatIndex = useMemo(() => {
+    const idx = allChapters.findIndex(c => c.parteIndex === activeParteIndex && c.chapterIndex === activeChapterIndex)
+    return idx >= 0 ? idx : 0
+  }, [allChapters, activeParteIndex, activeChapterIndex])
+
+  const flatChaptersOfParte = useMemo(() => allChapters.filter(c => c.parteIndex === activeParteIndex), [allChapters, activeParteIndex])
+
+  const currentFlatChapter = allChapters[currentFlatIndex]
+  const safeParteIndex = partes[activeParteIndex] ? activeParteIndex : 0
+  const currentParte: ParteCatecismoCIC | undefined = partes[safeParteIndex]
+  const currentCapitulos = Array.isArray(currentParte?.capitulos) ? currentParte.capitulos : []
+  const currentChapter: CapituloCatecismoCIC | undefined = currentCapitulos[activeChapterIndex] || currentCapitulos[0]
+
+  useEffect(() => {
+    let mounted = true
+    import('../data/catecismo-completo.json')
+      .then((mod) => {
+        if (!mounted) return
+        const normalized = normalizeCatecismo(mod?.default ?? mod)
+        setCatecismo(normalized)
+        const firstWithChapters = normalized.partes.findIndex((p) => Array.isArray(p.capitulos) && p.capitulos.length > 0)
+        setActiveParteIndex(firstWithChapters >= 0 ? firstWithChapters : 0)
+        setActiveChapterIndex(0)
+        setLoading(false)
+      })
+      .catch((err) => {
+        if (!mounted) return
+        setError('Erro ao carregar o Catecismo: ' + (err?.message || String(err)))
+        setLoading(false)
+      })
+    return () => { mounted = false }
+  }, [])
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleMouseDown)
+    return () => document.removeEventListener('mousedown', handleMouseDown)
+  }, [])
 
   useEffect(() => {
     handleScrollToSelectedParagraph()
@@ -276,30 +300,6 @@ export default function Catecismo() {
       </div>
     )
   }
-
-  const allChapters = useMemo<FlatChapter[]>(() => {
-    const list: FlatChapter[] = []
-    partes.forEach((parte, pi) => {
-      const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
-      capitulos.forEach((cap, ci) => {
-        list.push({ parteIndex: pi, chapterIndex: ci, chapter: cap })
-      })
-    })
-    return list
-  }, [partes])
-
-  const currentFlatIndex = useMemo(() => {
-    const idx = allChapters.findIndex(c => c.parteIndex === activeParteIndex && c.chapterIndex === activeChapterIndex)
-    return idx >= 0 ? idx : 0
-  }, [allChapters, activeParteIndex, activeChapterIndex])
-
-  const currentFlatChapter = allChapters[currentFlatIndex]
-  const safeParteIndex = partes[activeParteIndex] ? activeParteIndex : 0
-  const currentParte: ParteCatecismoCIC | undefined = partes[safeParteIndex]
-  const currentCapitulos = Array.isArray(currentParte?.capitulos) ? currentParte.capitulos : []
-  const currentChapter: CapituloCatecismoCIC | undefined = currentCapitulos[activeChapterIndex] || currentCapitulos[0]
-
-  const flatChaptersOfParte = useMemo(() => allChapters.filter(c => c.parteIndex === activeParteIndex), [allChapters, activeParteIndex])
 
   return (
     <div className={`min-h-screen py-8 px-4 bg-${isDarkMode ? 'dark' : 'light'} card-bg-light rounded-lg shadow-lg`}>

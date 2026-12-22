@@ -118,28 +118,6 @@ export default function Catecismo() {
     setSearchQuery('')
   }, [])
 
-  const handlePrevChapter = useCallback(() => {
-    if (activeParteIndex > 0) {
-      setActiveParteIndex((i) => i - 1)
-      setActiveChapterIndex(0)
-      setSelectedParagrafo(null)
-      setParteDropdownOpen(false)
-      setChapterDropdownOpen(false)
-      setSearchQuery('')
-    }
-  }, [activeParteIndex])
-
-  const handleNextChapter = useCallback(() => {
-    if (activeParteIndex < partes.length - 1) {
-      setActiveParteIndex((i) => i + 1)
-      setActiveChapterIndex(0)
-      setSelectedParagrafo(null)
-      setParteDropdownOpen(false)
-      setChapterDropdownOpen(false)
-      setSearchQuery('')
-    }
-  }, [activeParteIndex, partes.length])
-
   const findParagrafoByNumber = (numero: number) => {
     for (let pi = 0; pi < partes.length; pi++) {
       const parte = partes[pi]
@@ -207,13 +185,9 @@ export default function Catecismo() {
 
   const handleScrollToSelectedParagraph = () => {
     if (selectedParagrafo === null) return
-    const parte = partes[selectedParagrafo.parteIndex]
-    const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
-    const capitulo = capitulos[selectedParagrafo.chapterIndex]
-    const paragrafos = Array.isArray(capitulo?.paragrafos) ? capitulo.paragrafos : []
-    const paragrafo = paragrafos.find(p => p.numero === selectedParagrafo.numero)
-    if (paragrafo) {
-      const element = document.getElementById(`paragraph-${paragrafo.numero}`)
+    const found = findParagrafoByNumber(selectedParagrafo.numero)
+    if (found) {
+      const element = document.getElementById(`paragraph-${found.paragrafo.numero}`)
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'center' })
       }
@@ -236,13 +210,33 @@ export default function Catecismo() {
     return idx >= 0 ? idx : 0
   }, [allChapters, activeParteIndex, activeChapterIndex])
 
-  const flatChaptersOfParte = useMemo(() => allChapters.filter(c => c.parteIndex === activeParteIndex), [allChapters, activeParteIndex])
-
-  const currentFlatChapter = allChapters[currentFlatIndex]
   const safeParteIndex = partes[activeParteIndex] ? activeParteIndex : 0
   const currentParte: ParteCatecismoCIC | undefined = partes[safeParteIndex]
   const currentCapitulos = Array.isArray(currentParte?.capitulos) ? currentParte.capitulos : []
   const currentChapter: CapituloCatecismoCIC | undefined = currentCapitulos[activeChapterIndex] || currentCapitulos[0]
+  const currentParagrafos: ParagrafoCatecismoCIC[] = Array.isArray(currentChapter?.paragrafos) ? currentChapter.paragrafos : []
+
+  const handlePrevChapter = useCallback(() => {
+    const prev = allChapters[currentFlatIndex - 1]
+    if (!prev) return
+    setActiveParteIndex(prev.parteIndex)
+    setActiveChapterIndex(prev.chapterIndex)
+    setSelectedParagrafo(null)
+    setParteDropdownOpen(false)
+    setChapterDropdownOpen(false)
+    setSearchQuery('')
+  }, [allChapters, currentFlatIndex])
+
+  const handleNextChapter = useCallback(() => {
+    const next = allChapters[currentFlatIndex + 1]
+    if (!next) return
+    setActiveParteIndex(next.parteIndex)
+    setActiveChapterIndex(next.chapterIndex)
+    setSelectedParagrafo(null)
+    setParteDropdownOpen(false)
+    setChapterDropdownOpen(false)
+    setSearchQuery('')
+  }, [allChapters, currentFlatIndex])
 
   useEffect(() => {
     let mounted = true
@@ -445,10 +439,10 @@ export default function Catecismo() {
               </option>
             ))}
           </select>
-          <button type="button" onClick={handlePrevChapter} disabled={activeParteIndex <= 0} style={{ ...navButtonStyle, opacity: activeParteIndex <= 0 ? 0.45 : 1, cursor: activeParteIndex <= 0 ? 'not-allowed' : 'pointer' }}>
+          <button type="button" onClick={handlePrevChapter} disabled={currentFlatIndex <= 0} style={{ ...navButtonStyle, opacity: currentFlatIndex <= 0 ? 0.45 : 1, cursor: currentFlatIndex <= 0 ? 'not-allowed' : 'pointer' }}>
             ← Anterior
           </button>
-          <button type="button" onClick={handleNextChapter} disabled={activeParteIndex >= partes.length - 1} style={{ ...navButtonStyle, opacity: activeParteIndex >= partes.length - 1 ? 0.45 : 1, cursor: activeParteIndex >= partes.length - 1 ? 'not-allowed' : 'pointer' }}>
+          <button type="button" onClick={handleNextChapter} disabled={currentFlatIndex >= allChapters.length - 1} style={{ ...navButtonStyle, opacity: currentFlatIndex >= allChapters.length - 1 ? 0.45 : 1, cursor: currentFlatIndex >= allChapters.length - 1 ? 'not-allowed' : 'pointer' }}>
             Próximo →
           </button>
         </div>
@@ -491,27 +485,21 @@ export default function Catecismo() {
           </div>
         )}
 
-        {!searchQuery.trim() && flatChaptersOfParte.map((flatChapter, flatIndex) => {
-          const parte = partes[flatChapter.parteIndex]
-          const capitulos = Array.isArray(parte?.capitulos) ? parte.capitulos : []
-          const capitulo = capitulos[flatChapter.chapterIndex]
-          const paragrafos = Array.isArray(capitulo?.paragrafos) ? capitulo.paragrafos : []
-          return (
-            <section key={`${flatChapter.parteIndex}-${flatChapter.chapterIndex}-${flatIndex}`} style={{ marginBottom: '28px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingBottom: '12px', marginBottom: '16px', borderBottom: `1px solid ${borderColor}` }}>
-                <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: 0 }}>
-                  {capitulo?.titulo || capitulo?.nome || `Capítulo ${flatChapter.chapterIndex + 1}`}
-                </h3>
-                <span style={{ fontSize: '12px', fontWeight: 600, color: textSecondary }}>
-                  {parte?.titulo || `Parte ${flatChapter.parteIndex + 1}`}
-                </span>
-              </div>
-              <div style={readingCardStyle}>
-                {paragrafos.map((paragrafo, parIndex) => renderParagrafo(paragrafo, `${flatChapter.parteIndex}-${flatChapter.chapterIndex}-${parIndex}`))}
-              </div>
-            </section>
-          )
-        })}
+        {!searchQuery.trim() && (
+          <section style={{ marginBottom: '28px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', paddingBottom: '12px', marginBottom: '16px', borderBottom: `1px solid ${borderColor}` }}>
+              <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: 0 }}>
+                {currentChapter?.titulo || currentChapter?.nome || `Capítulo ${activeChapterIndex + 1}`}
+              </h3>
+              <span style={{ fontSize: '12px', fontWeight: 600, color: textSecondary }}>
+                {currentParte?.titulo || `Parte ${safeParteIndex + 1}`}
+              </span>
+            </div>
+            <div style={readingCardStyle}>
+              {currentParagrafos.map((paragrafo, parIndex) => renderParagrafo(paragrafo, `${safeParteIndex}-${activeChapterIndex}-${parIndex}`))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   )

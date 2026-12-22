@@ -125,6 +125,9 @@ function convertVulgata() {
 
   const books = {}
 
+  // Use a Set to track and deduplicate verses
+  const seenVerses = new Set()
+
   lines.forEach(line => {
     const parts = line.split('\t')
     if (parts.length < 6) return
@@ -143,6 +146,11 @@ function convertVulgata() {
       console.warn(`Livro não encontrado no mapeamento: ${bookName} (${bookAbbr})`)
       return
     }
+
+    // Create a unique key for each verse (book-chapter-verse-texthash)
+    const verseKey = `${bookId}_${chapter}_${actualVerse}_${text.substring(0, 50)}`
+    if (seenVerses.has(verseKey)) return  // Skip duplicate
+    seenVerses.add(verseKey)
 
     if (!books[bookId]) {
       books[bookId] = {
@@ -177,10 +185,12 @@ function convertVulgata() {
   fs.writeFileSync(outputPath, JSON.stringify(books, null, 2), 'utf-8')
   console.log(`Convertido: ${outputPath}`)
   console.log(`Livros: ${Object.keys(books).length}`)
+  console.log(`Versos únicos processados: ${seenVerses.size}`)
 
   // Verify
   if (books.genesis && books.genesis.chapters_data['1']) {
     console.log(`Gênesis 1:1: ${books.genesis.chapters_data['1'][0].text}`)
+    console.log(`Gênesis 1 total verses: ${books.genesis.chapters_data['1'].length}`)
   }
 }
 

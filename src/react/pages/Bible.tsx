@@ -119,13 +119,13 @@ type ChapterData = {
 const CACHE_PREFIX = 'trilho_bible_'
 const BIBLE_VERSE_NUMBERS_KEY = 'trilho_bible_verse_numbers'
 
-function cacheKey(bookId: string, chapter: number): string {
-  return `${CACHE_PREFIX}${bookId}_${chapter}`
+function cacheKey(bookId: string, chapter: number, translationKey: BibleTranslationKey): string {
+  return `${CACHE_PREFIX}${bookId}_${chapter}_${translationKey}`
 }
 
-function getCachedChapter(bookId: string, chapter: number): ChapterData | null {
+function getCachedChapter(bookId: string, chapter: number, translationKey: BibleTranslationKey): ChapterData | null {
   try {
-    const raw = localStorage.getItem(cacheKey(bookId, chapter))
+    const raw = localStorage.getItem(cacheKey(bookId, chapter, translationKey))
     if (!raw) return null
     const parsed = JSON.parse(raw)
     if (parsed && parsed.book_id && parsed.chapter && Array.isArray(parsed.verses)) {
@@ -137,9 +137,9 @@ function getCachedChapter(bookId: string, chapter: number): ChapterData | null {
   }
 }
 
-function setCachedChapter(bookId: string, chapter: number, data: ChapterData): void {
+function setCachedChapter(bookId: string, chapter: number, translationKey: BibleTranslationKey, data: ChapterData): void {
   try {
-    localStorage.setItem(cacheKey(bookId, chapter), JSON.stringify(data))
+    localStorage.setItem(cacheKey(bookId, chapter, translationKey), JSON.stringify(data))
   } catch {
     // ignore storage errors
   }
@@ -337,7 +337,7 @@ export default function Bible() {
       setSelectedVerse(null)
       setShowPalette(false)
 
-      const cached = getCachedChapter(b.id, ch)
+      const cached = getCachedChapter(b.id, ch, translation)
       if (cached) {
         setChapterData(cached)
         setLoading(false)
@@ -351,7 +351,7 @@ export default function Bible() {
         const data = await getChapterFromJson(b.id, ch, filename)
         if (data && data.verses.length > 0) {
           setChapterData(data)
-          setCachedChapter(b.id, ch, data)
+          setCachedChapter(b.id, ch, translation, data)
           await loadHighlights(b, ch)
         } else {
           throw new Error('Capítulo não encontrado no JSON local')
@@ -377,7 +377,7 @@ export default function Bible() {
 
   useEffect(() => {
     loadChapter(book, chapter)
-  }, [book, chapter, loadChapter])
+  }, [book, chapter, translation, loadChapter])
 
   // Persistir tradução
   useEffect(() => {

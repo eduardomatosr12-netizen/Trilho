@@ -1,11 +1,43 @@
 // Script para converter a Vulgata da TSV para o formato JSON do projeto
-const fs = require('fs');
-const path = require('path');
+const fs = require('fs')
+const path = require('path')
 
-const DATA_DIR = path.join(process.cwd(), 'src', 'data');
+const DATA_DIR = path.join(process.cwd(), 'src', 'data')
 
+const BOOK_NAMES_PT = {
+  genesis: 'Gênesis', exodo: 'Êxodo', levitico: 'Levítico', numeros: 'Números',
+  deuteronomio: 'Deuteronômio', josue: 'Josué', juizes: 'Juízes', rute: 'Rute',
+  '1-samuel': '1 Samuel', '2-samuel': '2 Samuel',
+  '1-reis': '1 Reis', '2-reis': '2 Reis',
+  '1-cronicas': '1 Crônicas', '2-cronicas': '2 Crônicas',
+  esdras: 'Esdras', neemias: 'Neemias', tobias: 'Tobias', judite: 'Judite',
+  ester: 'Ester', '1-macabeus': '1 Macabeus', '2-macabeus': '2 Macabeus',
+  jo: 'Jó', salmos: 'Salmos', proverbios: 'Provérbios', eclesiastes: 'Eclesiastes',
+  cantares: 'Cantares', sabedoria: 'Sabedoria', eclesiastico: 'Eclesiástico',
+  isaias: 'Isaías', jeremias: 'Jeremias', lamentacoes: 'Lamentações',
+  baruc: 'Baruc', ezequiel: 'Ezequiel', daniel: 'Daniel', oseias: 'Oseias',
+  joel: 'Joel', amos: 'Amós', obadias: 'Obadias', jonas: 'Jonas',
+  miqueias: 'Miqueias', naum: 'Naum', habacuque: 'Habacuque',
+  sofonias: 'Sofonias', ageu: 'Ageu', zacarias: 'Zacarias', malaquias: 'Malaquias',
+  mateus: 'Mateus', marcos: 'Marcos', lucas: 'Lucas', joao: 'João',
+  atos: 'Atos dos Apóstolos', romanos: 'Romanos',
+  '1-corintios': '1 Coríntios', '2-corintios': '2 Coríntios',
+  galatas: 'Gálatas', efesios: 'Efésios', filipenses: 'Filipenses',
+  colossenses: 'Colossenses',
+  '1-tessalonicenses': '1 Tessalonicenses', '2-tessalonicenses': '2 Tessalonicenses',
+  '1-timo': '1 Timóteo', '2-timo': '2 Timóteo', tito: 'Tito', filemon: 'Filemom',
+  hebreus: 'Hebreus', tiago: 'Tiago', '1-pedro': '1 Pedro', '2-pedro': '2 Pedro',
+  '1-joao': '1 João', '2-joao': '2 João', '3-joao': '3 João',
+  judas: 'Judas', apocalipse: 'Apocalipse',
+}
+
+const NEW_TESTAMENT_IDS = new Set([
+  'mateus','marcos','lucas','joao','atos','romanos','1-corintios','2-corintios','galatas','efesios','filipenses','colossenses','1-tessalonicenses','2-tessalonicenses','1-timo','2-timo','tito','filemon','hebreus','tiago','1-pedro','2-pedro','1-joao','2-joao','3-joao','judas','apocalipse'
+])
+
+// Book name mappings from TSV (English/Latin) to our IDs
 const BOOK_MAPPING = {
-  // AT - nomes em latim/inglês
+  // AT
   'Genesis': 'genesis', 'Gn': 'genesis', 'Gensis': 'genesis',
   'Exodus': 'exodo', 'Ex': 'exodo',
   'Leviticus': 'levitico', 'Lv': 'levitico',
@@ -19,12 +51,14 @@ const BOOK_MAPPING = {
   '1 Kings': '1-reis', '2 Kings': '2-reis',
   '1 Chronicles': '1-cronicas', '1 Par': '1-cronicas', '1Par': '1-cronicas',
   '2 Chronicles': '2-cronicas', '2 Par': '2-cronicas', '2Par': '2-cronicas',
+  'Regum III': '1-reis', '3Rg': '1-reis',
+  'Regum IV': '2-reis', '4Rg': '2-reis',
   '1 Esdras': 'esdras', '2 Esdras': 'esdras', 'Esdrae': 'esdras', 'Esr': 'esdras',
   'Nehemiah': 'neemias', 'Nehemiae': 'neemias', 'Neh': 'neemias',
   'Tobit': 'tobias', 'Tobiae': 'tobias', 'Tob': 'tobias',
   'Judith': 'judite', 'Jdt': 'judite',
   'Esther': 'ester', 'Est': 'ester',
-  '1 Maccabees': '1-macabeus', '2 Maccabees': '2-macabeus',
+  '1 Maccabees': '1-macabeus', '2 MacCabees': '2-macabeus',
   'Machabaeorum I': '1-macabeus', '1Mcc': '1-macabeus',
   'Machabaeorum II': '2-macabeus', '2Mcc': '2-macabeus',
   'Job': 'jo',
@@ -33,6 +67,7 @@ const BOOK_MAPPING = {
   'Ecclesiastes': 'eclesiastes', 'Eccl': 'eclesiastes',
   'Song of Songs': 'cantares', 'Cant': 'cantares', 'Canticum Canticorum': 'cantares', 'Ct': 'cantares',
   'Wisdom': 'sabedoria', 'Sap': 'sabedoria', 'Sapientia': 'sabedoria', 'Sapientia Salomonis': 'sabedoria',
+  'Ecclesiasticus': 'eclesiastico', 'Sir': 'eclesiastico',
   'Isaiah': 'isaias', 'Isa': 'isaias', 'Isaias': 'isaias',
   'Jeremiah': 'jeremias', 'Jer': 'jeremias', 'Jeremias': 'jeremias',
   'Lamentations': 'lamentacoes', 'Lam': 'lamentacoes', 'Lamentationes': 'lamentacoes',
@@ -54,7 +89,7 @@ const BOOK_MAPPING = {
 
   // NT - nomes em inglês e latim
   'Matthew': 'mateus', 'Matt': 'mateus', 'Mt': 'mateus', 'Matthaeus': 'mateus',
-  'Mark': 'marcos', 'Mk': 'marcos', 'Marcus': 'marcos', 'Mc': 'marcos',
+  'Mark': 'marcos', 'Mk': 'marcos', 'Marcus': 'marcos', 'MC': 'marcos',
   'Luke': 'lucas', 'Lk': 'lucas', 'Lucas': 'lucas', 'Lc': 'lucas',
   'John': 'joao', 'Jn': 'joao', 'Jo': 'joao',
   'Joannes': 'joao', 'Joannis I': '1-joao', '1Jo': '1-joao', 'Joannis II': '2-joao', '2Jo': '2-joao', 'Joannis III': '3-joao', '3Jo': '3-joao',
@@ -78,118 +113,75 @@ const BOOK_MAPPING = {
   'Petri I': '1-pedro', '1Ptr': '1-pedro', 'Petri II': '2-pedro', '2Ptr': '2-pedro',
   'Jude': 'judas', 'Judae': 'judas',
   'Revelation': 'apocalipse', 'Apocalypse': 'apocalipse', 'Apc': 'apocalipse', 'Apocalypsis': 'apocalipse',
-};
+}
 
 function convertVulgata() {
-  const tsvPath = path.join(DATA_DIR, 'vul.tsv');
-  const outputPath = path.join(DATA_DIR, 'biblia-vulgata-latim.json');
-  const templatePath = path.join(DATA_DIR, 'biblia-douay-rheims.json');
+  const tsvPath = path.join(DATA_DIR, 'vul.tsv')
+  const outputPath = path.join(DATA_DIR, 'biblia-vulgata-latim.json')
 
-  // Carregar template do Douay-Rheims para preservar estrutura de capítulos
-  let template;
-  try {
-    template = JSON.parse(fs.readFileSync(templatePath, 'utf-8'));
-  } catch (e) {
-    console.error('Template biblia-douay-rheims.json não encontrado ou inválido');
-    return;
-  }
+  console.log('Reading Vulgata TSV...')
+  const tsvContent = fs.readFileSync(tsvPath, 'utf-8')
+  const lines = tsvContent.trim().split('\n')
 
-  const tsvContent = fs.readFileSync(tsvPath, 'utf-8');
-  const lines = tsvContent.trim().split('\n');
-
-  const books = {};
-
-  // Inicializar estrutura baseada no template
-  Object.keys(template).forEach(bookId => {
-    books[bookId] = {
-      id: bookId,
-      name: template[bookId].name,
-      testament: template[bookId].testament,
-      chapters: template[bookId].chapters,
-      chapters_data: {}
-    };
-    // Inicializar chapters_data com estrutura vazia
-    Object.keys(template[bookId].chapters_data).forEach(ch => {
-      books[bookId].chapters_data[ch] = [];
-    });
-  });
-
-  // Contadores para numerar versículos
-  let lastVerseMarker = 0;
+  const books = {}
 
   lines.forEach(line => {
-    const parts = line.split('\t');
-    if (parts.length < 6) return;
+    const parts = line.split('\t')
+    if (parts.length < 6) return
 
-    const bookName = parts[0].trim();
-    const bookAbbr = parts[1] ? parts[1].trim() : '';
-    const chapterFromTsv = parseInt(parts[2], 10);
-    const verseMarker = parseInt(parts[3], 10);  // Marcador que muda a cada novo versículo
-    const text = parts[5] ? parts[5].trim() : '';
+    const bookName = parts[0].trim()
+    const bookAbbr = parts[1] ? parts[1].trim() : ''
+    const chapter = parseInt(parts[3], 10)  // Column 4 is the actual chapter number
+    const verseMarker = parseInt(parts[2], 10)  // Column 3 is a sequence counter
+    const actualVerse = parseInt(parts[4], 10) // Actual verse number
+    const text = parts.slice(5).join('\t').trim()
 
-    if (!text) return;
+    if (!chapter || !actualVerse || !text) return
 
-    const bookId = BOOK_MAPPING[bookName] || BOOK_MAPPING[bookAbbr];
-
-    if (!bookId || !books[bookId]) {
-      return;
+    const bookId = BOOK_MAPPING[bookName] || BOOK_MAPPING[bookAbbr]
+    if (!bookId) {
+      console.warn(`Livro não encontrado no mapeamento: ${bookName} (${bookAbbr})`)
+      return
     }
 
-    // Encontrar o capítulo correto baseado no position no livro
-    // Usar o template para saber qual capítulo este versículo pertence
-    const bookTemplate = template[bookId];
-    if (!bookTemplate) return;
-
-    // Contar versículos acumulados até este ponto para determinar o capítulo
-    const totalVersesSoFar = Object.values(books[bookId].chapters_data)
-      .reduce((sum, verses) => sum + verses.length, 0);
-
-    // Encontrar o capítulo correto baseado na posição
-    let currentChapter = 1;
-    let verseCount = 0;
-    for (const ch of Object.keys(bookTemplate.chapters_data)) {
-      verseCount += bookTemplate.chapters_data[ch].length;
-      if (totalVersesSoFar < verseCount) {
-        currentChapter = parseInt(ch, 10);
-        break;
+    if (!books[bookId]) {
+      books[bookId] = {
+        id: bookId,
+        name: BOOK_NAMES_PT[bookId] || bookId,
+        testament: NEW_TESTAMENT_IDS.has(bookId) ? 'NT' : 'AT',
+        chapters: 0,
+        chapters_data: {}
       }
     }
 
-    // Incrementar contador quando o marcador de versículo muda
-    if (verseMarker !== lastVerseMarker) {
-      lastVerseMarker = verseMarker;
+    if (!books[bookId].chapters_data[chapter]) {
+      books[bookId].chapters_data[chapter] = []
     }
 
-    // Calcular número do versículo dentro do capítulo
-    const chapterStartVerses = Object.keys(bookTemplate.chapters_data)
-      .filter(ch => parseInt(ch, 10) < currentChapter)
-      .reduce((sum, ch) => sum + bookTemplate.chapters_data[ch].length, 0);
-
-    const verseInChapter = totalVersesSoFar - chapterStartVerses + 1;
-
-    if (!books[bookId].chapters_data[currentChapter]) {
-      books[bookId].chapters_data[currentChapter] = [];
-    }
-
-    books[bookId].chapters_data[currentChapter].push({
-      verse: verseInChapter,
+    books[bookId].chapters_data[chapter].push({
+      verse: actualVerse,
       text: text
-    });
-  });
+    })
+  })
 
-  // Recalcular número de capítulos baseado nos dados reais
+  // Sort verses and count chapters
   Object.keys(books).forEach(bookId => {
-    const chapterKeys = Object.keys(books[bookId].chapters_data).map(k => parseInt(k, 10));
-    books[bookId].chapters = Math.max(...chapterKeys);
+    const book = books[bookId]
+    Object.keys(book.chapters_data).forEach(ch => {
+      book.chapters_data[ch].sort((a, b) => a.verse - b.verse)
+    })
+    const chapterKeys = Object.keys(book.chapters_data).map(k => parseInt(k, 10))
+    book.chapters = Math.max(...chapterKeys)
+  })
 
-    // Ordenar versículos por número
-    Object.keys(books[bookId].chapters_data).forEach(ch => {
-      books[bookId].chapters_data[ch].sort((a, b) => a.verse - b.verse);
-    });
-  });
+  fs.writeFileSync(outputPath, JSON.stringify(books, null, 2), 'utf-8')
+  console.log(`Convertido: ${outputPath}`)
+  console.log(`Livros: ${Object.keys(books).length}`)
 
-  fs.writeFileSync(outputPath, JSON.stringify(books, null, 2), 'utf-8');
-  console.log(`Convertido com sucesso para: ${outputPath}`);
+  // Verify
+  if (books.genesis && books.genesis.chapters_data['1']) {
+    console.log(`Gênesis 1:1: ${books.genesis.chapters_data['1'][0].text}`)
+  }
 }
 
-convertVulgata();
+convertVulgata()

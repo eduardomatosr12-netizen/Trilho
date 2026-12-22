@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react'
+import React, { useState, useMemo, useCallback, useEffect } from 'react'
 import { CATECISMO_PARTES, type ParteCatecismo, type CapituloCatecismo, type ParagrafoCatecismo } from '@/data/catecismo'
 import { DOCUMENTOS_PAPAIS, type DocumentoPapal, type SecaoDocumento, type TipoDocumentoPapal } from '@/data/documentos-papais'
 
@@ -15,6 +15,12 @@ const TEXT_SECONDARY_LIGHT = '#7A7067'
 const TEXT_SECONDARY_DARK = '#8E877E'
 const BORDER_LIGHT = '#E7E2DA'
 const BORDER_DARK = '#2A2824'
+
+const FONT_SIZE_KEY = 'estudo_font_size'
+const FONT_MIN = 14
+const FONT_MAX = 24
+const FONT_STEP = 2
+const FONT_DEFAULT = 18
 
 const TIPOS_FILTRO: Array<'Todos' | TipoDocumentoPapal> = [
   'Todos',
@@ -37,6 +43,19 @@ export default function Estudo() {
   const [docSearchQuery, setDocSearchQuery] = useState('')
   const [docTypeFilter, setDocTypeFilter] = useState<'Todos' | TipoDocumentoPapal>('Todos')
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null)
+
+  /* ============ TAMANHO DA FONTE (A- / A+) ============ */
+  const [fontSizePx, setFontSizePx] = useState<number>(() => {
+    if (typeof window === 'undefined') return FONT_DEFAULT
+    const saved = parseInt(window.localStorage.getItem(FONT_SIZE_KEY) || '', 10)
+    return !isNaN(saved) && saved >= FONT_MIN && saved <= FONT_MAX ? saved : FONT_DEFAULT
+  })
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(FONT_SIZE_KEY, String(fontSizePx))
+    }
+  }, [fontSizePx])
 
   const activeParte = CATECISMO_PARTES.find((p) => p.id === activeParteId) || CATECISMO_PARTES[0]
 
@@ -118,8 +137,11 @@ export default function Estudo() {
   const textSecondary = isDarkMode ? TEXT_SECONDARY_DARK : TEXT_SECONDARY_LIGHT
   const borderColor = isDarkMode ? BORDER_DARK : BORDER_LIGHT
 
-  const fontSizePx = 18
   const lineHeight = 1.85
+
+  const fontLabel = fontSizePx <= 16 ? 'Pequena' : fontSizePx <= 20 ? 'Normal' : 'Grande'
+  const canDecrease = fontSizePx > FONT_MIN
+  const canIncrease = fontSizePx < FONT_MAX
 
   const pillBaseStyle: React.CSSProperties = {
     display: 'flex',
@@ -208,7 +230,9 @@ export default function Estudo() {
       >
         <button
           type="button"
-          onClick={() => {}}
+          onClick={() => setFontSizePx((s) => Math.max(FONT_MIN, s - FONT_STEP))}
+          disabled={!canDecrease}
+          aria-label="Diminuir tamanho da fonte"
           style={{
             width: '2.25rem',
             height: '2.25rem',
@@ -224,8 +248,9 @@ export default function Estudo() {
             fontFamily: 'inherit',
             fontSize: '1rem',
             fontWeight: '700',
-            cursor: 'pointer',
-            transition: 'background-color 0.3s, color 0.3s, border-color 0.3s',
+            cursor: canDecrease ? 'pointer' : 'not-allowed',
+            opacity: canDecrease ? 1 : 0.4,
+            transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s',
           }}
         >
           A-
@@ -235,16 +260,18 @@ export default function Estudo() {
             fontSize: '0.85rem',
             fontWeight: '700',
             color: textSecondary,
-            minWidth: '48px',
+            minWidth: '64px',
             textAlign: 'center',
             whiteSpace: 'nowrap',
           }}
         >
-          Normal
+          {fontLabel}
         </span>
         <button
           type="button"
-          onClick={() => {}}
+          onClick={() => setFontSizePx((s) => Math.min(FONT_MAX, s + FONT_STEP))}
+          disabled={!canIncrease}
+          aria-label="Aumentar tamanho da fonte"
           style={{
             width: '2.25rem',
             height: '2.25rem',
@@ -260,8 +287,9 @@ export default function Estudo() {
             fontFamily: 'inherit',
             fontSize: '1rem',
             fontWeight: '700',
-            cursor: 'pointer',
-            transition: 'background-color 0.3s, color 0.3s, border-color 0.3s',
+            cursor: canIncrease ? 'pointer' : 'not-allowed',
+            opacity: canIncrease ? 1 : 0.4,
+            transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s',
           }}
         >
           A+

@@ -188,15 +188,16 @@ function getActiveTranslation(): BibleTranslationKey {
   }
 }
 
-async function loadBibleJson(filename?: string): Promise<Record<string, any>> {
-  const activeTranslation = getActiveTranslation()
-  return BIBLE_DATA[activeTranslation] || BIBLE_DATA['ave-maria']
+function loadBibleJson(filename?: string): Record<string, any> {
+  // Find the translation key for the given filename
+  const transKey = BIBLE_TRANSLATIONS.find(t => t.filename === filename)?.key || getActiveTranslation()
+  return BIBLE_DATA[transKey] || BIBLE_DATA['ave-maria']
 }
 
-async function getChapterFromJson(bookId: string, chapter: number, filename?: string): Promise<ChapterData | null> {
+function getChapterFromJson(bookId: string, chapter: number, filename?: string): ChapterData | null {
   try {
     const file = filename || BIBLE_TRANSLATIONS.find(t => t.key === getActiveTranslation())?.filename || 'biblia-catolica.json'
-    const bible = await loadBibleJson(file)
+    const bible = loadBibleJson(file)
     const bookData = bible[bookId]
     if (!bookData || !bookData.chapters_data) return null
 
@@ -348,7 +349,7 @@ export default function Bible() {
       try {
         const activeTranslation = BIBLE_TRANSLATIONS.find(t => t.key === translation)
         const filename = activeTranslation?.filename || 'biblia-catolica.json'
-        const data = await getChapterFromJson(b.id, ch, filename)
+        const data = getChapterFromJson(b.id, ch, filename)
         if (data && data.verses.length > 0) {
           setChapterData(data)
           setCachedChapter(b.id, ch, translation, data)

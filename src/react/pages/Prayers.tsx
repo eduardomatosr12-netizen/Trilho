@@ -185,19 +185,19 @@ export default function Prayers() {
                   }
                 }}
               >
-                <div className="prayer-head">
+                <div className="prayer-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <h4>{p.titulo}</h4>
+                  <button
+                    className="prayer-toggle"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggle(p.id);
+                    }}
+                    aria-label={isExpanded ? 'Ocultar' : 'Ler oração'}
+                  >
+                    {isExpanded ? '▲' : '▼'}
+                  </button>
                 </div>
-                <button
-                  className="prayer-toggle"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggle(p.id);
-                  }}
-                  aria-label={isExpanded ? 'Ocultar' : 'Ler oração'}
-                >
-                  {isExpanded ? '▲' : '▼'}
-                </button>
                 {isExpanded && (
                   <div className="reading-card" style={{ lineHeight, marginTop: '10px', padding: '24px 26px' }}>
                     <p style={{ fontSize: `${fontSizePx}px`, lineHeight, margin: `0 0 ${lineSpacing === 'compact' ? '0.6rem' : '1.2rem'} 0`, whiteSpace: 'pre-line' }}>{p.texto}</p>

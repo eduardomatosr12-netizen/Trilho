@@ -86,79 +86,329 @@ Amém.`
    ============================================================================ */
 const oracoesEucaristicas: Oracao[] = [
   {
-    id: 'eucaristia-senhor',
-    titulo: 'Eucaristia do Senhor',
-    texto: `Senhor Jesus Cristo,
-Tu que foste para nós oferecido como o sacrifício de holocausto,
-Tu que foste o céu descido sobre a terra,
-Tu que foste o pão que nos sustenta,
-Tu que foste o vinho que nos dá alegria,
-oferece-nos, por meio deste sacramento,
-a tua presença real e divina.
-Que ao receber o teu corpo e sangue,
-não sejamos julgados,
-mas sejamos perdoados,
-santificados,
-e unidos a ti e uns aos outros.
-Amém.`
+    id: 'eucaristica-i',
+    titulo: 'Oração Eucarística I (Cânon Romano)',
+    texto: `**PR:** Senhor, ó Pai todo-poderoso e eterno,
+**AS:** anunciamos a tua glória,
+**PR:** e celebramos a tua misericórdia.
+**AS:** Pedimos-te, ó Pai,
+**PR:** que olhando a Cristo, teu Filho,
+**AS:** unido à sua Paixão e Ressurreição,
+**PR:** oferecemos este sacrifício.
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** Tomai, comei deste, todos vós:
+**PR:** **AS:** disto é o meu Corpo,
+**PR:** que será entregue por vós.
+**AS:** **PR:** **AS:** em memória de mim.
+**PR:** **AS:** **PR:**
+
+**AS:** Da mesma forma, após a ceia,
+**PR:** tomou o cálice,
+**AS:** e deu-lho aos discípulos, dizendo:
+**PR:** **AS:** disto é o Cálice do meu Sangue,
+**PR:** **AS:** do novo e eterno aliança,
+**PR:** **AS:** o meu Sangue, derramado
+**AS:** **PR:** em favor de muitos,
+**AS:** remissão dos pecados.
+**PR:** Amém.`
   },
   {
-    id: 'adore-o-cristo',
-    titulo: 'Adore o Cristo em Cima',
-    texto: `Adore o Cristo em Cima,
-que no céu reina sem porão,
-e na terra nos vem à casa,
-e em nós faz sua morada.
-Adore o Cristo em Cima,
-que ao pé da cruz se curva,
-e na cruz se tira o chão,
-e em nós faz seu lar.
-Adore o Cristo em Cima,
-que é o céu puro,
-que é a colmeia,
-que é o florido,
-que é o cheiro,
-que é a música,
-que é o canto,
-que é a luz,
-que é o calor,
-que é o amor,
-que é a paz,
-que é o perdão.
-Amém.`
+    id: 'eucaristica-ii',
+    titulo: 'Oração Eucarística II',
+    texto: `**PR:** Senhor,
+**AS:** vosso povo te suplica,
+**PR:** e implora a tua misericórdia.
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** Aceitai, ó Pai,
+**PR:** as oferendas de teu povo,
+**AS:** e santifica estes dons
+**PR:** com a tua palavra.
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** E quando comermos este pão
+**PR:** e bebermos este cálice,
+**AS:** proclamamos a tua morte, ó Senhor,
+**PR:** e professamos a tua Ressurreição,
+**AS:** até que venhas.
+**PR:** **AS:** Amém.
+
+**AS:** **PR:** Concedei, ó Pai,
+**AS:** que, participando do Corpo e Sangue de Cristo,
+**PR:** sejamos feitos um só espírito.
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** Livrai-nos, Senhor,
+**PR:** de todo o mal,
+**AS:** e dai-nos a vida eterna.
+**PR:** **AS:** Amém.`
   },
   {
-    id: 'o-senhor-e-teu-caminho',
-    titulo: 'O Senhor é o Meu Caminho',
-    texto: `Ó Deus,
-que foste para nós caminho justo,
-faze que eu siga o teu caminho.
-Que eu não me desvie à direita,
-não me desvie à esquerda,
-não ande em caminhos irregulares,
-não ande em caminhos desconhecidos.
-Dá-me a graça de andar no teu caminho,
-que é bom,
-que é reto,
-que é sincero,
-que é verdadeiro.
-Amém.`
+    id: 'eucaristica-iii',
+    titulo: 'Oração Eucarística III',
+    texto: `**PR:** Senhor,
+**AS:** que pelo teu Filho,
+**PR:** és louvo e exaltado.
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** Amém.`
   },
   {
-    id: 'consagracao-crista',
-    titulo: 'Consagração ao Sagrado Coração de Jesus',
-    texto: `Senhor Jesus Cristo,
-que foste para nós oferecido como o sacrifício de holocausto,
-dá-nos a graça de consagrar todo o nosso ser à tua glória.
-Que nenhuma parte da nossa vida
-continue a pertencer a nós,
-mas que tudo seja tu,
-e que tu sejas em nós,
-e que tu sejas tudo em nós,
-para a glória do teu nome,
-para a salvação de nossa alma,
-e para a salvação de toda a humanidade.
-Amém.`
+    id: 'eucaristica-iv',
+    titulo: 'Oração Eucarística IV',
+    texto: `**PR:** Pai santo,
+**AS:** força e luz eterna,
+**PR:** vós que nos fazeis participar
+**AS:** do mistério da salvação.
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** Amém.`
+  },
+  {
+    id: 'eucaristica-v',
+    titulo: 'Oração Eucarística V (Congresso de Manaus)',
+    texto: `**PR:** Senhor Jesus Cristo,
+**AS:** pelo dom da tua Páscoa,
+**PR:** nos fazes participantes
+**AS:** da tua vida nova.
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** **PR:**
+
+**AS:** **PR:** **AS:** Amém.`
   }
 ];
 

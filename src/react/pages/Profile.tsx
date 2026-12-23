@@ -346,10 +346,12 @@ export default function Profile() {
         <div
           style={{
             position: 'fixed',
-            top: 24,
-            right: 24,
+            top: 'calc(16px + env(safe-area-inset-top))',
+            right: 'calc(16px + env(safe-area-inset-right))',
+            left: 'calc(16px + env(safe-area-inset-left))',
             zIndex: 50,
-            minWidth: 260,
+            marginLeft: 'auto',
+            minWidth: 0,
             maxWidth: 360,
             background: 'var(--card-bg)',
             border: '1px solid var(--border)',
@@ -361,10 +363,10 @@ export default function Profile() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '8px' }}>
-            <span style={{ fontSize: '1.4rem' }}>ðŸ””</span>
+            <span style={{ fontSize: '1.4rem' }}>🔔</span>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-start)' }}>
-                Frase do Dia ” {saintNotifications.toast.quote.saint}
+                Frase do Dia — {saintNotifications.toast.quote.saint}
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
                 {saintNotifications.toast.quote.titleOrFeast}
@@ -372,12 +374,12 @@ export default function Profile() {
             </div>
           </div>
           <p style={{ margin: '0 0 10px 0', fontFamily: 'var(--font-serif)', fontStyle: 'italic', lineHeight: 1.5 }}>
-            ″{saintNotifications.toast.quote.quote}”
+            “{saintNotifications.toast.quote.quote}”
           </p>
           <button
             type="button"
             onClick={() => saintNotifications.hideToast()}
-            style={{ padding: '6px 12px', fontSize: '0.85rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer' }}
+            style={{ padding: '10px 14px', minHeight: '40px', fontSize: '0.85rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer' }}
           >
             Dispensar
           </button>
@@ -437,8 +439,9 @@ export default function Profile() {
             onClick={() => window.location.reload()}
             style={{
               marginLeft: '8px',
-              padding: '6px 12px',
-              fontSize: '0.8rem',
+              padding: '10px 14px',
+              minHeight: '40px',
+              fontSize: '0.85rem',
               borderRadius: 'var(--radius-xl)',
               background: 'var(--accent-start)',
               color: '#fff',
@@ -469,20 +472,28 @@ export default function Profile() {
           </div>
           <input
             type="email"
+            name="email"
+            autoComplete="email"
+            inputMode="email"
+            spellCheck={false}
+            aria-label="Seu e-mail"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Seu e-mail"
             required
-            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+            style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
           />
           <input
             type="password"
+            name="password"
+            autoComplete={authMode === 'login' ? 'current-password' : 'new-password'}
+            aria-label="Sua senha"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Sua senha"
             required
             minLength={6}
-            style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+            style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
           />
           <button
             type="submit"
@@ -507,7 +518,7 @@ export default function Profile() {
                 });
               }}
             disabled={!email}
-            style={{ alignSelf: 'flex-start', border: 'none', background: 'transparent', color: 'var(--accent-start)', cursor: 'pointer', fontSize: '0.85rem' }}
+            style={{ alignSelf: 'flex-start', border: 'none', background: 'transparent', color: 'var(--accent-start)', cursor: 'pointer', fontSize: '0.9rem', padding: '10px 0', minHeight: '40px' }}
             >
               Esqueci minha senha
             </button>
@@ -584,13 +595,14 @@ export default function Profile() {
           {isExpandedTraduoBblica && (
             <div className="profile-section-body">
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              <label htmlFor="profile-translation" style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 Tradução carregada no aplicativo
               </label>
               <select
+                id="profile-translation"
                 value={translation}
                 onChange={(e) => changeTranslation(e.target.value)}
-                style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
+                style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
               >
                 {TRANSLATIONS.map((t) => (
                   <option key={t.value} value={t.value}>
@@ -642,25 +654,26 @@ export default function Profile() {
           />
           {isExpandedLembreteDiario && (
             <div className="profile-section-body">
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px', minHeight: '40px', cursor: 'pointer', fontWeight: 600 }}>
         <input
           type="checkbox"
           checked={reminderEnabled}
           onChange={() => changeReminderEnabled(!reminderEnabled)}
-          style={{ width: '20px', height: '20px', accentColor: 'var(--accent-start)' }}
+          style={{ width: '24px', height: '24px', accentColor: 'var(--accent-start)' }}
         />
-        <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar lembrete diário</label>
-      </div>
+        <span>Ativar lembrete diário</span>
+      </label>
       <div style={{ marginLeft: '42px' }}>
-        <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+        <label htmlFor="reminder-time" style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
           Horário do lembrete
         </label>
         <input
+          id="reminder-time"
           type="time"
           value={reminderTime}
           onChange={(e) => changeReminderTime(e.target.value)}
           disabled={!reminderEnabled}
-          style={{ padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)' }}
+          style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)' }}
         />
       </div>
     </div>
@@ -692,11 +705,14 @@ export default function Profile() {
             </p>
             <form onSubmit={handleCreateBackup} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <label htmlFor="backup-password" style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Senha para criptografar o backup
                 </label>
                 <input
+                  id="backup-password"
+                  name="backupPassword"
                   type="password"
+                  autoComplete="current-password"
                   value={backupPassword}
                   onChange={(e) => setBackupPassword(e.target.value)}
                   placeholder="Sua senha"
@@ -707,11 +723,14 @@ export default function Profile() {
                 </p>
               </div>
               <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <label htmlFor="backup-label" style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Rótulo (opcional)
                 </label>
                 <input
+                  id="backup-label"
+                  name="backupLabel"
                   type="text"
+                  autoComplete="off"
                   value={backupLabel}
                   onChange={(e) => setBackupLabel(e.target.value)}
                   placeholder="Ex: Backup antes de atualização"
@@ -756,7 +775,7 @@ export default function Profile() {
                       <td style={{ padding: '10px 0' }}>
                         <button
                           onClick={() => handleDeleteBackup(b.id)}
-                          style={{ padding: '6px 12px', fontSize: '0.8rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer', marginRight: '6px' }}
+                          style={{ padding: '10px 14px', minHeight: '40px', fontSize: '0.85rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer' }}
                         >
                           Excluir
                         </button>
@@ -770,7 +789,7 @@ export default function Profile() {
 
           {/* Restaurar backup */}
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10x', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)' }}>Restaurar backup</span>
             </div>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
@@ -778,10 +797,11 @@ export default function Profile() {
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <label htmlFor="restore-backup-id" style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   ID do backup
                 </label>
                 <select
+                  id="restore-backup-id"
                   value={restoreBackupId}
                   onChange={(e) => setRestoreBackupId(e.target.value)}
                   style={{ width: '100%', padding: '10px 14px', fontSize: '0.95rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', boxSizing: 'border-box' }}
@@ -789,17 +809,20 @@ export default function Profile() {
                   <option value="">Selecione um backup</option>
                   {backups.map((b) => (
                     <option key={b.id} value={b.id}>
-                      {b.label} ” {formatDate(b.timestamp)}
+                      {b.label} — {formatDate(b.timestamp)}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <label htmlFor="restore-password" style={{ display: 'block', marginBottom: '8px', fontWeight: 700, color: 'var(--accent-start)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Senha de descriptografia
                 </label>
                 <input
+                  id="restore-password"
+                  name="restorePassword"
                   type="password"
+                  autoComplete="current-password"
                   value={restorePassword}
                   onChange={(e) => setRestorePassword(e.target.value)}
                   placeholder="Senha usada ao criar o backup"
@@ -813,8 +836,8 @@ export default function Profile() {
               >
                 {restoring ? 'Restaurando…' : 'Restaurar backup selecionado'}
               </button>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '10x' }}>
-                ⚠️ï¸ Esta ação substitui todos os dados atuais. Não há como desfazer.
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '10px' }}>
+                ⚠️ Esta ação substitui todos os dados atuais. Não há como desfazer.
               </p>
             </div>
           </div>
@@ -872,15 +895,15 @@ export default function Profile() {
           />
           {isExpandedFrasesSantos && (
             <div className="profile-section-body">
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px', minHeight: '40px', cursor: 'pointer', fontWeight: 600 }}>
           <input
             type="checkbox"
             checked={saintNotifications.settings.enabled}
             onChange={() => saintNotifications.toggleEnabled(!saintNotifications.settings.enabled)}
-            style={{ width: '20px', height: '20px', accentColor: 'var(--accent-start)' }}
+            style={{ width: '24px', height: '24px', accentColor: 'var(--accent-start)' }}
           />
-          <label style={{ margin: 0, cursor: 'pointer', fontWeight: 600 }}>Ativar frases dos santos</label>
-        </div>
+          <span>Ativar frases dos santos</span>
+        </label>
 
         <div style={{ marginBottom: '10px' }}>
           <span style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
@@ -893,7 +916,7 @@ export default function Profile() {
             type="button"
             onClick={() => saintNotifications.requestPermission()}
             disabled={saintNotifications.permission === 'granted'}
-            style={{ marginLeft: '12px', padding: '8px 14px', fontSize: '0.85rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer' }}
+            style={{ marginTop: '10px', padding: '10px 14px', minHeight: '40px', fontSize: '0.9rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer' }}
           >
             Ativar Notificações no Dispositivo
           </button>
@@ -917,25 +940,27 @@ export default function Profile() {
         </div>
 
         <div style={{ marginBottom: '10px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-            <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>1ª notificação (Manhã)</label>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px', flexWrap: 'wrap' }}>
+            <label htmlFor="morning-notification-time" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, minWidth: 0 }}>1ª notificação (Manhã)</label>
             <input
+              id="morning-notification-time"
               type="time"
               value={saintNotifications.settings.morningTime}
               onChange={(e) => saintNotifications.setMorningTime(e.target.value)}
               disabled={!saintNotifications.settings.enabled}
-              style={{ padding: '8px 12px', fontSize: '0.9rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '140px' }}
+              style={{ padding: '10px 12px', minHeight: '40px', fontSize: '0.9rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: '1 1 140px', minWidth: '140px', boxSizing: 'border-box' }}
             />
           </div>
           {saintNotifications.settings.frequency === '2x' && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>2ª notificação (Noite)</label>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <label htmlFor="evening-notification-time" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600, minWidth: 0 }}>2ª notificação (Noite)</label>
               <input
+                id="evening-notification-time"
                 type="time"
                 value={saintNotifications.settings.eveningTime}
                 onChange={(e) => saintNotifications.setEveningTime(e.target.value)}
                 disabled={!saintNotifications.settings.enabled}
-                style={{ padding: '8px 12px', fontSize: '0.9rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: 1, minWidth: '140px' }}
+                style={{ padding: '10px 12px', minHeight: '40px', fontSize: '0.9rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', flex: '1 1 140px', minWidth: '140px', boxSizing: 'border-box' }}
               />
             </div>
           )}
@@ -945,7 +970,7 @@ export default function Profile() {
           type="button"
           onClick={() => saintNotifications.testNotification()}
           disabled={!saintNotifications.settings.enabled}
-          style={{ marginTop: '8px', padding: '10px 16px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer' }}
+          style={{ marginTop: '8px', padding: '10px 16px', minHeight: '40px', fontSize: '0.9rem', fontWeight: 700, borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer' }}
         >
           Testar Notificação Agora
         </button>

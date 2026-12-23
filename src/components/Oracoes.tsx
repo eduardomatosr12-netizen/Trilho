@@ -162,7 +162,7 @@ export default function Oracoes() {
     padding: '16px',
     marginBottom: '12px',
     cursor: 'pointer',
-    transition: 'all 0.2s ease',
+    transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
     border: `1px solid ${currentColors.border}`,
   };
 
@@ -302,10 +302,20 @@ export default function Oracoes() {
                 return (
                   <div
                     key={novena.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={novena.titulo}
                     style={cardStyle}
                     onClick={() => {
                       setSelectedNovena(novena);
                       setActiveDia(1);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setSelectedNovena(novena)
+                        setActiveDia(1)
+                      }
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '0 0 8px 0' }}>
@@ -528,10 +538,20 @@ export default function Oracoes() {
               {filteredItems.map((item: Oracao) => (
                 <div
                   key={item.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Copiar oração: ${item.titulo}`}
                   style={cardStyle}
                   onClick={(e) => {
                     e.stopPropagation();
                     copyToClipboard(item.texto);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      copyToClipboard(item.texto)
+                    }
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', margin: '0 0 8px 0' }}>

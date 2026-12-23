@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import './Sidebar.css'
 
 interface SidebarProps {
@@ -17,6 +17,8 @@ const pages = [
   { key: 'prayers', label: 'Orações' },
   { key: 'rosary', label: 'Terço' },
   { key: 'confession', label: 'Confissão' },
+  { key: 'highlights', label: 'Destaques' },
+  { key: 'notes', label: 'Anotações' },
   { key: 'profile', label: 'Perfil' },
 ]
 
@@ -75,6 +77,27 @@ function SaintCard() {
 }
 
 export default function Sidebar({ activePage, onPageClick, theme, setTheme, mobileOpen, onToggleMobile }: SidebarProps) {
+  /* Fecha o drawer móvel com a tecla Escape */
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onToggleMobile()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen, onToggleMobile])
+
+  /* Trava o scroll da página enquanto o drawer móvel está aberto */
+  useEffect(() => {
+    if (!mobileOpen) return
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+    }
+  }, [mobileOpen])
+
   return (
     <>
       {/* --- Cabeçalho móvel fixo (título, alternância de tema, hambúrguer) --- */}
@@ -117,15 +140,23 @@ export default function Sidebar({ activePage, onPageClick, theme, setTheme, mobi
         </div>
       </nav>
 
-      {/* --- Drawer slide-over móvel + backdrop escuro (fecha ao clicar fora e ao selecionar um item) --- */}
+      {/* --- Drawer slide-over móvel + backdrop escuro (fecha ao clicar fora, com ESC ou com o botão de fechar) --- */}
       <div
         className={`mobile-backdrop ${mobileOpen ? '' : 'hidden'}`}
-        onClick={onToggleMobile}
+        role="button"
+        tabIndex={mobileOpen ? 0 : -1}
+        aria-label="Fechar menu"
         aria-hidden={!mobileOpen}
+        onClick={onToggleMobile}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggleMobile() } }}
       />
       <nav
         className={`mobile-drawer ${mobileOpen ? '' : 'hidden'}`}
+        role="dialog"
+        aria-modal={mobileOpen}
+        aria-label="Menu"
         aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         <div className="mobile-drawer-head">
           <button

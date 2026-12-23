@@ -331,6 +331,16 @@ export default function Bible() {
     if (showHighlights) void loadAllHighlights()
   }, [showHighlights, loadAllHighlights])
 
+  /* Fecha o modal de destaques com a tecla Escape */
+  useEffect(() => {
+    if (!showHighlights) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowHighlights(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [showHighlights])
+
   const loadChapter = useCallback(
     async (b: BibleBook, ch: number) => {
       setLoading(true)
@@ -537,8 +547,9 @@ export default function Bible() {
             <button
               onClick={() => setShowHighlights(!showHighlights)}
               style={{
-                marginLeft: '12px',
-                padding: '8px 14px',
+                marginLeft: '0',
+                padding: '10px 14px',
+                minHeight: '40px',
                 fontSize: '0.85rem',
                 borderRadius: 'var(--radius-xl)',
                 border: '1px solid var(--border)',
@@ -555,9 +566,11 @@ export default function Bible() {
 
       {message.text && (
         <div
+          role="status"
+          aria-live="polite"
           style={{
             position: 'fixed',
-            top: '80px',
+            top: 'calc(72px + env(safe-area-inset-top))',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 1000,
@@ -591,7 +604,8 @@ export default function Bible() {
                     className={`pill-btn ${isActive ? 'active' : ''}`}
                     style={{
                       fontSize: '0.85rem',
-                      padding: '6px 12px',
+                      padding: '10px 14px',
+                      minHeight: '40px',
                       fontWeight: isActive ? 600 : 500,
                       background: isActive ? '#9C7B43' : (isDark ? '#262320' : '#EAE5DC'),
                       color: isActive ? '#FFFFFF' : (isDark ? '#EAE6DF' : '#2C2621'),
@@ -671,10 +685,12 @@ export default function Bible() {
               >
                 <input
                   type="text"
+                  aria-label="Buscar livro"
+                  inputMode="search"
+                  autoComplete="off"
                   value={bookQuery}
                   onChange={(e) => setBookQuery(e.target.value)}
-                  placeholder="Buscar livro..."
-                  autoFocus
+                  placeholder="Buscar livro…"
                   style={{
                     width: '100%',
                     padding: '10px 12px',
@@ -685,7 +701,6 @@ export default function Bible() {
                     color: 'var(--text)',
                     marginBottom: '8px',
                     boxSizing: 'border-box',
-                    outline: 'none',
                   }}
                 />
                 <div style={{ maxHeight: '256px', overflowY: 'auto', paddingRight: '2px' }}>
@@ -698,6 +713,9 @@ export default function Bible() {
                         <button
                           key={b.id}
                           type="button"
+                          role="option"
+                          aria-selected={active}
+                          aria-label={b.name}
                           onClick={() => {
                             setBook(b)
                             setChapter(1)
@@ -798,11 +816,21 @@ export default function Bible() {
                   key={verseId}
                   id={verseId}
                   className={`verse-row ${isSelected ? 'selected' : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Versículo ${v.verse}`}
+                  aria-pressed={isSelected}
                   onClick={(e) => toggleVerseSelection(v.verse)}
                   onMouseDown={(e) => {
                     // Reposiciona a paleta próxima ao versículo clicado
                     if (selectedVerse !== null) {
                       setPalettePosition({ x: e.clientX, y: e.clientY })
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      toggleVerseSelection(v.verse)
                     }
                   }}
                   style={{
@@ -864,22 +892,23 @@ export default function Bible() {
               <div
                 style={{
                   position: 'fixed',
-                  bottom: '28px',
+                  bottom: 'calc(20px + env(safe-area-inset-bottom))',
                   left: '50%',
                   transform: 'translateX(-50%)',
                   zIndex: 9999,
                   display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '10px 18px',
-                  borderRadius: '9999px',
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                  gap: '10px',
+                  padding: '12px 16px',
+                  borderRadius: '20px',
                   backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
                   border: '1px solid rgba(156, 123, 67, 0.45)',
                   boxShadow: '0 14px 36px rgba(0, 0, 0, 0.28)',
-                  maxWidth: '94vw',
+                  width: 'min(380px, 100%)',
+                  maxWidth: '100%',
                   flexWrap: 'wrap',
-                  justifyContent: 'center',
+                  justifyContent: 'flex-start',
                 }}
               >
                 <span
@@ -902,12 +931,13 @@ export default function Bible() {
                         key={color.id}
                         type="button"
                         title={color.label}
+                        aria-label={color.label}
                         onClick={() => handleHighlightVerse(selectedVerse, color.id)}
                         style={{
-                          width: '28px',
-                          height: '28px',
-                          minWidth: '28px',
-                          minHeight: '28px',
+                          width: '40px',
+                          height: '40px',
+                          minWidth: '40px',
+                          minHeight: '40px',
                           borderRadius: '50%',
                           backgroundColor: color.swatch,
                           border: isCurrent
@@ -916,7 +946,6 @@ export default function Bible() {
                           boxShadow: '0 2px 6px rgba(0,0,0,0.18)',
                           cursor: 'pointer',
                           padding: 0,
-                          outline: 'none',
                           display: 'inline-block',
                           transform: isCurrent ? 'scale(1.12)' : 'scale(1)',
                           transition: 'transform 0.15s ease',
@@ -933,8 +962,9 @@ export default function Bible() {
                     appearance: 'none',
                     border: 'none',
                     borderRadius: '9999px',
-                    padding: '6px 12px',
-                    fontSize: '12px',
+                    padding: '10px 14px',
+                    minHeight: '40px',
+                    fontSize: '0.85rem',
                     fontWeight: 600,
                     backgroundColor: 'rgba(244, 63, 94, 0.14)',
                     color: isDarkMode ? '#FDA4AF' : '#BE123C',
@@ -951,8 +981,9 @@ export default function Bible() {
                     appearance: 'none',
                     border: 'none',
                     borderRadius: '9999px',
-                    padding: '6px 12px',
-                    fontSize: '12px',
+                    padding: '10px 14px',
+                    minHeight: '40px',
+                    fontSize: '0.85rem',
                     fontWeight: 600,
                     backgroundColor: 'rgba(156, 123, 67, 0.18)',
                     color: isDarkMode ? '#E0B866' : '#7A5E2E',
@@ -965,12 +996,13 @@ export default function Bible() {
                 <button
                   type="button"
                   title="Fechar"
+                  aria-label="Fechar destaque"
                   onClick={() => setSelectedVerse(null)}
                   style={{
                     appearance: 'none',
                     border: 'none',
-                    width: '28px',
-                    height: '28px',
+                    width: '40px',
+                    height: '40px',
                     borderRadius: '50%',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -993,18 +1025,26 @@ export default function Bible() {
       )}
 
       {showHighlights && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'rgba(0,0,0,0.5)',
-          zIndex: 1000,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Meus Destaques"
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'rgba(0,0,0,0.5)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowHighlights(false)
+          }}
+        >
           <div style={{
             background: 'var(--card-bg)',
             borderRadius: 'var(--radius-2xl)',
@@ -1024,14 +1064,14 @@ export default function Bible() {
               <button
                 onClick={() => setShowHighlights(false)}
                 style={{
-                  padding: '6px 12px',
+                  padding: '10px 14px',
+                  minHeight: '40px',
                   fontSize: '0.9rem',
                   borderRadius: 'var(--radius-xl)',
                   border: '1px solid var(--border)',
                   background: 'transparent',
                   color: 'var(--text-secondary)',
                   cursor: 'pointer',
-                  float: 'right',
                 }}
               >
                 Fechar
@@ -1039,7 +1079,7 @@ export default function Bible() {
             </div>
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))',
               gap: '12px',
               padding: '0 0 0.5rem',
             }}>

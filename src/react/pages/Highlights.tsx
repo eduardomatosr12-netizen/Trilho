@@ -293,6 +293,7 @@ export default function Highlights() {
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '12px' }}>
           <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Livro</span>
           <select
+            aria-label="Filtrar por livro"
             value={bookFilter}
             onChange={(e) => setBookFilter(e.target.value)}
             style={{ padding: '8px 12px', fontSize: '0.9rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', background: 'var(--card-bg)', color: 'var(--text)' }}
@@ -310,7 +311,7 @@ export default function Highlights() {
           <button
             onClick={() => setColorFilter('todos')}
             className={`pill-btn ${colorFilter === 'todos' ? 'active' : ''}`}
-            style={{ padding: '6px 14px', fontSize: '0.85rem' }}
+            style={{ padding: '10px 14px', fontSize: '0.85rem', minHeight: '40px' }}
           >
             Todas
           </button>
@@ -320,7 +321,8 @@ export default function Highlights() {
               onClick={() => setColorFilter(c.value)}
               className={`pill-btn ${colorFilter === c.value ? 'active' : ''}`}
               style={{
-                padding: '6px 14px',
+                padding: '10px 14px',
+                minHeight: '40px',
                 fontSize: '0.85rem',
                 background: c.value,
                 color: c.value === '#FFF9C4' ? '#666' : '#333',
@@ -333,6 +335,9 @@ export default function Highlights() {
         <div style={{ marginTop: '10px' }}>
           <input
             type="text"
+            aria-label="Pesquisar trecho do versículo"
+            inputMode="search"
+            autoComplete="off"
             placeholder="Pesquisar trecho do versículo…"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
@@ -359,17 +364,21 @@ export default function Highlights() {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px', padding: '0 1rem 2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '16px', padding: '0 1rem 2rem', width: '100%', boxSizing: 'border-box' }}>
         {filtered.map((h) => {
           const book = BOOKS_BY_ID.get(h.book_id)
           const bookName = book?.name || h.book_id
           const testament = book?.testament || 'AT'
           const text = verseText(h)
           const colorRgb = h.color
+          const label = `${bookName} Cap. ${h.chapter} ${verseLabel(h)}`
           return (
             <div
               key={h.id}
               className="highlight-card"
+              role="button"
+              tabIndex={0}
+              aria-label={label}
               style={{
                 borderLeft: `4px solid ${colorRgb}`,
                 background: colorRgb + '1a',
@@ -390,6 +399,14 @@ export default function Highlights() {
                 e.currentTarget.style.transform = 'translateY(0)'
                 e.currentTarget.style.boxShadow = 'none'
               }}
+              onTouchStart={(e) => {
+                e.currentTarget.style.transform = 'translateY(-1px)'
+                e.currentTarget.style.boxShadow = 'var(--shadow-md)'
+              }}
+              onTouchEnd={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)'
+                e.currentTarget.style.boxShadow = 'none'
+              }}
               onClick={() => {
                 // Navega para o capítulo na Bíblia (mesma janela, evento DOM)
                 window.dispatchEvent(
@@ -397,6 +414,16 @@ export default function Highlights() {
                     detail: { book_id: h.book_id, chapter: h.chapter },
                   })
                 )
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  window.dispatchEvent(
+                    new CustomEvent('trilho:open-bible', {
+                      detail: { book_id: h.book_id, chapter: h.chapter },
+                    })
+                  )
+                }
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '8px' }}>
@@ -442,7 +469,7 @@ export default function Highlights() {
                     )
                   }}
                   className="pill-btn"
-                  style={{ padding: '4px 10px', fontSize: '0.8rem', background: 'var(--accent-start)', color: '#fff', border: 'none' }}
+                  style={{ padding: '10px 14px', fontSize: '0.85rem', background: 'var(--accent-start)', color: '#fff', border: 'none' }}
                 >
                   Abrir capítulo
                 </button>
@@ -452,7 +479,7 @@ export default function Highlights() {
                     removeHighlight(h.id)
                   }}
                   className="pill-btn"
-                  style={{ padding: '4px 10px', fontSize: '0.8rem', background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border)' }}
+                  style={{ padding: '10px 14px', fontSize: '0.85rem', background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border)' }}
                 >
                   Remover
                 </button>

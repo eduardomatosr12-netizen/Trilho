@@ -67,6 +67,7 @@ export default function App() {
     } else {
       document.documentElement.classList.remove('dark')
     }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121110' : '#FAF8F5')
     try {
       localStorage.setItem('trilho_theme', theme)
     } catch {
@@ -244,7 +245,11 @@ export default function App() {
         onToggleMobile={() => setMobileOpen((p) => !p)}
       />
       <main className="main-content">
-        <Page />
+        <Page
+          onVoltar={
+            activePage === 'rosary' ? () => setActivePage('prayers') : undefined
+          }
+        />
       </main>
     </div>
   )

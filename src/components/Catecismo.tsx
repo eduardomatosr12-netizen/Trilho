@@ -100,7 +100,7 @@ export default function Catecismo() {
     fontSize: '0.9rem',
     fontWeight: '700',
     cursor: 'pointer',
-    transition: 'background-color 0.3s, color 0.3s, border-color: 0.3s, box-shadow: 0.3s',
+    transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s',
   }
 
   const handleParteChange = useCallback((newParteIndex: number) => {
@@ -302,7 +302,7 @@ export default function Catecismo() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            style={{ appearance: 'none', border: 'none', borderRadius: '9999px', padding: '8px 18px', backgroundColor: ACCENT_GRADIENT, color: '#FFFFFF', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+            style={{ appearance: 'none', border: 'none', borderRadius: '9999px', padding: '10px 18px', minHeight: '40px', backgroundColor: ACCENT_GRADIENT, color: '#FFFFFF', fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer' }}
           >
             Recarregar
           </button>
@@ -321,7 +321,6 @@ export default function Catecismo() {
     color: isDarkMode ? '#EAE6DF' : '#2C2621',
     fontSize: '14px',
     marginBottom: '12px',
-    outline: 'none',
   }
 
   const selectStyle: React.CSSProperties = {
@@ -340,8 +339,9 @@ export default function Catecismo() {
     appearance: 'none',
     border: '1px solid rgba(156, 123, 67, 0.35)',
     borderRadius: '9999px',
-    padding: '8px 18px',
-    fontSize: '13px',
+    padding: '10px 18px',
+    minHeight: '40px',
+    fontSize: '0.9rem',
     fontWeight: 600,
     backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
     color: isDarkMode ? '#EAE6DF' : '#2C2621',
@@ -352,8 +352,9 @@ export default function Catecismo() {
     appearance: 'none',
     border: 'none',
     borderRadius: '9999px',
-    padding: '4px 12px',
-    fontSize: '12px',
+    padding: '10px 14px',
+    minHeight: '40px',
+    fontSize: '0.85rem',
     fontWeight: 600,
     backgroundColor: 'rgba(156, 123, 67, 0.16)',
     color: isDarkMode ? '#E0B866' : '#7A5E2E',
@@ -425,8 +426,10 @@ export default function Catecismo() {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Buscar por número de parágrafo ou palavra-chave..."
+          placeholder="Buscar por número de parágrafo ou palavra-chave…"
           aria-label="Buscar por número de parágrafo ou palavra-chave"
+          inputMode="search"
+          autoComplete="off"
           style={searchInputStyle}
         />
 

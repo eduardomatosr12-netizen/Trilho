@@ -149,7 +149,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
         maxWidth: '1000px',
         margin: '0 auto',
         padding: '24px',
-        minHeight: '100vh',
+        minHeight: '100dvh',
         backgroundColor: bgPrimary,
         color: textColor,
         fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
@@ -174,12 +174,13 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
               color: textSecondary,
               cursor: 'pointer',
               fontSize: '16px',
-              padding: '8px 16px',
+              padding: '10px 16px',
+              minHeight: '40px',
               borderRadius: '8px',
-              transition: 'all 0.2s ease',
+              transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
             }}
           >
-            ← Voltar
+            ← Sair do terço
           </button>
         )}
         <h1
@@ -235,6 +236,9 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
 
       {/* ============ CONTADOR DE PROGRESSO CIRCULAR ============ */}
       <div
+        role="button"
+        tabIndex={0}
+        aria-label="Avançar para a próxima conta do terço"
         style={{
           position: 'relative',
           width: '200px',
@@ -243,6 +247,12 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
           cursor: 'pointer',
         }}
         onClick={handleCircleClick}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            handleCircleClick()
+          }
+        }}
       >
         <svg
           viewBox="0 0 100 100"
@@ -375,7 +385,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
           style={{
             fontSize: '16px',
             lineHeight: 1.6,
-            textAlign: 'justify',
+            textAlign: 'left',
             color: textColor,
           }}
         >
@@ -411,7 +421,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             color: currentStep <= 0 || isAnimating ? textSecondary : '#fff',
             cursor: currentStep <= 0 || isAnimating ? 'not-allowed' : 'pointer',
             opacity: currentStep <= 0 || isAnimating ? 0.5 : 1,
-            transition: 'all 0.2s ease',
+            transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
           }}
         >
           ← Voltar
@@ -433,7 +443,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             color: currentStep >= passos.length - 1 || isAnimating ? textSecondary : '#fff',
             cursor: currentStep >= passos.length - 1 || isAnimating ? 'not-allowed' : 'pointer',
             opacity: currentStep >= passos.length - 1 || isAnimating ? 0.5 : 1,
-            transition: 'all 0.2s ease',
+            transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
           }}
         >
           Próxima Conta →
@@ -455,7 +465,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             color: isAnimating ? textSecondary : '#fff',
             cursor: isAnimating ? 'not-allowed' : 'pointer',
             opacity: isAnimating ? 0.5 : 1,
-            transition: 'all 0.2s ease',
+            transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
           }}
         >
           Reiniciar

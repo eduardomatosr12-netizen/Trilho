@@ -92,7 +92,8 @@ export default function Estudo() {
     display: 'inline-flex',
     alignItems: 'center',
     gap: '8px',
-    padding: '8px 18px',
+    padding: '10px 18px',
+    minHeight: '40px',
     borderRadius: '9999px',
     fontFamily: 'inherit',
     fontSize: '0.9rem',
@@ -106,8 +107,9 @@ export default function Estudo() {
     appearance: 'none',
     border: 'none',
     borderRadius: '9999px',
-    padding: '6px 12px',
-    fontSize: '11px',
+    padding: '10px 14px',
+    minHeight: '40px',
+    fontSize: '0.85rem',
     fontWeight: '700',
     backgroundColor: 'rgba(156, 123, 67, 0.14)',
     color: isDarkMode ? '#FDA4AF' : '#BE123C',
@@ -130,7 +132,7 @@ export default function Estudo() {
         maxWidth: '1000px',
         margin: '0 auto',
         padding: '24px',
-        minHeight: '100vh',
+        minHeight: '100dvh',
         backgroundColor: isDarkMode ? '#121110' : '#FAF8F5',
         color: textColor,
         fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
@@ -143,8 +145,7 @@ export default function Estudo() {
           top: 0,
           zIndex: 30,
           backgroundColor: isDarkMode ? '#121110' : '#FAF8F5',
-          paddingBottom: '14px',
-          marginBottom: '-8px',
+          paddingBottom: '16px',
           borderBottom: `1px solid ${borderColor}`,
         }}
       >
@@ -510,13 +511,15 @@ export default function Estudo() {
               <span style={{ fontSize: '1.2rem', color: textSecondary }}>🔍</span>
               <input
                 type="text"
+                aria-label="Buscar documento"
+                inputMode="search"
+                autoComplete="off"
                 value={docSearchQuery}
                 onChange={(e) => setDocSearchQuery(e.target.value)}
                 placeholder="Buscar por documento (ex: Ineffabilis Deus), Papa (ex: Pio IX), ano ou tema..."
                 style={{
                   flex: 1,
                   border: 'none',
-                  outline: 'none',
                   background: 'transparent',
                   color: textColor,
                   fontSize: '0.95rem',
@@ -527,6 +530,7 @@ export default function Estudo() {
                 <button
                   type="button"
                   onClick={() => setDocSearchQuery('')}
+                  aria-label="Limpar busca"
                   style={{
                     background: 'none',
                     border: 'none',
@@ -534,7 +538,9 @@ export default function Estudo() {
                     fontSize: '1.25rem',
                     fontWeight: '700',
                     cursor: 'pointer',
-                    padding: 0,
+                    padding: '8px 12px',
+                    minWidth: '40px',
+                    minHeight: '40px',
                     lineHeight: 1,
                   }}
                 >
@@ -596,7 +602,16 @@ export default function Estudo() {
               filteredDocs.map((doc) => (
                 <div
                   key={doc.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={doc.tituloLatim}
                   onClick={() => setSelectedDocId(doc.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setSelectedDocId(doc.id)
+                    }
+                  }}
                   style={{
                     background: cardBg,
                     border: `1px solid ${borderColor}`,

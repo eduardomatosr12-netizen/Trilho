@@ -287,7 +287,7 @@ export default function Notes() {
   }, [notes])
 
   const filteredNotes = useMemo(() => {
-    return notes.filter((n) => n.title.toLowerCase().includes(''))
+    return notes.filter((n) => (n.title || '').toLowerCase().includes(''))
   }, [notes])
 
   return (
@@ -303,13 +303,11 @@ export default function Notes() {
         </div>
       </div>
 
-      <div style={{ marginBottom: '16px' }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '16px' }}>
         <button
           onClick={() => setShowNewNoteForm(true)}
           style={{
-            float: 'right',
-            marginBottom: '12px',
-            padding: '8px 16px',
+            padding: '10px 16px',
             fontSize: '0.9rem',
             borderRadius: 'var(--radius-xl)',
             border: '1px solid var(--accent-start)',
@@ -335,10 +333,13 @@ export default function Notes() {
 Nova Anotação
 </h3>
           <div style={{ marginBottom: '16px' }}>
-            <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
+            <label htmlFor="note-title" style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
               Título
             </label>
             <input
+              id="note-title"
+              name="title"
+              autoComplete="off"
               value={newNote.title}
               onChange={(e) => {
                 setNewNote((prev) => ({ ...prev, title: e.target.value }))
@@ -357,10 +358,12 @@ Nova Anotação
             />
           </div>
           <div style={{ marginBottom: '16px' }}>
-            <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
+            <label htmlFor="note-content" style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
               Conteúdo
             </label>
             <textarea
+              id="note-content"
+              name="content"
               value={newNote.content}
               onChange={(e) => {
                 setNewNote((prev) => ({ ...prev, content: e.target.value }))
@@ -380,10 +383,12 @@ Nova Anotação
             />
           </div>
           <div style={{ marginBottom: '16px' }}>
-            <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
+            <label htmlFor="note-book" style={{ display: 'block', marginBottom: '4px', fontSize: '0.9rem' }}>
               Vincular à passagem
             </label>
             <select
+              id="note-book"
+              name="bookId"
               value={newNote.bookId || ''}
               onChange={(e) => setNewNote((prev) => ({ ...prev, bookId: e.target.value || '' as string | null }))}
               style={{
@@ -405,16 +410,23 @@ Nova Anotação
               ))}
             </select>
             {newNote.bookId && (
-              <div style={{ marginTop: '8px', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                Capítulo <input
+              <div style={{ marginTop: '8px', fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
+                <span>Capítulo</span>
+                <input
                   type="number"
+                  inputMode="numeric"
+                  aria-label="Capítulo"
                   value={newNote.chapter ?? ''}
                   onChange={(e) =>
                     setNewNote((prev) => ({ ...prev, chapter: e.target.value ? Number(e.target.value) : null }))
                   }
-                  style={{ width: '50px', marginLeft: '8px' }}
-                /> Versículo <input
+                  style={{ width: '64px', padding: '8px', boxSizing: 'border-box' }}
+                />
+                <span>Versículo</span>
+                <input
                   type="number"
+                  inputMode="numeric"
+                  aria-label="Versículo inicial"
                   value={newNote.verseStart ?? ''}
                   onChange={(e) =>
                     setNewNote((prev) => ({
@@ -423,10 +435,13 @@ Nova Anotação
                       verseEnd: null,
                     }))
                   }
-                  style={{ width: '50px', marginLeft: '8px' }}
+                  style={{ width: '64px', padding: '8px', boxSizing: 'border-box' }}
                 />
-                a <input
+                <span>a</span>
+                <input
                   type="number"
+                  inputMode="numeric"
+                  aria-label="Versículo final"
                   value={newNote.verseEnd ?? ''}
                   onChange={(e) =>
                     setNewNote((prev) => ({
@@ -434,9 +449,8 @@ Nova Anotação
                       verseEnd: e.target.value ? Number(e.target.value) : null,
                     }))
                   }
-                  style={{ width: '50px', marginLeft: '8px' }}
+                  style={{ width: '64px', padding: '8px', boxSizing: 'border-box' }}
                 />
-                {' '}
               </div>
             )}
           </div>
@@ -445,7 +459,8 @@ Nova Anotação
               onClick={handleSaveNote}
               style={{
                 flex: 1,
-                padding: '8px 16px',
+                padding: '10px 16px',
+                minHeight: '40px',
                 fontSize: '0.9rem',
                 borderRadius: 'var(--radius-xl)',
                 background: 'var(--accent-start)',
@@ -460,7 +475,8 @@ Nova Anotação
               onClick={() => setShowNewNoteForm(false)}
               style={{
                 flex: 1,
-                padding: '8px 16px',
+                padding: '10px 16px',
+                minHeight: '40px',
                 fontSize: '0.9rem',
                 borderRadius: 'var(--radius-xl)',
                 background: 'transparent',
@@ -475,7 +491,7 @@ Nova Anotação
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px', padding: '0 1rem 2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '16px', padding: '0 1rem 2rem', width: '100%', boxSizing: 'border-box' }}>
         {filteredNotes.map((n) => {
           const book = BOOKS_BY_ID.get(n.book_id || '')
           const bookName = book?.name || 'Livre'
@@ -499,6 +515,14 @@ Nova Anotação
                 e.currentTarget.style.boxShadow = 'var(--shadow-md)'
               }}
               onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)'
+                e.currentTarget.style.boxShadow = 'none'
+              }}
+              onTouchStart={(e) => {
+                e.currentTarget.style.transform = 'translateY(-1px)'
+                e.currentTarget.style.boxShadow = 'var(--shadow-md)'
+              }}
+              onTouchEnd={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)'
                 e.currentTarget.style.boxShadow = 'none'
               }}
@@ -587,8 +611,9 @@ Nova Anotação
                     <button
                       onClick={() => setEditingNote(null)}
                       style={{
-                        padding: '4px 10px',
-                        fontSize: '0.8rem',
+                        padding: '10px 14px',
+                        minHeight: '40px',
+                        fontSize: '0.9rem',
                         borderRadius: 'var(--radius-xl)',
                         background: 'transparent',
                         color: 'var(--text-secondary)',
@@ -613,8 +638,9 @@ Nova Anotação
                         setEditingNote(null)
                       }}
                       style={{
-                        padding: '4px 10px',
-                        fontSize: '0.8rem',
+                        padding: '10px 14px',
+                        minHeight: '40px',
+                        fontSize: '0.9rem',
                         borderRadius: 'var(--radius-xl)',
                         background: 'var(--accent-start)',
                         color: '#fff',
@@ -632,8 +658,8 @@ Nova Anotação
                     onClick={() => setEditingNote(n.id)}
                     className="pill-btn"
                     style={{
-                      padding: '4px 10px',
-                      fontSize: '0.75rem',
+                      padding: '10px 14px',
+                      fontSize: '0.85rem',
                       background: 'var(--accent-start)',
                       color: '#fff',
                       border: 'none',
@@ -645,8 +671,8 @@ Nova Anotação
                     onClick={() => handleRemoveNote(n.id)}
                     className="pill-btn"
                     style={{
-                      padding: '4px 10px',
-                      fontSize: '0.75rem',
+                      padding: '10px 14px',
+                      fontSize: '0.85rem',
                       background: 'transparent',
                       color: 'var(--text-muted)',
                       border: '1px solid var(--border)',

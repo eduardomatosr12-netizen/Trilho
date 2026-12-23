@@ -327,7 +327,10 @@ export default function Prayers() {
         </svg>
         <input
           type="text"
-          placeholder="Buscar oração..."
+          aria-label="Buscar oração"
+          inputMode="search"
+          autoComplete="off"
+          placeholder="Buscar oração…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="prayer-search"
@@ -358,7 +361,9 @@ export default function Prayers() {
               fontSize: '1.1rem',
               lineHeight: 1,
               cursor: 'pointer',
-              padding: '0 4px',
+              padding: '10px',
+              minWidth: '40px',
+              minHeight: '40px',
             }}
           >
             ×
@@ -386,7 +391,21 @@ export default function Prayers() {
           {filtered.map((p) => {
             const isExpanded = expandedId === p.id;
             return (
-              <div key={p.id} className={`prayer-item ${isExpanded ? 'expanded' : ''}`} onClick={() => toggle(p.id)}>
+              <div
+                key={p.id}
+                className={`prayer-item ${isExpanded ? 'expanded' : ''}`}
+                role="button"
+                tabIndex={0}
+                aria-label={p.title}
+                aria-expanded={isExpanded}
+                onClick={() => toggle(p.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    toggle(p.id)
+                  }
+                }}
+              >
                 <div className="prayer-head">
                   <h4>{p.title}</h4>
                   <span className="prayer-category">{p.category}</span>

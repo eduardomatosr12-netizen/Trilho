@@ -1,3 +1,5 @@
+import { NOVENAS_CATOLICAS, type Novena } from './novenas'
+
 export type CategoriaOracao = 'comuns' | 'eucaristicas' | 'santos' | 'anjos' | 'novenas' | 'eucaristicas' | 'ladainhas';
 
 export interface Oracao {

@@ -136,7 +136,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
   const borderColor = isDarkMode ? BORDER_DARK : BORDER_LIGHT;
   const bgPrimary = isDarkMode ? BG_DARK : BG_LIGHT;
 
-  const passoAtual = passos[currentStep] || passos[0];
+  const passoAtual = passos[currentStep] ?? passos[0] ?? { secao: '', subtitulo: '', nomeConta: '', textoOracao: '' };
   const porcentagem = calcularPorcentagem();
 
   return (

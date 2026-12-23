@@ -373,13 +373,13 @@ export default function Prayers() {
 
       {/* Category filter pills */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginBottom: '1.5rem' }}>
-        {['Todas', 'comuns', 'nossa_senhora', 'santos', 'anjos', 'novenas', 'eucaristicas', 'ladainhas'].map((catId) => (
+        {['terço', 'Todas', 'comuns', 'nossa_senhora', 'santos', 'anjos', 'novenas', 'eucaristicas', 'ladainhas'].map((catId) => (
           <button
             key={catId}
             className={`pill-btn ${category === catId ? 'active' : ''}`}
             onClick={() => setCategory(catId)}
           >
-            {catId === 'comuns' ? 'Comuns' : catId === 'nossa_senhora' ? 'Nossa Senhora' : catId === 'santos' ? 'Santos' : catId === 'anjos' ? 'Anjos' : catId === 'novenas' ? 'Novenas' : catId === 'eucaristicas' ? 'Eucarísticas' : catId === 'ladainhas' ? 'Ladainhas' : catId}
+            {catId === 'terço' ? 'Terço' : catId === 'comuns' ? 'Comuns' : catId === 'nossa_senhora' ? 'Nossa Senhora' : catId === 'santos' ? 'Santos' : catId === 'anjos' ? 'Anjos' : catId === 'novenas' ? 'Novenas' : catId === 'eucaristicas' ? 'Eucarísticas' : catId === 'ladainhas' ? 'Ladainhas' : catId}
           </button>
         ))}
       </div>

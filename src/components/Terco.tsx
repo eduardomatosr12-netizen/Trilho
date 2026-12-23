@@ -330,7 +330,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             marginBottom: '8px',
           }}
         >
-          {passoAtual.secao}
+          {passoAtual?.secao}
         </div>
         {passoAtual.subtitulo && (
           <div
@@ -364,7 +364,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
               fontWeight: '500',
             }}
           >
-            {passoAtual.nomeConta}
+            {passoAtual?.nomeConta}
           </span>
           {passos.length > 0 && (
             <span
@@ -389,7 +389,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             color: textColor,
           }}
         >
-          {passoAtual.textoOracao}
+          {passoAtual?.textoOracao}
         </div>
       </div>
 

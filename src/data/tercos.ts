@@ -225,25 +225,57 @@ function gerarMistérioCompleto(): PassoTerco[] {
 
 export type { TipoTercoId, PassoTerco };
 
+// Popula o dicionário todosTerços com os passos do Terço Mariano
+// (já gerados pela função gerarMistérioCompleto() definida anteriormente).
+const passosDoTercoMariano = gerarMistérioCompleto();
+
 export const todosTerços: Record<TipoTercoId, { nome: string; passos: PassoTerco[] }> = {
   mariano: {
     nome: 'Santo Terço / Rosário',
-    passos: [] // será preenchido por gerarMistérioCompleto()
+    passos: passosDoTercoMariano
   },
   misericordia: {
     nome: 'Divina Misericórdia',
-    passos: [] // será preenchido por gerarMistérioCompleto()
+    passos: [
+      // Passos da Divina Misericórdia -oração tradicional
+      { id: 1, secao: 'Sinal da Cruz', nomeConta: 'Sinal da Cruz', textoOracao: 'Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai e do Filho e do Espírito Santo. Amém.' },
+      { id: 2, secao: 'Pai Nosso', nomeConta: 'Pai Nosso', textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.' },
+      { id: 3, secao: 'Ave Maria', nomeConta: 'Ave Maria', textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.' },
+      { id: 4, secao: 'Glória ao Pai', nomeConta: 'Glória ao Pai', textoOracao: 'Glória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.' }
+    ]
   },
   batalha: {
     nome: 'Combate (São Miguel)',
-    passos: [] // será preenchido por gerarMistérioCompleto()
+    passos: [
+      // Passos do Combate (São Miguel Arcanjo)
+      { id: 1, secao: 'Sinal da Cruz', nomeConta: 'Sinal da Cruz', textoOracao: 'Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai e do Filho e do Espírito Santo. Amém.' },
+      { id: 2, secao: 'Oração a São Miguel Arcanjo', nomeConta: 'São Miguel Arcanjo', textoOracao: 'São Miguel Arcanjo, defendei-nos na batalha; sede nosso refúgio contra as maldades e ciladas do Demônio. Ordene-lhe Deus, instantaneamente, suplicamos; e tu, Príncipe da Milícia Celeste, com o poder divino, precipitai ao inferno a Satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém.' },
+      { id: 3, secao: 'Credo', nomeConta: 'Creio', textoOracao: 'Creio em Deus Pai Todo-Poderoso, Criador do céu e da terra. E em Jesus Cristo, seu único Filho, Nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado. Desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus; está sentado à direita de Deus Pai Todo-Poderoso, de onde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo; na Santa Igreja Católica; na comunhão dos santos; na remissão dei pecados; na ressurreição da carne; na vida eterna. Amém.' },
+      { id: 4, secao: 'Pai Nosso', nomeConta: 'Pai Nosso', textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.' },
+      { id: 5, secao: 'Ave Maria', nomeConta: 'Ave Maria', textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.' },
+      { id: 6, secao: 'Glória ao Pai', nomeConta: 'Glória ao Pai', textoOracao: 'Glória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.' }
+    ]
   },
   providencia: {
     nome: 'Providência',
-    passos: [] // será preenchido por gerarMistérioCompleto()
+    passos: [
+      // Passos da Providência
+      { id: 1, secao: 'Sinal da Cruz', nomeConta: 'Sinal da Cruz', textoOracao: 'Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai e do Filho e do Espírito Santo. Amém.' },
+      { id: 2, secao: 'Acto de Contrição', nomeConta: 'Acto de Contrição', textoOracao: 'Meu Deus, eu estou sinceramente arrependido de ter offendido The, e abomino todos os meus pecados, porque mereço os teus castigos, mas acima de tudo porque te offendi, que artíssimo bem summo. Propôso em firmeza de jamais mais offendê-Lo, e pela tua graça me propõem em emenda perfeita, não só evitar o pecado, como também evitar as ocasiões proximas dele. Amém.' },
+      { id: 4, secao: 'Pai Nosso', nomeConta: 'Pai Nosso', textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.' },
+      { id: 5, secao: 'Ave Maria', nomeConta: 'Ave Maria', textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.' },
+      { id: 6, secao: 'Glória ao Pai', nomeConta: 'Glória ao Pai', textoOracao: 'Glória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.' }
+    ]
   },
   'santas-chagas': {
     nome: 'Santas Chagas',
-    passos: [] // será preenchido por gerarMistérioCompleto()
+    passos: [
+      // Passos das Santas Chagas
+      { id: 1, secao: 'Sinal da Cruz', nomeConta: 'Sinal da Cruz', textoOracao: 'Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai e do Filho e do Espírito Santo. Amém.' },
+      { id: 2, secao: 'Cremos em Deus', nomeConta: 'Cremos em Deus', textoOracao: 'Cremos em Deus, Pai Todo-Poderoso, Criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado, descendeu aos infernos, ressuscitou ao terceiro dia, está sentado à direita de Deus Pai Todo-Poderoso, de onde há de vir a julgar os vivos e os mortos.' },
+      { id: 4, secao: 'Pai Nosso', nomeConta: 'Pai Nosso', textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mais livrai-nos do Mal. Amém.' },
+      { id: 5, secao: 'Ave Maria', nomeConta: 'Ave Maria', textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.' },
+      { id: 6, secao: 'Glória ao Pai', nomeConta: 'Glória ao Pai', textoOracao: 'Glória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.' }
+    ]
   }
 };

@@ -104,25 +104,44 @@ function mapOfflineSalmo(item: { title: string; reference: string; content: stri
   return { title: item.title, reference: item.reference, content };
 }
 
-/* Extrai o Refrão e divide o restante em estrofes */
+/* Extrai o Refrão e divide o restante em estrofes.
+ *
+ * Regras:
+ *  - Nunca quebra por hífen dentro de palavra ("guiai-me", "remisti-me").
+ *  - Estrofes são delimitadas por quebra dupla de linha (\n\n) ou por um
+ *    travessão inicial (— ou - ) seguido de espaço.
+ *  - O refrão (R. / Refrão:) fica apenas no topo e depois de cada estrofe
+ *    completa, nunca no meio dela.
+ */
 function parseSalmo(content: string): { refrao: string | null; stanzas: string[] } {
   let refrao: string | null = null;
-  let rest = content;
+  let rest = content.trim();
 
-  const refraoMatch = content.match(/^(?:Refrão:\s*|R\.\s*)(.+?)(?:\n|$)/i);
+  // 1. Refrão na primeira linha (R. ... ou Refrão: ...)
+  const refraoMatch = rest.match(/^(?:R\.\s*|Refrão:\s*)([^\n]+)/i);
   if (refraoMatch) {
     refrao = refraoMatch[1].trim();
-    rest = content.slice(refraoMatch[0].length).trim();
+    rest = rest.slice(refraoMatch[0].length).trim();
+  } else {
+    // Fallback: pega a primeira ocorrência de "R. ..." como refrão
+    const inlineRefrao = rest.match(/(?:^|\n)(R\.\s*[^\n]+)/i);
+    if (inlineRefrao) {
+      refrao = inlineRefrao[1].replace(/^R\.\s*/i, '').trim();
+    }
   }
 
+  // 2. Divide em estrofes apenas por quebra dupla de linha. Hífens dentro
+  //    de palavras nunca são tratados como separadores.
   const stanzas = rest
-    .split(/\s*-\s*|\n+/)
-    .map((s) => s.trim())
+    .split(/\n\s*\n+/)
+    .map((part) => part.trim())
+    // Remove travessão inicial de estrofe (—, –, - ) seguido de espaço
+    .map((part) => part.replace(/^[—–-]\s*/, ''))
     .filter(
       (s) =>
         Boolean(s) &&
-        !s.startsWith('R.') &&
-        !s.startsWith('Refrão:') &&
+        !/^R\.\s*/i.test(s) &&
+        !/^Refrão:/i.test(s) &&
         s !== refrao,
     );
 

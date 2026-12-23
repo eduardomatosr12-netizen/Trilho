@@ -187,7 +187,6 @@ export default function Prayers() {
               >
                 <div className="prayer-head">
                   <h4>{p.titulo}</h4>
-                  <span className="prayer-category">{p.id}</span>
                 </div>
                 <button
                   className="prayer-toggle"

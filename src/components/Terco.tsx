@@ -43,22 +43,27 @@ interface TercoProps {
 
 export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
   const [tipoTerco, setTipoTerco] = useState<TipoTercoId>('mariano');
+  const [misterioSelecionado, setMisterioSelecionado] = useState<'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos'>('gozosos');
   const [passos, setPassos] = useState<PassoTerco[]>(todosTerços.mariano.passos);
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  // Determina o mistério do dia baseado na data
-  const getMisticoDoDia = useCallback((): 'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos' => {
+  // Determina o mistério do dia baseado na data (auto)
+  const mistérioDoDia = useSelector(() => {
     const dia = new Date().getDay();
     return mistériosPorDia[dia];
-  }, []);
+  });
 
-  // Carrega os passos quando o tipo de terço muda
+  // Quando o tipo de Terço muda, atualiza o mistério automático
   useEffect(() => {
-    const novosPassos = todosTerços[tipoTerco].passos;
+    // Se ainda não há um mistério manual selecionado, usa o do dia
+    if (misterioSelecionado === 'gozosos') {
+      setMisterioSelecionado(mistérioDoDia);
+    }
+    const novosPassos = todosTerços[tipoTerco]?.passos || [];
     setPassos(novosPassos);
     setCurrentStep(0);
-  }, [tipoTerco]);
+  }, [tipoTerco, mistérioDoDia, misterioSelecionado]);
 
   const calcularPorcentagem = useCallback(() => {
     if (passos.length <= 1) return 0;
@@ -195,6 +200,43 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
         >
           Terço
         </h1>
+        {/* Seletor de Mistérios - pills discretas abaixo do título */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '8px',
+            marginTop: '8px',
+            padding: '4px',
+            background: 'var(--card-bg)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius-xl)',
+          }}
+        >
+          {['gozosos', 'luminosos', 'dolorosos', 'gloriosos'].map((m) => {
+            const rotulo = m === 'gozosos' ? 'Gozosos' : m === 'luminosos' ? 'Luminosos' : m === 'dolorosos' ? 'Dolorosos' : 'Gloriosos';
+            const isSelecionado = misterioSelecionado === m;
+            return (
+              <button
+                key={m}
+                style={{
+                  padding: '6px 12px',
+                  fontSize: '0.85rem',
+                  fontWeight: '500',
+                  color: isSelecionado ? '#fff' : textSecondary,
+                  background: isSelecionado ? ACCENT_GRADIENT : 'transparent',
+                  border: `1px ${isSelecionado ? ACCENT_END : borderColor}`,
+                  borderRadius: '20px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+                onClick={() => setMisterioSelecionado(m as 'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos')}
+              >
+                {rotulo}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* ============ SELETOR DE TERÇOS ============ */}

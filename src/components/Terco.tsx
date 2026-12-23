@@ -47,12 +47,13 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
   const [passos, setPassos] = useState<PassoTerco[]>(todosTerços.mariano.passos);
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [mistérioDoDia, setMistérioDoDia] = useState<'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos'>('gozosos');
 
   // Determina o mistério do dia baseado na data (auto)
-  const mistérioDoDia = useSelector(() => {
+  useEffect(() => {
     const dia = new Date().getDay();
-    return mistériosPorDia[dia];
-  });
+    setMistérioDoDia(mistériosPorDia[dia]);
+  }, []);
 
   // Quando o tipo de Terço muda, atualiza o mistério automático
   useEffect(() => {

@@ -5,7 +5,7 @@ import Terco from '@/components/Terco';
 
 export default function Prayers() {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState<'Todas' | 'terço' | 'comuns' | 'nossa_senhora' | 'santos' | 'anjos' | 'novenas' | 'eucaristicas' | 'ladainhas'>('Todas');
+  const [category, setCategory] = useState<'terço' | 'comuns' | 'nossa_senhora' | 'santos' | 'anjos' | 'novenas' | 'eucaristicas' | 'ladainhas'>('terço');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const { fontSize, lineSpacing, fontSizePx, lineHeight } = useReadingSettings();
 
@@ -148,7 +148,7 @@ export default function Prayers() {
 
       {/* Category filter pills */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginBottom: '1.5rem' }}>
-        {['terço', 'Todas', 'comuns', 'nossa_senhora', 'santos', 'anjos', 'novenas', 'eucaristicas', 'ladainhas'].map((catId) => (
+        {['terço', 'comuns', 'nossa_senhora', 'santos', 'anjos', 'novenas', 'eucaristicas', 'ladainhas'].map((catId) => (
           <button
             key={catId}
             className={`pill-btn ${category === catId ? 'active' : ''}`}
@@ -160,7 +160,7 @@ export default function Prayers() {
       </div>
 
       {/* Terço component - renderizado quando a aba Terço estiver selecionada */}
-      {isTerçoCategory && <Terco darkMode={false} onVoltar={() => setCategory('Todas')} />}
+      {isTerçoCategory && <Terco darkMode={false} onVoltar={() => setCategory('comuns')} />}
 
       {/* Lista de orações - para todas as outras categorias */}
       {!isTerçoCategory && filtered.length === 0 ? (

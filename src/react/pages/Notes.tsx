@@ -328,7 +328,7 @@ export default function Notes() {
           border: '1px solid var(--border)',
           borderRadius: 'var(--radius-xl)',
           padding: '24px',
-          maxWidth: '480px',
+          maxWidth: '100%',
           marginBottom: '24px',
         }}>
           <h3 style={{ marginTop: 0, marginBottom: '20px', fontSize: '1.2rem' }}>
@@ -687,7 +687,7 @@ Nova Anotação
             </div>
           )
         })}
-        {filteredNotes.length === 0 && (
+        {filteredNotes.length === 0 && !showNewNoteForm && (
           <div style={{
             display: 'flex',
             flexDirection: 'column',

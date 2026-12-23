@@ -17,6 +17,7 @@
     "@vitejs/plugin-react": "^4.7.0",
     "better-sqlite3": "^13.2.0",
     "electron": "^30.5.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "typescript": "^5.5.5",
     "vite": "^5.4.21",
     "vite-plugin-pwa": "^2.0.0"

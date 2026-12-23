@@ -599,6 +599,18 @@ Amém.`
    ============================================================================ */
 export const ORACOES_CATEGORIAS: Categoria[] = [
   {
+    id: 'terço',
+    titulo: 'Terço',
+    descricao: 'Oração do Rosário e mistérios católicos',
+    itens: [
+      {
+        id: 'terço-main',
+        titulo: 'Terço',
+        texto: 'Clique aqui para abrir o Terço completo',
+      },
+    ],
+  },
+  {
     id: 'comuns',
     titulo: 'Orações Comuns',
     descricao: 'Orações diárias e momentos de gratidão e reflexão',

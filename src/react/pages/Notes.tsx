@@ -240,16 +240,28 @@ export default function Notes() {
     }
   }
 
+  const uniqueBooks = useMemo(() => {
+    const books = new Set<string>()
+    notes.forEach((n) => n.book_id && books.add(n.book_id))
+    return Array.from(books)
+  }, [notes])
+
+  const filteredNotes = useMemo(() => {
+    return notes.filter((n) => (n.title || '').toLowerCase().includes(''))
+  }, [notes])
+
   if (loading && notes.length === 0) {
     return (
       <section className="page-content">
         <div className="page-header">
-          <div className="header-row">
-            <div className="title-block">
-              <h1 className="page-title">Minhas Anotações</h1>
-              <p className="page-subtitle">
-                Suas anotações livres e vinculadas às passagens bíblicas.
-              </p>
+          <div className="page-header">
+            <div className="header-row">
+              <div className="title-block">
+                <h1 className="page-title">Minhas Anotações</h1>
+                <p className="page-subtitle">
+                  Suas anotações livres e vinculadas às passagens bíblicas.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -279,16 +291,6 @@ export default function Notes() {
       </section>
     )
   }
-
-  const uniqueBooks = useMemo(() => {
-    const books = new Set<string>()
-    notes.forEach((n) => n.book_id && books.add(n.book_id))
-    return Array.from(books)
-  }, [notes])
-
-  const filteredNotes = useMemo(() => {
-    return notes.filter((n) => (n.title || '').toLowerCase().includes(''))
-  }, [notes])
 
   return (
     <section className="page-content">

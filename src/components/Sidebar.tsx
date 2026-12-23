@@ -15,7 +15,6 @@ const pages = [
   { key: 'bible', label: 'Bíblia Católica' },
   { key: 'estudo', label: 'Estudo' },
   { key: 'prayers', label: 'Orações' },
-  { key: 'rosary', label: 'Terço' },
   { key: 'confession', label: 'Confissão' },
   { key: 'notes', label: 'Anotações' },
   { key: 'profile', label: 'Perfil' },

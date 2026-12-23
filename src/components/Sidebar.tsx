@@ -17,7 +17,6 @@ const pages = [
   { key: 'prayers', label: 'Orações' },
   { key: 'rosary', label: 'Terço' },
   { key: 'confession', label: 'Confissão' },
-  { key: 'highlights', label: 'Destaques' },
   { key: 'notes', label: 'Anotações' },
   { key: 'profile', label: 'Perfil' },
 ]

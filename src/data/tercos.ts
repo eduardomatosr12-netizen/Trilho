@@ -69,14 +69,14 @@ const constroiPassosMisterio = (misterio: keyof typeof dadosMisterios): PassoTer
 
   // 1º Mistério: Pai Nosso + 3 Ave-Marias + Glória
   passos.push(
-    { id: 1, secao: `${mist.numero}º ${mist.titulo}`, subtitulo: mist.subtitulo, nomeConta: 'Pai Nosso', textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mais livrai-nos do Mal. Amém.' }
+    { id: 1,secao: `Orações Iniciais`, subtitulo: mist?.subtitulo, nomeConta: 'Pai Nosso', textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.' }
   );
 
   // 3 Ave-Marias
   for (let j = 1; j <= 3; j++) {
     passos.push({
       id: 1 + j,
-      secao: `${mist.numero}º ${mist.titulo}`,
+      secao: `Orações Iniciais`,
       nomeConta: `Ave-Maria (${j} de 3)`,
       textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.'
     });
@@ -85,7 +85,7 @@ const constroiPassosMisterio = (misterio: keyof typeof dadosMisterios): PassoTer
   // Glória ao Pai
   passos.push({
     id: 1 + 3 + 1,
-    secao: `${mist.numero}º ${mist.titulo}`,
+    secao: `Orações Iniciais`,
     nomeConta: 'Glória ao Pai',
     textoOracao: 'Glória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.'
   });
@@ -93,7 +93,7 @@ const constroiPassosMisterio = (misterio: keyof typeof dadosMisterios): PassoTer
   // Ó Meu Jesus
   passos.push({
     id: 1 + 3 + 1 + 1,
-    secao: `${mist.numero}º ${mist.titulo}`,
+    secao: `Orações Iniciais`,
     nomeConta: 'Ó Meu Jesus',
     textoOracao: 'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.'
   });
@@ -101,15 +101,15 @@ const constroiPassosMisterio = (misterio: keyof typeof dadosMisterios): PassoTer
   // Pai Nosso final do mistério
   passos.push({
     id: 1 + 3 + 1 + 1 + 1,
-    secao: `${mist.numero}º ${mist.titulo}`,
+      secao: `Orações Finais`,
     nomeConta: 'Pai Nosso',
-    textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mais livrai-nos do Mal. Amém.'
+    textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nous as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.'
   });
 
   // Ave-Maria final
   passos.push({
     id: 1 + 3 + 1 + 1 + 1 + 1,
-    secao: `${mist.numero}º ${mist.titulo}`,
+    secao: `Orações Finais`,
     nomeConta: 'Ave-Maria Final',
     textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.'
   });
@@ -117,7 +117,7 @@ const constroiPassosMisterio = (misterio: keyof typeof dadosMisterios): PassoTer
   // Salve Rainha
   passos.push({
     id: 1 + 3 + 1 + 1 + 1 + 1 + 1,
-    secao: 'Salve Rainha',
+    secao: `Orações Finais`,
     nomeConta: 'Salve Rainha',
     textoOracao: 'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.'
   });

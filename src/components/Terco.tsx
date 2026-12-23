@@ -142,7 +142,22 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
   const borderColor = isDarkMode ? BORDER_DARK : BORDER_LIGHT;
   const bgPrimary = isDarkMode ? BG_DARK : BG_LIGHT;
 
-  const passoAtual = passos[currentStep] ?? passos[0] ?? { secao: '', subtitulo: '', nomeConta: '', textoOracao: '' };
+  const passoAtual = passos[currentStep];
+
+  // Determina o título do card baseado no passo atual
+  let tituloCard = '';
+  if (!passoAtual) {
+    tituloCard = 'Orações Iniciais';
+  } else if (currentStep <= 5) {
+    // Contas iniciais: Sinal da Cruz, Pai-Nosso, 3 Ave-Marias e Glória
+    tituloCard = 'Orações Iniciais';
+  } else if (currentStep >= 7) {
+    // Contas finais: Pai-Nosso final, Ave-Maria Final, Salve Rainha
+    tituloCard = 'Orações Finais';
+  } else {
+    // Durante os mistérios - exibir título do mistério
+    tituloCard = passoAtual?.secao || 'Orações Iniciais';
+  }
   const porcentagem = calcularPorcentagem();
 
   return (
@@ -373,7 +388,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             marginBottom: '8px',
           }}
         >
-          {passoAtual?.secao}
+          {tituloCard}
         </div>
         {passoAtual.subtitulo && (
           <div
@@ -420,7 +435,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
                 border: `1px solid ${borderColor}`,
               }}
             >
-              Conta {currentStep + 1} de {passos.length}
+              {currentStep <= 5 ? 'Orações Iniciais' : `Conta ${currentStep + 1} de ${passos.length}`}
             </span>
           )}
         </div>

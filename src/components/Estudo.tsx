@@ -25,6 +25,12 @@ const TIPOS_FILTRO: Array<'Todos' | TipoDocumentoPapal> = [
 ]
 
 export default function Estudo() {
+  const isDarkMode =
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  const textColor = isDarkMode ? 'var(--text)' : 'var(--text-secondary)'
+  const cardBg = isDarkMode ? 'var(--card-bg)' : 'var(--bg)'
+  const borderColor = isDarkMode ? 'var(--border)' : 'var(--border)'
+
   /* ============ ABAS INTERNAS ============ */
   const [activeTab, setActiveTab] = useState<'catecismo' | 'documentos' | 'dogmas'>('catecismo')
 

@@ -602,13 +602,13 @@ export default function Bible() {
                     key={t.key}
                     onClick={() => setTranslation(t.key)}
                     className={`pill-btn ${isActive ? 'active' : ''}`}
-                    style={{
+ style={{
                       fontSize: '0.85rem',
                       padding: '10px 14px',
                       minHeight: '40px',
                       fontWeight: isActive ? 600 : 500,
-                      background: isActive ? '#9C7B43' : (isDark ? '#262320' : '#EAE5DC'),
-                      color: isActive ? '#FFFFFF' : (isDark ? '#EAE6DF' : '#2C2621'),
+                      background: isActive ? 'var(--accent-start)' : 'var(--card-bg)',
+                      color: isActive ? '#FFFFFF' : 'var(--text)',
                     }}
                   >
                     {t.label} ({t.language})
@@ -728,7 +728,7 @@ export default function Bible() {
                             padding: '10px 12px',
                             borderRadius: '10px',
                             border: 'none',
-                            background: active ? 'rgba(212, 175, 55, 0.14)' : 'transparent',
+                            background: active ? 'var(--bg-secondary, rgba(0,0,0,0.04))' : 'transparent',
                             color: active ? 'var(--accent-start)' : 'var(--text)',
                             fontWeight: active ? 700 : 500,
                             cursor: 'pointer',
@@ -848,7 +848,7 @@ export default function Bible() {
                     padding: highlightObj ? '6px 10px' : '0',
                     marginLeft: highlightObj ? '-8px' : '0',
                     marginRight: highlightObj ? '-8px' : '0',
-                    outline: isSelected ? '1px dashed rgba(156, 123, 67, 0.6)' : 'none',
+                    outline: isSelected ? '1px dashed var(--accent-start)' : 'none',
                   }}
                 >
                   {showVerseNumbers && (
@@ -902,7 +902,7 @@ export default function Bible() {
                   gap: '10px',
                   padding: '12px 16px',
                   borderRadius: '20px',
-                  backgroundColor: isDarkMode ? '#1C1A18' : '#F2EFE9',
+                  backgroundColor: 'var(--card-bg)',
                   border: '1px solid rgba(156, 123, 67, 0.45)',
                   boxShadow: '0 14px 36px rgba(0, 0, 0, 0.28)',
                   width: 'min(380px, 100%)',
@@ -915,7 +915,7 @@ export default function Bible() {
                   style={{
                     fontSize: '13px',
                     fontWeight: 600,
-                    color: isDarkMode ? '#EAE6DF' : '#2C2621',
+                    color: 'var(--text)',
                     marginRight: '4px',
                     whiteSpace: 'nowrap',
                   }}
@@ -941,9 +941,9 @@ export default function Bible() {
                           borderRadius: '50%',
                           backgroundColor: color.swatch,
                           border: isCurrent
-                            ? `3px solid ${isDarkMode ? '#FFFFFF' : '#2C2621'}`
-                            : '2px solid rgba(255, 255, 255, 0.75)',
-                          boxShadow: '0 2px 6px rgba(0,0,0,0.18)',
+                            ? '3px solid var(--accent-start)'
+                            : '1px solid var(--border)',
+                          boxShadow: 'var(--shadow-sm)',
                           cursor: 'pointer',
                           padding: 0,
                           display: 'inline-block',
@@ -966,8 +966,8 @@ export default function Bible() {
                     minHeight: '40px',
                     fontSize: '0.85rem',
                     fontWeight: 600,
-                    backgroundColor: 'rgba(244, 63, 94, 0.14)',
-                    color: isDarkMode ? '#FDA4AF' : '#BE123C',
+                    backgroundColor: 'var(--card-bg)',
+                    color: '#fff',
                     cursor: 'pointer',
                   }}
                 >
@@ -985,8 +985,8 @@ export default function Bible() {
                     minHeight: '40px',
                     fontSize: '0.85rem',
                     fontWeight: 600,
-                    backgroundColor: 'rgba(156, 123, 67, 0.18)',
-                    color: isDarkMode ? '#E0B866' : '#7A5E2E',
+                    backgroundColor: 'var(--card-bg)',
+                    color: 'var(--accent-start)',
                     cursor: 'pointer',
                   }}
                 >
@@ -1009,8 +1009,8 @@ export default function Bible() {
                     justifyContent: 'center',
                     fontSize: '15px',
                     fontWeight: 700,
-                    backgroundColor: isDarkMode ? 'rgba(255,255,255,0.1)' : 'rgba(44,38,33,0.1)',
-                    color: isDarkMode ? '#EAE6DF' : '#2C2621',
+backgroundColor: 'rgba(244, 63, 94, 0.14)',
+                    color: 'var(--text)',
                     cursor: 'pointer',
                     padding: 0,
                   }}

@@ -303,9 +303,9 @@ export default function Rosary() {
 
       <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap' }}>
         <span style={{ fontWeight: 700, color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase' }}>Mistério do dia:</span>
-        <span style={{ fontWeight: 700, color: mystery.color, fontSize: '1.15rem' }}>{mystery.label}</span>
+        <span style={{ fontWeight: 700, color: 'var(--accent-start)', fontSize: '1.15rem' }}>{mystery.label}</span>
         {isTodayMystery && (
-          <span style={{ fontSize: '0.8rem', color: '#27ae60', fontWeight: 700 }}> ● Hoje</span>
+          <span style={{ fontSize: '0.8rem', color: 'var(--accent-start)', fontWeight: 700 }}> ● Hoje</span>
         )}
       </div>
 
@@ -448,9 +448,9 @@ export default function Rosary() {
               padding: '6px 12px',
               fontSize: '0.9rem',
               borderRadius: 'var(--radius-xl)',
-              background: m.key === mystery.key ? m.color : 'var(--card-bg)',
+              background: m.key === mystery.key ? 'var(--accent-start)' : 'var(--card-bg)',
               color: m.key === mystery.key ? '#fff' : 'var(--text)',
-              border: `1px solid ${m.color}`,
+              border: `1px solid ${m.key === mystery.key ? 'var(--accent-end)' : 'var(--border)'}`,
               fontWeight: 700,
               fontFamily: 'var(--font-sans)',
               cursor: 'pointer',

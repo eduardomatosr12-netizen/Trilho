@@ -10,15 +10,6 @@ const DOC_SUBTITLE = 'Formação católica: Catecismo da Igreja Católica (CIC),
 const ACCENT_START = '#9C7B43'
 const ACCENT_END = '#C89D4C'
 const ACCENT_GRADIENT = `linear-gradient(135deg, ${ACCENT_START}, ${ACCENT_END})`
-const CARD_BG_LIGHT = '#F2EFE9'
-const CARD_BG_DARK = '#1C1A18'
-const TEXT_LIGHT = '#2C2621'
-const TEXT_DARK = '#EAE6DF'
-const TEXT_SECONDARY_LIGHT = '#7A7067'
-const TEXT_SECONDARY_DARK = '#8E877E'
-const BORDER_LIGHT = '#E7E2DA'
-const BORDER_DARK = '#2A2824'
-
 const FONT_SIZE_KEY = 'estudo_font_size'
 const FONT_MIN = 14
 const FONT_MAX = 24
@@ -74,14 +65,7 @@ export default function Estudo() {
     })
   }, [])
 
-  const isDarkMode =
-    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
-
-  const cardBg = isDarkMode ? CARD_BG_DARK : CARD_BG_LIGHT
-  const textColor = isDarkMode ? TEXT_DARK : TEXT_LIGHT
-  const textSecondary = isDarkMode ? TEXT_SECONDARY_DARK : TEXT_SECONDARY_LIGHT
-  const borderColor = isDarkMode ? BORDER_DARK : BORDER_LIGHT
-
+  
   const lineHeight = 1.85
 
   const fontLabel = fontSizePx <= 16 ? 'Pequena' : fontSizePx <= 20 ? 'Normal' : 'Grande'
@@ -111,8 +95,8 @@ export default function Estudo() {
     minHeight: '40px',
     fontSize: '0.85rem',
     fontWeight: '700',
-    backgroundColor: 'rgba(156, 123, 67, 0.14)',
-    color: isDarkMode ? '#FDA4AF' : '#BE123C',
+    backgroundColor: 'var(--card-bg)',
+    color: 'var(--accent-start)',
     cursor: 'pointer',
     marginTop: '6px',
   }
@@ -133,8 +117,8 @@ export default function Estudo() {
         margin: '0 auto',
         padding: '24px',
         minHeight: '100dvh',
-        backgroundColor: isDarkMode ? '#121110' : '#FAF8F5',
-        color: textColor,
+        backgroundColor: 'var(--bg)',
+        color: 'var(--text)',
         fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       }}
     >
@@ -144,9 +128,9 @@ export default function Estudo() {
           position: 'sticky',
           top: 0,
           zIndex: 30,
-          backgroundColor: isDarkMode ? '#121110' : '#FAF8F5',
+          backgroundColor: 'var(--bg)',
           paddingBottom: '16px',
-          borderBottom: `1px solid ${borderColor}`,
+          borderBottom: `1px solid var(--border)`,
         }}
       >
         <div
@@ -172,7 +156,7 @@ export default function Estudo() {
             >
               {DOC_TITLE}
             </h1>
-            <p style={{ fontSize: '0.95rem', color: textSecondary, margin: 0 }}>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', margin: 0 }}>
               {DOC_SUBTITLE}
             </p>
           </div>
@@ -193,9 +177,9 @@ export default function Estudo() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: 0,
-                backgroundColor: cardBg,
-                border: `1px solid ${borderColor}`,
-                color: textColor,
+                backgroundColor: 'var(--card-bg)',
+                border: `1px solid var(--border)`,
+                color: 'var(--text)',
                 fontFamily: 'inherit',
                 fontSize: '1rem',
                 fontWeight: 700,
@@ -205,7 +189,7 @@ export default function Estudo() {
             >
               A-
             </button>
-            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: textSecondary, minWidth: '64px', textAlign: 'center', whiteSpace: 'nowrap' }}>
+            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', minWidth: '64px', textAlign: 'center', whiteSpace: 'nowrap' }}>
               {fontLabel}
             </span>
             <button
@@ -223,9 +207,9 @@ export default function Estudo() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: 0,
-                backgroundColor: cardBg,
-                border: `1px solid ${borderColor}`,
-                color: textColor,
+                backgroundColor: 'var(--card-bg)',
+                border: `1px solid var(--border)`,
+                color: 'var(--text)',
                 fontFamily: 'inherit',
                 fontSize: '1rem',
                 fontWeight: 700,
@@ -254,10 +238,10 @@ export default function Estudo() {
                 onClick={() => setActiveTab(aba.id)}
                 style={{
                   ...pillBaseStyle,
-                  backgroundColor: isActive ? '#9C7B43' : (isDarkMode ? '#1C1A18' : '#F2EFE9'),
-                  color: isActive ? '#FFFFFF' : (isDarkMode ? '#EAE6DF' : '#2C2621'),
-                  border: isActive ? 'none' : `1px solid ${borderColor}`,
-                  boxShadow: isActive ? '0 4px 12px rgba(156, 123, 67, 0.35)' : 'none',
+                  backgroundColor: isActive ? 'var(--accent-start)' : 'var(--card-bg)',
+                  color: isActive ? '#FFFFFF' : 'var(--text)',
+                  border: isActive ? 'none' : `1px solid var(--border)`,
+                  boxShadow: isActive ? '0 4px 12px var(--accent-glow)' : 'none',
                 }}
               >
                 {aba.label}
@@ -371,7 +355,7 @@ export default function Estudo() {
               <p
                 style={{
                   fontSize: '1.05rem',
-                  color: textSecondary,
+                  color: 'var(--text-secondary)',
                   margin: '0 0 18px',
                   fontStyle: 'italic',
                 }}
@@ -395,7 +379,7 @@ export default function Estudo() {
                     alignItems: 'center',
                     gap: '6px',
                     fontSize: '0.9rem',
-                    color: textSecondary,
+                    color: 'var(--text-secondary)',
                     fontWeight: '600',
                   }}
                 >
@@ -407,7 +391,7 @@ export default function Estudo() {
                     alignItems: 'center',
                     gap: '6px',
                     fontSize: '0.9rem',
-                    color: textSecondary,
+                    color: 'var(--text-secondary)',
                     fontWeight: '600',
                   }}
                 >
@@ -508,7 +492,7 @@ export default function Estudo() {
                 maxWidth: '700px',
               }}
             >
-              <span style={{ fontSize: '1.2rem', color: textSecondary }}>🔍</span>
+              <span style={{ fontSize: '1.2rem', color: 'var(--text-secondary)' }}>🔍</span>
               <input
                 type="text"
                 aria-label="Buscar documento"
@@ -534,7 +518,7 @@ export default function Estudo() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: textSecondary,
+                    color: 'var(--text-secondary)',
                     fontSize: '1.25rem',
                     fontWeight: '700',
                     cursor: 'pointer',
@@ -564,17 +548,15 @@ export default function Estudo() {
                     key={tipo}
                     type="button"
                     onClick={() => setDocTypeFilter(tipo)}
-                    style={{
-                      ...pillBaseStyle,
-                      padding: '10px 16px',
-                      fontSize: '0.85rem',
-                      background: isActive ? ACCENT_GRADIENT : cardBg,
-                      border: `1px solid ${isActive ? ACCENT_END : borderColor}`,
-                      color: isActive ? '#fff' : textSecondary,
-                      boxShadow: isActive
-                        ? '0 4px 12px rgba(156, 123, 67, 0.35)'
-                        : 'inset 0 2px 4px rgba(44, 38, 33, 0.04)',
-                    }}
+                      style={{
+                        ...pillBaseStyle,
+                        padding: '10px 16px',
+                        fontSize: '0.85rem',
+                        background: isActive ? ACCENT_GRADIENT : 'var(--card-bg)',
+                        border: `1px solid ${isActive ? 'var(--accent-end)' : 'var(--border)'}`,
+                        color: isActive ? '#FFFFFF' : 'var(--text)',
+                        boxShadow: isActive ? '0 4px 12px var(--accent-glow)' : 'inset 0 2px 4px var(--shadow-inset)',
+                      }}
                   >
                     {tipo}
                   </button>
@@ -594,7 +576,7 @@ export default function Estudo() {
                   boxShadow: '0 10px 30px rgba(44, 38, 33, 0.06), inset 0 2px 4px rgba(44, 38, 33, 0.04)',
                 }}
               >
-                <p style={{ color: textSecondary, fontSize: '0.95rem', margin: 0 }}>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', margin: 0 }}>
                   Nenhum documento encontrado para "{docSearchQuery}".
                 </p>
               </div>
@@ -651,7 +633,7 @@ export default function Estudo() {
                       style={{
                         fontSize: '0.8rem',
                         fontWeight: '700',
-                        color: textSecondary,
+                        color: 'var(--text-secondary)',
                         textTransform: 'uppercase',
                         letterSpacing: '0.06em',
                       }}
@@ -675,7 +657,7 @@ export default function Estudo() {
                   <p
                     style={{
                       fontSize: '0.95rem',
-                      color: textSecondary,
+                      color: 'var(--text-secondary)',
                       margin: '0 0 14px',
                       fontStyle: 'italic',
                     }}
@@ -698,7 +680,7 @@ export default function Estudo() {
                         alignItems: 'center',
                         gap: '6px',
                         fontSize: '0.85rem',
-                        color: textSecondary,
+                        color: 'var(--text-secondary)',
                         fontWeight: '600',
                       }}
                     >
@@ -710,7 +692,7 @@ export default function Estudo() {
                         alignItems: 'center',
                         gap: '6px',
                         fontSize: '0.85rem',
-                        color: textSecondary,
+                        color: 'var(--text-secondary)',
                         fontWeight: '600',
                       }}
                     >

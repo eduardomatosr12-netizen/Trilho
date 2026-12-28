@@ -285,7 +285,7 @@ export default function Catecismo() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: isDarkMode ? '#121110' : '#FAF8F5', color: textColor }}>
+      <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg)', color: textColor }}>
         <div style={{ textAlign: 'center', padding: '32px', backgroundColor: cardBg, borderRadius: '20px', border: `1px solid ${borderColor}` }}>
           <p style={{ fontSize: '15px', fontWeight: 600, color: textSecondary, margin: 0 }}>Carregando o Catecismo...</p>
         </div>
@@ -295,7 +295,7 @@ export default function Catecismo() {
 
   if (error) {
     return (
-      <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: isDarkMode ? '#121110' : '#FAF8F5', color: textColor }}>
+      <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg)', color: textColor }}>
         <div style={{ textAlign: 'center', padding: '32px', backgroundColor: cardBg, borderRadius: '20px', border: `1px solid ${borderColor}` }}>
           <h1 style={{ fontSize: '18px', fontWeight: 700, color: '#BE123C', margin: '0 0 10px' }}>Erro</h1>
           <p style={{ color: textSecondary, margin: '0 0 16px' }}>{error}</p>
@@ -357,12 +357,12 @@ export default function Catecismo() {
     fontSize: '0.85rem',
     fontWeight: 600,
     backgroundColor: 'rgba(156, 123, 67, 0.16)',
-    color: isDarkMode ? '#E0B866' : '#7A5E2E',
+    color: 'var(--accent-start)',
     cursor: 'pointer',
   }
 
   const badgeStyle: React.CSSProperties = {
-    color: '#9C7B43',
+    color: 'var(--accent-start)',
     fontSize: '14px',
     fontWeight: 700,
   }
@@ -548,7 +548,7 @@ export default function Catecismo() {
                 <h3 style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '1.1rem', fontWeight: 700, color: textColor, margin: 0 }}>
                   {currentChapter?.titulo || currentChapter?.nome || `Capítulo ${activeChapterIndex + 1}`}
                 </h3>
-                <span style={{ display: 'inline-flex', alignItems: 'center', borderRadius: '9999px', padding: '4px 12px', backgroundColor: 'rgba(156, 123, 67, 0.15)', color: isDarkMode ? '#E0B866' : '#7A5E2E', fontSize: '12px', fontWeight: 600 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', borderRadius: '9999px', padding: '4px 12px', backgroundColor: 'rgba(156, 123, 67, 0.15)', color: 'var(--accent-start)', fontSize: '12px', fontWeight: 600 }}>
                   {currentParagrafos.length > 0
                     ? `§§ ${currentParagrafos[0].numero} a ${currentParagrafos[currentParagrafos.length - 1].numero} • ${currentParagrafos.length} ${currentParagrafos.length === 1 ? 'parágrafo' : 'parágrafos'}`
                     : 'Nenhum parágrafo'}

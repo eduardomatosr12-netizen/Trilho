@@ -160,7 +160,7 @@ export default function Prayers() {
       </div>
 
       {/* Terço component - renderizado quando a aba Terço estiver selecionada */}
-      {isTerçoCategory && <Terco darkMode={false} onVoltar={() => setCategory('comuns')} />}
+      {isTerçoCategory && <Terco onVoltar={() => setCategory('comuns')} />}
 
       {/* Lista de orações - para todas as outras categorias */}
       {!isTerçoCategory && filtered.length === 0 ? (

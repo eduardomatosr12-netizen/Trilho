@@ -502,8 +502,8 @@ Nova Anotação
             <div
               key={n.id}
               style={{
-                borderLeft: `4px solid ${n.color}`,
-                background: n.color + '1a',
+                borderLeft: '4px solid var(--accent-start)',
+                background: 'var(--card-bg)',
                 padding: '16px 20px',
                 borderRadius: 'var(--radius-xl)',
                 border: '1px solid var(--border)',
@@ -534,13 +534,13 @@ Nova Anotação
                   style={{
                     fontSize: '0.75rem',
                     fontWeight: 700,
-                    color: n.color,
+                    color: 'var(--accent-start)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.08em',
                     padding: '2px 8px',
                     borderRadius: 'var(--radius-md)',
-                    background: n.color + '33',
-                    border: `1px solid ${n.color}66`,
+                    background: 'rgba(156, 123, 67, 0.14)',
+                    border: `1px solid var(--border)`,
                   }}
                 >
                   {COLOR_LABEL[n.color] || n.color}

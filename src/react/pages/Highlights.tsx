@@ -320,13 +320,7 @@ export default function Highlights() {
               key={c.value}
               onClick={() => setColorFilter(c.value)}
               className={`pill-btn ${colorFilter === c.value ? 'active' : ''}`}
-              style={{
-                padding: '10px 14px',
-                minHeight: '40px',
-                fontSize: '0.85rem',
-                background: c.value,
-                color: c.value === '#FFF9C4' ? '#666' : '#333',
-              }}
+              style={{ padding: '10px 14px', minHeight: '40px', fontSize: '0.85rem', background: c.value, color: c.value === '#FFF9C4' ? 'var(--text-secondary)' : 'var(--text)' }}
             >
               {c.label}
             </button>
@@ -436,8 +430,8 @@ export default function Highlights() {
                     letterSpacing: '0.08em',
                     padding: '2px 8px',
                     borderRadius: 'var(--radius-md)',
-                    background: colorRgb + '33',
-                    border: `1px solid ${colorRgb}66`,
+                    background: 'rgba(156, 123, 67, 0.14)',
+                    border: `1px solid var(--border)`,
                   }}
                 >
                   {COLOR_LABEL[h.color] || h.color}

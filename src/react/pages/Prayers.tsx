@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext';
 import {
   ORACOES_CATEGORIAS,
@@ -93,42 +93,140 @@ function OracaoSecoes({ oracao, fontSizePx, lineHeight }: {
   lineHeight: number;
 }) {
   const secoes = oracao.secoes ?? [];
-  const [activeSecao, setActiveSecao] = useState<string>(secoes[0]?.id ?? '');
+  const [activeHour, setActiveHour] = useState<string>(secoes[0]?.id ?? 'matinas');
+  const tabsBarRef = useRef<HTMLDivElement | null>(null);
+  const topoLeituraRef = useRef<HTMLDivElement | null>(null);
 
-  const irParaSecao = (id: string) => {
-    setActiveSecao(id);
-    const alvo = document.getElementById(`oracoes-sec-${oracao.id}-${id}`);
-    if (alvo) {
-      alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const activeIndex = Math.max(0, secoes.findIndex((s) => s.id === activeHour));
+  const secaoAtiva = secoes[activeIndex];
+
+  const tabDomId = (id: string) => `oracoes-tab-${oracao.id}-${id}`;
+  const panelDomId = (id: string) => `oracoes-tabpanel-${oracao.id}-${id}`;
+
+  const centralizarPillAtiva = (id: string) => {
+    const nav = tabsBarRef.current;
+    const botao = document.getElementById(tabDomId(id));
+    if (!nav || !botao) return;
+    const destino = botao.offsetLeft - nav.clientWidth / 2 + botao.offsetWidth / 2;
+    nav.scrollTo({ left: Math.max(0, destino), behavior: 'smooth' });
+  };
+
+  const rolarParaTopoLeitura = () => {
+    const topo = topoLeituraRef.current;
+    const mobileHeader = document.querySelector('.mobile-header') as HTMLElement | null;
+    const headerVisivel =
+      mobileHeader !== null && window.getComputedStyle(mobileHeader).display !== 'none';
+    const respiroTopo = headerVisivel ? mobileHeader.getBoundingClientRect().height + 12 : 16;
+
+    const destinoJanela = topo
+      ? Math.max(0, window.scrollY + topo.getBoundingClientRect().top - respiroTopo)
+      : 0;
+    window.scrollTo({ top: destinoJanela, behavior: 'smooth' });
+
+    let pai = topo?.parentElement ?? null;
+    while (pai) {
+      const overflowY = window.getComputedStyle(pai).overflowY;
+      if ((overflowY === 'auto' || overflowY === 'scroll') && pai.scrollHeight > pai.clientHeight) {
+        const deslocamento = topo
+          ? topo.getBoundingClientRect().top - pai.getBoundingClientRect().top
+          : 0;
+        pai.scrollTo({ top: Math.max(0, pai.scrollTop + deslocamento - 12), behavior: 'smooth' });
+      }
+      pai = pai.parentElement;
     }
   };
 
+  const selecionarHora = (id: string, focarAba = false) => {
+    setActiveHour(id);
+    requestAnimationFrame(() => {
+      centralizarPillAtiva(id);
+      rolarParaTopoLeitura();
+      if (focarAba) {
+        document.getElementById(tabDomId(id))?.focus();
+      }
+    });
+  };
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let proximoIndice: number | null = null;
+    if (e.key === 'ArrowRight') {
+      proximoIndice = (index + 1) % secoes.length;
+    } else if (e.key === 'ArrowLeft') {
+      proximoIndice = (index - 1 + secoes.length) % secoes.length;
+    } else if (e.key === 'Home') {
+      proximoIndice = 0;
+    } else if (e.key === 'End') {
+      proximoIndice = secoes.length - 1;
+    }
+    if (proximoIndice !== null) {
+      e.preventDefault();
+      selecionarHora(secoes[proximoIndice].id, true);
+    }
+  };
+
+  if (!secaoAtiva) return null;
+
+  const horaAnterior = activeIndex > 0 ? secoes[activeIndex - 1] : null;
+  const proximaHora = activeIndex < secoes.length - 1 ? secoes[activeIndex + 1] : null;
+
   return (
-    <div className="oracoes-secoes-wrap">
-      <nav className="oracoes-chips" aria-label={`Partes de ${oracao.titulo}`}>
-        {secoes.map((s) => (
+    <div className="oracoes-secoes-wrap" ref={topoLeituraRef}>
+      <div
+        ref={tabsBarRef}
+        className="oracoes-chips"
+        role="tablist"
+        aria-label={`Horas do ${oracao.titulo}`}
+      >
+        {secoes.map((s, idx) => {
+          const ativa = s.id === secaoAtiva.id;
+          return (
+            <button
+              key={s.id}
+              id={tabDomId(s.id)}
+              type="button"
+              role="tab"
+              aria-selected={ativa}
+              aria-controls={panelDomId(s.id)}
+              tabIndex={ativa ? 0 : -1}
+              className={`oracoes-chip ${ativa ? 'oracoes-chip-ativa' : ''}`}
+              onClick={() => selecionarHora(s.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
+            >
+              {s.titulo}
+            </button>
+          );
+        })}
+      </div>
+      <section
+        id={panelDomId(secaoAtiva.id)}
+        role="tabpanel"
+        aria-labelledby={tabDomId(secaoAtiva.id)}
+        tabIndex={0}
+        className="oracoes-secao"
+      >
+        <h3 className="oracoes-secao-titulo">{secaoAtiva.titulo}</h3>
+        {renderBlocos(secaoAtiva.blocos, fontSizePx, lineHeight)}
+      </section>
+      <div className="oracoes-nav-rodape">
+        {horaAnterior && (
           <button
-            key={s.id}
             type="button"
-            className={`oracoes-chip ${activeSecao === s.id ? 'oracoes-chip-ativa' : ''}`}
-            aria-current={activeSecao === s.id ? 'true' : undefined}
-            onClick={() => irParaSecao(s.id)}
+            className="oracoes-nav-btn"
+            onClick={() => selecionarHora(horaAnterior.id)}
           >
-            {s.titulo}
+            {`← Anterior: ${horaAnterior.titulo}`}
           </button>
-        ))}
-      </nav>
-      {secoes.map((s) => (
-        <section
-          key={s.id}
-          id={`oracoes-sec-${oracao.id}-${s.id}`}
-          className="oracoes-secao"
-          aria-label={s.titulo}
-        >
-          <h3 className="oracoes-secao-titulo">{s.titulo}</h3>
-          {renderBlocos(s.blocos, fontSizePx, lineHeight)}
-        </section>
-      ))}
+        )}
+        {proximaHora && (
+          <button
+            type="button"
+            className="oracoes-nav-btn oracoes-nav-prox"
+            onClick={() => selecionarHora(proximaHora.id)}
+          >
+            {`Próxima: ${proximaHora.titulo} →`}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

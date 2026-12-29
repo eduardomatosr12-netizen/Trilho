@@ -19,6 +19,7 @@
   --accent-end: #B89352;
   --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-end));
   --accent-glow: rgba(156, 123, 67, 0.35);
+  --gold: #8A6A1F;
   --inverse: #FFFFFF;
   --wine: #8C2D38;
 
@@ -35,18 +36,19 @@
 /* --- Variáveis de tema: Modo Escuro (Vigília / Noite) --- */
 .dark {
   color-scheme: dark;
-  --bg: #121110;
-  --sidebar-bg: #1C1A18;
-  --card-bg: #1C1A18;
-  --card-secondary: #171614;
-  --text: #EAE6DF;
-  --text-secondary: #8E877E;
-  --border: #2A2824;
-  --accent-start: #C89D4C;
-  --accent-end: #E0B866;
+  --bg: #0D0D0D;
+  --sidebar-bg: #0D0D0D;
+  --card-bg: #141414;
+  --card-secondary: #1B1916;
+  --text: #F5F3EE;
+  --text-secondary: #A8A095;
+  --border: #2A2722;
+  --accent-start: #D4AF37;
+  --accent-end: #E6C55C;
   --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-end));
-  --accent-glow: rgba(200, 157, 76, 0.35);
-  --inverse: #121110;
+  --accent-glow: rgba(212, 175, 55, 0.3);
+  --gold: #D4AF37;
+  --inverse: #0D0D0D;
   --wine: #B54A56;
 
   --radius-xl: 16px;
@@ -57,6 +59,28 @@
   --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.55);
   --shadow-inset: inset 0 2px 4px rgba(255, 255, 255, 0.03);
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .nav-btn.active,
+.dark .btn-primary,
+.dark .tab-btn.active,
+.dark .pill-btn.active,
+.dark .bead.active,
+.dark .rosary-btn.primary {
+  color: #0D0D0D;
+}
+
+.dark .font-btn:hover,
+.dark .rosary-btn:hover {
+  color: #0D0D0D;
+}
+
+.dark .card.active,
+.dark .card.active h2,
+.dark .card.active h3,
+.dark .card.active p,
+.dark .card.active span {
+  color: #0D0D0D !important;
 }
 
 /* --- Base --- */

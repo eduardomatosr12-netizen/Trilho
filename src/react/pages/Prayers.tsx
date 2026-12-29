@@ -1,51 +1,180 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext';
-import { ORACOES_CATEGORIAS } from '@/data/oracoes';
-import Terco from '@/components/Terco';
+import {
+  ORACOES_CATEGORIAS,
+  type BlocoOracao,
+  type CategoriaOracao,
+  type Oracao,
+} from '@/data/oracoes';
+import './Prayers.css';
 
-export default function Prayers() {
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState<'terço' | 'comuns' | 'nossa_senhora' | 'santos' | 'anjos' | 'novenas' | 'eucaristicas' | 'ladainhas'>('terço');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-  const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } = useReadingSettings();
+const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large'];
 
-  const isTerçoCategory =
-    category !== 'Todas' && typeof category === 'string' && category === 'terço';
+const FONT_LABEL: Record<FontSize, string> = {
+  small: 'Normal',
+  medium: 'Grande',
+  large: 'Muito grande',
+};
 
-  const filtered = useMemo(() => {
-    if (isTerçoCategory) {
-      return [];
+function normalizar(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function contarInvocacoes(oracao: Oracao): number {
+  let total = 0;
+  for (const b of oracao.blocos ?? []) {
+    if (b.tipo === 'invocacao') total += 1;
+  }
+  for (const secao of oracao.secoes ?? []) {
+    for (const b of secao.blocos) {
+      if (b.tipo === 'invocacao') total += 1;
     }
+  }
+  return total;
+}
 
-    const normalizar = (item: any) => ({
-      ...item,
-      texto: typeof item.texto === 'string' ? item.texto : (item.oracaoInicial || ''),
-    });
-
-    const cat = ORACOES_CATEGORIAS.find((c) => c.id === category);
-    if (!cat || category === 'Todas') {
-      const allItems: any[] = [];
-      ORACOES_CATEGORIAS.forEach((c) => {
-        if (c.id !== 'terço') {
-          allItems.push(...c.itens);
-        }
-      });
-      return allItems.map(normalizar);
+function renderBlocos(blocos: BlocoOracao[], fontSizePx: number, lineHeight: number) {
+  return blocos.map((b, idx) => {
+    const key = `bloco-${idx}`;
+    switch (b.tipo) {
+      case 'invocacao':
+        return (
+          <p key={key} className="oracoes-inv" style={{ fontSize: fontSizePx, lineHeight }}>
+            {b.texto + ', '}
+            <span className="oracoes-resp">{b.resposta}</span>
+            {'.'}
+          </p>
+        );
+      case 'vr':
+        return (
+          <div key={key} className="oracoes-vr" style={{ fontSize: fontSizePx, lineHeight }}>
+            <p className="oracoes-v">{b.v}</p>
+            <p className="oracoes-r">{b.r}</p>
+          </div>
+        );
+      case 'paragrafo':
+        return (
+          <p key={key} className="oracoes-paragrafo" style={{ fontSize: fontSizePx, lineHeight }}>
+            {b.texto}
+          </p>
+        );
+      case 'estrofe':
+        return (
+          <div key={key} className="oracoes-estrofe" style={{ fontSize: fontSizePx, lineHeight }}>
+            {b.versos.map((verso, vIdx) => (
+              <span key={`verso-${vIdx}`} className="oracoes-verso">
+                {verso}
+              </span>
+            ))}
+          </div>
+        );
+      case 'nota':
+        return (
+          <p
+            key={key}
+            className="oracoes-nota"
+            style={{ fontSize: Math.max(14, fontSizePx - 2), lineHeight: 1.65 }}
+          >
+            {b.texto}
+          </p>
+        );
+      default:
+        return null;
     }
+  });
+}
 
-    return cat.itens.map(normalizar).filter((p) => {
-      const matchesSearch =
-        p.titulo.toLowerCase().includes(search.toLowerCase()) ||
-        p.texto.toLowerCase().includes(search.toLowerCase());
-      return matchesSearch;
-    });
-  }, [search, category]);
+function OracaoSecoes({ oracao, fontSizePx, lineHeight }: {
+  oracao: Oracao;
+  fontSizePx: number;
+  lineHeight: number;
+}) {
+  const secoes = oracao.secoes ?? [];
+  const [activeSecao, setActiveSecao] = useState<string>(secoes[0]?.id ?? '');
 
-  const toggle = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id));
+  const irParaSecao = (id: string) => {
+    setActiveSecao(id);
+    const alvo = document.getElementById(`oracoes-sec-${oracao.id}-${id}`);
+    if (alvo) {
+      alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
-  const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large'];
+  return (
+    <div className="oracoes-secoes-wrap">
+      <nav className="oracoes-chips" aria-label={`Partes de ${oracao.titulo}`}>
+        {secoes.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            className={`oracoes-chip ${activeSecao === s.id ? 'oracoes-chip-ativa' : ''}`}
+            aria-current={activeSecao === s.id ? 'true' : undefined}
+            onClick={() => irParaSecao(s.id)}
+          >
+            {s.titulo}
+          </button>
+        ))}
+      </nav>
+      {secoes.map((s) => (
+        <section
+          key={s.id}
+          id={`oracoes-sec-${oracao.id}-${s.id}`}
+          className="oracoes-secao"
+          aria-label={s.titulo}
+        >
+          <h3 className="oracoes-secao-titulo">{s.titulo}</h3>
+          {renderBlocos(s.blocos, fontSizePx, lineHeight)}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export default function Prayers() {
+  const [category, setCategory] = useState<CategoriaOracao>('comuns');
+  const [search, setSearch] = useState('');
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+  const { fontSize, fontSizePx, lineHeight, setFontSize } = useReadingSettings();
+
+  const categoriaAtual = useMemo(
+    () => ORACOES_CATEGORIAS.find((c) => c.id === category) ?? ORACOES_CATEGORIAS[0],
+    [category]
+  );
+
+  const filtradas = useMemo(() => {
+    const termo = normalizar(search.trim());
+    if (!termo) return categoriaAtual.itens;
+    return categoriaAtual.itens.filter((o) =>
+      normalizar(`${o.titulo} ${o.subtitulo ?? ''} ${o.texto}`).includes(termo)
+    );
+  }, [categoriaAtual, search]);
+
+  const toggle = (id: string) => {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
+  const abrirTodasFiltradas = () => {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      filtradas.forEach((o) => next.add(o.id));
+      return next;
+    });
+  };
+
+  const fecharTodas = () => {
+    setOpenIds(new Set());
+  };
 
   const increaseFont = () => {
     const i = FONT_ORDER.indexOf(fontSize);
@@ -58,161 +187,194 @@ export default function Prayers() {
   };
 
   return (
-    <section className="page-content">
-      <div className="page-header">
-        <div className="header-row">
-          <div className="title-block">
-            <h1 className="page-title">Orações Católicas</h1>
-            <p className="page-subtitle">
-              Oração tradicional da Igreja para rezar em qualquer momento.
-            </p>
-          </div>
-          <div className="font-row">
-            <button onClick={decreaseFont} className="font-btn" title="Diminuir fonte">A−</button>
-            <span className="font-size-value">
-              {fontSize === 'small' ? 'Normal' : fontSize === 'medium' ? 'Grande' : 'Muito grande'}
-            </span>
-            <button onClick={increaseFont} className="font-btn" title="Aumentar fonte">A+</button>
-          </div>
+    <section className="page-content oracoes-page" aria-label="Orações católicas">
+      <header className="oracoes-header">
+        <div className="oracoes-header-texto">
+          <span className="oracoes-eyebrow">Devoção e Tradição</span>
+          <h1 className="oracoes-title">Orações Católicas</h1>
+          <p className="oracoes-subtitle">
+            Orações tradicionais e ladainhas completas, com todas as respostas escritas por extenso.
+          </p>
+          <p className="oracoes-dica-terco">
+            O Terço está disponível na aba <strong>Terço</strong>, no menu lateral.
+          </p>
         </div>
-      </div>
-
-      {/* Search bar - oculto quando a aba Terço está ativa */}
-      {!isTerçoCategory && (
-        <div
-          style={{
-            position: 'relative',
-            width: '100%',
-            marginBottom: '1rem',
-          }}
-        >
-          <svg
-            className="search-icon"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              left: '14px',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              width: '18px',
-              height: '18px',
-              color: 'var(--text-secondary)',
-              pointerEvents: 'none',
-            }}
+        <div className="oracoes-fonte" role="group" aria-label="Tamanho da fonte">
+          <button
+            type="button"
+            onClick={decreaseFont}
+            className="oracoes-font-btn"
+            title="Diminuir fonte"
+            aria-label="Diminuir fonte"
+            disabled={fontSize === FONT_ORDER[0]}
           >
-            <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2" fill="none" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <input
-            type="text"
-            aria-label="Buscar oração"
-            inputMode="search"
-            autoComplete="off"
-            placeholder="Buscar oração…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="prayer-search"
-            style={{
-              width: '100%',
-              padding: '10px 14px 10px 44px',
-              fontSize: '0.95rem',
-              borderRadius: 'var(--radius-2xl)',
-              border: '1px solid var(--border)',
-              background: 'var(--card-bg)',
-              color: 'var(--text)',
-              boxSizing: 'border-box',
-            }}
-          />
-          {search && (
+            A−
+          </button>
+          <span className="oracoes-font-label">{FONT_LABEL[fontSize]}</span>
+          <button
+            type="button"
+            onClick={increaseFont}
+            className="oracoes-font-btn"
+            title="Aumentar fonte"
+            aria-label="Aumentar fonte"
+            disabled={fontSize === FONT_ORDER[FONT_ORDER.length - 1]}
+          >
+            A+
+          </button>
+        </div>
+      </header>
+
+      <div className="oracoes-pills" role="group" aria-label="Categorias de orações">
+        {ORACOES_CATEGORIAS.map((c) => {
+          const ativo = c.id === category;
+          return (
             <button
+              key={c.id}
               type="button"
-              onClick={() => setSearch('')}
-              aria-label="Limpar busca"
-              style={{
-                position: 'absolute',
-                right: '12px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--text-secondary)',
-                fontSize: '1.1rem',
-                lineHeight: 1,
-                cursor: 'pointer',
-                padding: '10px',
-                minWidth: '40px',
-                minHeight: '40px',
+              className={`oracoes-pill ${ativo ? 'oracoes-pill-ativo' : ''}`}
+              aria-pressed={ativo}
+              onClick={() => {
+                setCategory(c.id);
+                setSearch('');
+                setOpenIds(new Set());
               }}
             >
-              ×
+              {c.titulo}
+              <span className="oracoes-pill-count">{c.itens.length}</span>
             </button>
-          )}
-        </div>
-      )}
+          );
+        })}
+      </div>
+      <p className="oracoes-categoria-desc">{categoriaAtual.descricao}</p>
 
-      {/* Category filter pills */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginBottom: '1.5rem' }}>
-        {['terço', 'comuns', 'nossa_senhora', 'santos', 'anjos', 'novenas', 'eucaristicas', 'ladainhas'].map((catId) => (
-          <button
-            key={catId}
-            className={`pill-btn ${category === catId ? 'active' : ''}`}
-            onClick={() => setCategory(catId)}
+      <div className="oracoes-toolbar">
+        <div className="oracoes-search-wrap">
+          <svg
+            className="oracoes-search-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            width="18"
+            height="18"
           >
-            {catId === 'terço' ? 'Terço' : catId === 'comuns' ? 'Comuns' : catId === 'nossa_senhora' ? 'Nossa Senhora' : catId === 'santos' ? 'Santos' : catId === 'anjos' ? 'Anjos' : catId === 'novenas' ? 'Novenas' : catId === 'eucaristicas' ? 'Eucarísticas' : catId === 'ladainhas' ? 'Ladainhas' : catId}
+            <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2" fill="none" />
+            <line
+              x1="21"
+              y1="21"
+              x2="16.65"
+              y2="16.65"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          <input
+            type="search"
+            aria-label="Buscar oração"
+            autoComplete="off"
+            placeholder="Buscar oração ou trecho…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="oracoes-search"
+          />
+        </div>
+        <div className="oracoes-bulk">
+          <button
+            type="button"
+            className="oracoes-bulk-btn"
+            onClick={abrirTodasFiltradas}
+            disabled={filtradas.length === 0}
+          >
+            Abrir todas
           </button>
-        ))}
+          <button
+            type="button"
+            className="oracoes-bulk-btn"
+            onClick={fecharTodas}
+            disabled={openIds.size === 0}
+          >
+            Fechar todas
+          </button>
+        </div>
       </div>
 
-      {/* Terço component - renderizado quando a aba Terço estiver selecionada */}
-      {isTerçoCategory && <Terco onVoltar={() => setCategory('comuns')} />}
+      <p className="oracoes-contagem" aria-live="polite">
+        {filtradas.length === 1
+          ? '1 oração encontrada'
+          : `${filtradas.length} orações encontradas`}
+      </p>
 
-      {/* Lista de orações - para todas as outras categorias */}
-      {!isTerçoCategory && filtered.length === 0 ? (
-        <p style={{ color: 'var(--text-secondary)' }}>Nenhuma oração encontrada.</p>
-      ) : !isTerçoCategory && filtered.length > 0 ? (
-        <div className="prayer-list">
-          {filtered.map((p) => {
-            const isExpanded = expandedId === p.id;
+      {filtradas.length === 0 ? (
+        <div className="oracoes-vazio">
+          Nenhuma oração encontrada em {categoriaAtual.titulo} para &quot;{search}&quot;.
+        </div>
+      ) : (
+        <div className="oracoes-lista">
+          {filtradas.map((o) => {
+            const isOpen = openIds.has(o.id);
+            const headerId = `oracoes-btn-${o.id}`;
+            const panelId = `oracoes-panel-${o.id}`;
+            const totalInv = contarInvocacoes(o);
             return (
-              <div
-                key={p.id}
-                className={`prayer-item ${isExpanded ? 'expanded' : ''}`}
-                role="button"
-                tabIndex={0}
-                aria-label={p.titulo}
-                aria-expanded={isExpanded}
-                onClick={() => toggle(p.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    toggle(p.id)
-                  }
-                }}
-              >
-                <div className="prayer-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <h4>{p.titulo}</h4>
+              <article key={o.id} className={`oracoes-card ${isOpen ? 'oracoes-card-aberto' : ''}`}>
+                <h2 className="oracoes-card-heading">
                   <button
-                    className="prayer-toggle"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggle(p.id);
-                    }}
-                    aria-label={isExpanded ? 'Ocultar' : 'Ler oração'}
+                    id={headerId}
+                    type="button"
+                    className="oracoes-card-btn"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggle(o.id)}
                   >
-                    {isExpanded ? '▲' : '▼'}
+                    <span className="oracoes-card-titulos">
+                      <span className="oracoes-card-titulo">{o.titulo}</span>
+                      {o.subtitulo && <span className="oracoes-card-subtitulo">{o.subtitulo}</span>}
+                    </span>
+                    <span className="oracoes-card-meta">
+                      {totalInv > 0 && (
+                        <span className="oracoes-badge">{totalInv} invocações</span>
+                      )}
+                      <svg
+                        className={`oracoes-chevron ${isOpen ? 'oracoes-chevron-aberto' : ''}`}
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        aria-hidden="true"
+                      >
+                        <polyline
+                          points="6 9 12 15 18 9"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
                   </button>
-                </div>
-                {isExpanded && (
-                  <div className="reading-card" style={{ lineHeight, marginTop: '10px', padding: '24px 26px' }}>
-                    <p style={{ fontSize: `${fontSizePx}px`, lineHeight, margin: `0 0 ${lineSpacing === 'compact' ? '0.6rem' : '1.2rem'} 0`, whiteSpace: 'pre-line' }}>{p.texto}</p>
+                </h2>
+                {isOpen && (
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={headerId}
+                    className="oracoes-painel"
+                  >
+                    {o.secoes ? (
+                      <OracaoSecoes
+                        oracao={o}
+                        fontSizePx={fontSizePx}
+                        lineHeight={lineHeight}
+                      />
+                    ) : (
+                      renderBlocos(o.blocos ?? [], fontSizePx, lineHeight)
+                    )}
                   </div>
                 )}
-              </div>
+              </article>
             );
           })}
         </div>
-      ) : null}
+      )}
     </section>
   );
 }

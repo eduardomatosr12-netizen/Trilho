@@ -13,6 +13,8 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
       },
       manifest: {
         name: 'Trilho — Bíblia, Liturgia e Orações Católicas',

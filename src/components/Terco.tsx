@@ -1,5 +1,12 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { PassoTerco, TipoTercoId, todosTerços } from '../data/tercos';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import {
+  PassoTerco,
+  TipoTercoId,
+  MisterioTercoId,
+  todosTerços,
+  constroiPassosMarianos,
+  getMisterioDoDia
+} from '../data/tercos';
 
 const ACCENT_START = 'var(--accent-start)';
 const ACCENT_END = 'var(--accent-end)';
@@ -18,18 +25,12 @@ const NomesTerços = [
   { id: 'santas-chagas', nome: 'Santas Chagas' }
 ] as const;
 
-const NomesMistérios = ['Gozosos', 'Dolorosos', 'Gloriosos', 'Luminosos'] as const;
-
-// Mapeamento do dia da semana para os 4 conjuntos de mistérios
-const mistériosPorDia = [
-  'gloriosos',  // Domingo
-  'gozosos',    // Segunda-feira
-  'dolorosos',  // Terça-feira
-  'luminosos',  // Quarta-feira
-  'gozosos',    // Quinta-feira
-  'dolorosos',  // Sexta-feira
-  'gloriosos'   // Sábado
-] as const;
+const ROTULOS_MISTERIOS: Record<MisterioTercoId, string> = {
+  gozosos: 'Gozosos',
+  dolorosos: 'Dolorosos',
+  gloriosos: 'Gloriosos',
+  luminosos: 'Luminosos'
+};
 
 interface TercoProps {
   darkMode?: boolean;
@@ -38,28 +39,38 @@ interface TercoProps {
 
 export const Terco: React.FC<TercoProps> = ({ onVoltar }) => {
   const [tipoTerco, setTipoTerco] = useState<TipoTercoId>('mariano');
-  const [misterioSelecionado, setMisterioSelecionado] = useState<'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos'>('gozosos');
-  const [passos, setPassos] = useState<PassoTerco[]>(todosTerços.mariano.passos);
+  const [mistérioDoDia, setMistérioDoDia] = useState<MisterioTercoId>(() => getMisterioDoDia());
+  const [misterioSelecionado, setMisterioSelecionado] = useState<MisterioTercoId>(() => getMisterioDoDia());
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [mistérioDoDia, setMistérioDoDia] = useState<'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos'>('gozosos');
 
-  // Determina o mistério do dia baseado na data (auto)
-  useEffect(() => {
-    const dia = new Date().getDay();
-    setMistérioDoDia(mistériosPorDia[dia]);
-  }, []);
-
-  // Quando o tipo de Terço muda, atualiza o mistério automático
-  useEffect(() => {
-    // Se ainda não há um mistério manual selecionado, usa o do dia
-    if (misterioSelecionado === 'gozosos') {
-      setMisterioSelecionado(mistérioDoDia);
+  const passos = useMemo<PassoTerco[]>(() => {
+    if (tipoTerco === 'mariano') {
+      return constroiPassosMarianos(misterioSelecionado);
     }
-    const novosPassos = todosTerços[tipoTerco]?.passos || [];
-    setPassos(novosPassos);
-    setCurrentStep(0);
-  }, [tipoTerco, mistérioDoDia, misterioSelecionado]);
+    return todosTerços[tipoTerco]?.passos || [];
+  }, [tipoTerco, misterioSelecionado]);
+
+  useEffect(() => {
+    const atualizarMisterioDoDia = () => {
+      const doDia = getMisterioDoDia();
+      setMistérioDoDia(prevDia => {
+        if (prevDia !== doDia) {
+          setMisterioSelecionado(prevSel => (prevSel === prevDia ? doDia : prevSel));
+          setCurrentStep(0);
+          return doDia;
+        }
+        return prevDia;
+      });
+    };
+
+    const interval = setInterval(atualizarMisterioDoDia, 60000);
+    window.addEventListener('focus', atualizarMisterioDoDia);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', atualizarMisterioDoDia);
+    };
+  }, []);
 
   const calcularPorcentagem = useCallback(() => {
     if (passos.length <= 1) return 0;
@@ -96,9 +107,20 @@ export const Terco: React.FC<TercoProps> = ({ onVoltar }) => {
 
   const handleTipoTercoChange = useCallback((novoTipo: TipoTercoId) => {
     setTipoTerco(novoTipo);
-    const novosPassos = todosTerços[novoTipo]?.passos || [];
-    setPassos(novosPassos);
+    if (novoTipo === 'mariano') {
+      const doDia = getMisterioDoDia();
+      setMistérioDoDia(doDia);
+      setMisterioSelecionado(doDia);
+    }
     setCurrentStep(0);
+    setIsAnimating(false);
+  }, []);
+
+  const handleMisterioChange = useCallback((novoMisterio: MisterioTercoId) => {
+    setTipoTerco('mariano');
+    setMisterioSelecionado(novoMisterio);
+    setCurrentStep(0);
+    setIsAnimating(false);
   }, []);
 
   const handleCircleClick = useCallback(() => {
@@ -176,43 +198,78 @@ export const Terco: React.FC<TercoProps> = ({ onVoltar }) => {
         >
           Terço
         </h1>
-        {/* Seletor de Mistérios - pills discretas abaixo do título */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '8px',
-            marginTop: '8px',
-            padding: '4px',
-            background: 'var(--card-bg)',
-            border: '1px solid var(--border)',
-            borderRadius: 'var(--radius-xl)',
-          }}
-        >
-          {['gozosos', 'luminosos', 'dolorosos', 'gloriosos'].map((m) => {
-            const rotulo = m === 'gozosos' ? 'Gozosos' : m === 'luminosos' ? 'Luminosos' : m === 'dolorosos' ? 'Dolorosos' : 'Gloriosos';
-            const isSelecionado = misterioSelecionado === m;
-            return (
-              <button
-                key={m}
-                style={{
-                  padding: '6px 12px',
-                  fontSize: '0.85rem',
-                  fontWeight: '500',
-                  color: isSelecionado ? '#fff' : TEXT_SECONDARY,
-                  background: isSelecionado ? ACCENT_GRADIENT : 'transparent',
-                  border: `1px solid ${isSelecionado ? ACCENT_END : BORDER_COLOR}`,
-                  borderRadius: '20px',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                }}
-                onClick={() => setMisterioSelecionado(m as 'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos')}
-              >
-                {rotulo}
-              </button>
-            );
-          })}
-        </div>
+        {tipoTerco === 'mariano' && (
+          <>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '8px',
+                marginTop: '8px',
+                padding: '4px',
+                background: CARD_BG,
+                border: `1px solid ${BORDER_COLOR}`,
+                borderRadius: '24px',
+              }}
+            >
+              {(['gozosos', 'dolorosos', 'gloriosos', 'luminosos'] as const).map((m) => {
+                const isSelecionado = misterioSelecionado === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => handleMisterioChange(m)}
+                    aria-pressed={isSelecionado}
+                    style={{
+                      padding: '6px 14px',
+                      fontSize: '0.85rem',
+                      fontWeight: isSelecionado ? '700' : '500',
+                      color: isSelecionado ? '#fff' : TEXT_SECONDARY,
+                      background: isSelecionado ? ACCENT_GRADIENT : 'transparent',
+                      border: `1px solid ${isSelecionado ? ACCENT_END : 'transparent'}`,
+                      borderRadius: '20px',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    {ROTULOS_MISTERIOS[m]}
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              style={{
+                fontSize: '12px',
+                color: TEXT_SECONDARY,
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
+              <span>
+                Mistérios do dia: <strong>{ROTULOS_MISTERIOS[mistérioDoDia]}</strong>
+              </span>
+              {misterioSelecionado !== mistérioDoDia && (
+                <button
+                  type="button"
+                  onClick={() => handleMisterioChange(mistérioDoDia)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    color: ACCENT_END,
+                    fontSize: '12px',
+                    textDecoration: 'underline',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Voltar ao mistério do dia
+                </button>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
       {/* ============ SELETOR DE TERÇOS ============ */}
@@ -395,7 +452,9 @@ export const Terco: React.FC<TercoProps> = ({ onVoltar }) => {
                 border: `1px solid ${BORDER_COLOR}`,
               }}
             >
-              {currentStep <= 5 ? 'Orações Iniciais' : `Conta ${currentStep + 1} de ${passos.length}`}
+              {passoAtual?.secao === 'Orações Iniciais' || passoAtual?.secao === 'Sinal da Cruz'
+                ? 'Orações Iniciais'
+                : `Conta ${currentStep + 1} de ${passos.length}`}
             </span>
           )}
         </div>

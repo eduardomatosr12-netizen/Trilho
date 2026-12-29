@@ -13,17 +13,69 @@ export interface PassoTerco {
   textoOracao: string;
 }
 
-// Mapeamento do dia da semana para os mistérios do Terço
+export type MisterioTercoId = 'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos';
+
+// Mapeamento tradicional do dia da semana para os mistérios do Terço Mariano
 // 0=Domingo, 1=Segunda, 2=Terça, 3=Quarta, 4=Quinta, 5=Sexta, 6=Sábado
-const mistériosPorDia = [
+export const misteriosPorDia: readonly MisterioTercoId[] = [
   'gloriosos', // Domingo
   'gozosos',   // Segunda-feira
   'dolorosos', // Terça-feira
-  'luminosos', // Quarta-feira
-  'gozosos',   // Quinta-feira
+  'gloriosos', // Quarta-feira
+  'luminosos', // Quinta-feira
   'dolorosos', // Sexta-feira
-  'gloriosos'  // Sábado
-] as const;
+  'gozosos'    // Sábado
+];
+
+export function getMisterioDoDia(): MisterioTercoId {
+  return misteriosPorDia[new Date().getDay()] ?? 'gozosos';
+}
+
+export const MISTERIOS_MARIANOS: Record<
+  MisterioTercoId,
+  { singular: string; titulos: string[] }
+> = {
+  gozosos: {
+    singular: 'Gozoso',
+    titulos: [
+      'A Anunciação do Anjo a Nossa Senhora',
+      'A Visitação de Nossa Senhora a Santa Isabel',
+      'O Nascimento do Menino Jesus em Belém',
+      'A Apresentação do Menino Jesus no Templo',
+      'O Encontro do Menino Jesus no Templo'
+    ]
+  },
+  dolorosos: {
+    singular: 'Doloroso',
+    titulos: [
+      'A Oração de Jesus no Horto das Oliveiras',
+      'A Flagelação de Jesus',
+      'A Coroação de Espinhos',
+      'Jesus Carrega a Cruz',
+      'A Crucifixão e Morte de Jesus'
+    ]
+  },
+  gloriosos: {
+    singular: 'Glorioso',
+    titulos: [
+      'A Ressurreição de Jesus',
+      'A Ascensão de Jesus aos Céus',
+      'A Descida do Espírito Santo (Pentecostes)',
+      'A Assunção de Nossa Senhora ao Céu',
+      'A Coroação de Nossa Senhora Rainha do Céu e da Terra'
+    ]
+  },
+  luminosos: {
+    singular: 'Luminoso',
+    titulos: [
+      'O Batismo de Jesus no Rio Jordão',
+      'As Bodas de Caná',
+      'O Anúncio do Reino de Deus',
+      'A Transfiguração de Jesus',
+      'A Instituição da Eucaristia'
+    ]
+  }
+};
 
 // Helper to create array from a range
 const arrayDe = (de: number, ate: number, fn: (i: number) => PassoTerco): PassoTerco[] => {
@@ -42,95 +94,75 @@ const adicionar = (dest: PassoTerco[], src: PassoTerco[]): void => {
 };
 
 // ===== TERÇO MARIANO (Santo Terço / Rosário) =====
-const constroiPassosMarianos = (): PassoTerco[] => {
+const TEXTO_SINAL_CRUZ = 'Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai e do Filho e do Espírito Santo. Amém.';
+const TEXTO_PAI_NOSSO = 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.';
+const TEXTO_AVE_MARIA = 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.';
+const TEXTO_GLORIA = 'Glória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.';
+const TEXTO_OH_MEU_JESUS = 'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.';
+const TEXTO_SALVE_RAINHA = 'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.';
+
+export const constroiPassosMarianos = (misterio: MisterioTercoId = getMisterioDoDia()): PassoTerco[] => {
   const passos: PassoTerco[] = [
-    // Sinal da Cruz
-    { id: 0, secao: 'Sinal da Cruz', nomeConta: 'Sinal da Cruz', textoOracao: 'Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai e do Filho e do Espírito Santo. Amém.' },
-    // Pai Nosso inicial
-    { id: 1, secao: 'Orações Iniciais', nomeConta: 'Pai Nosso', textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.' },
-    // 3 Ave-Marias usando arrayDe
+    { id: 0, secao: 'Sinal da Cruz', nomeConta: 'Sinal da Cruz', textoOracao: TEXTO_SINAL_CRUZ },
+    { id: 1, secao: 'Orações Iniciais', nomeConta: 'Pai Nosso', textoOracao: TEXTO_PAI_NOSSO },
     ...arrayDe(1, 3, (j) => ({
-      id: j,
+      id: 1 + j,
       secao: 'Orações Iniciais',
       nomeConta: `Ave-Maria (${j} de 3)`,
-      textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.'
+      textoOracao: TEXTO_AVE_MARIA
     })),
-    // Glória ao Pai
-    { id: 5, secao: 'Orações Iniciais', nomeConta: 'Glória ao Pai', textoOracao: 'Glória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.' },
+    { id: 5, secao: 'Orações Iniciais', nomeConta: 'Glória ao Pai', textoOracao: TEXTO_GLORIA },
   ];
 
-  // 5 Mistérios Gozosos
-  const titulosMarianos = [
-    '1º Mistério Gozoso: A Anunciação do Anjo a Nossa Senhora',
-    '2º Mistério Gozoso: A Visitação',
-    '3º Mistério Gozoso: O Nascimento do Menino Jesus',
-    '4º Mistério Gozoso: A Apresentação do Menino Jesus no Templo',
-    '5º Mistério Gozoso: O Menino Jesus no Templo'
-  ];
+  const dados = MISTERIOS_MARIANOS[misterio] || MISTERIOS_MARIANOS.gozosos;
 
-  // Usando arrayDe para os 5 mistérios (cada um com 7 passos = 35 adicionais)
   for (let idx = 0; idx < 5; idx++) {
     const numero = idx + 1;
-    const titulo = titulosMarianos[idx];
+    const secao = `${numero}º Mistério ${dados.singular}`;
+    const subtitulo = dados.titulos[idx];
 
-    // Pai Nosso do mistério
     passos.push({
-      id: 6 + idx * 7,
-      secao: `${numero}º ${titulo}`,
+      id: passos.length,
+      secao,
+      subtitulo,
       nomeConta: 'Pai Nosso',
-      textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.'
+      textoOracao: TEXTO_PAI_NOSSO
     });
 
-    // 3 Ave-Marias usando arrayDe
-    adicionar(passos, arrayDe(1, 3, (j) => ({
-      id: 7 + idx * 7 + j,
-      secao: `${numero}º ${titulo}`,
-      nomeConta: `Ave-Maria (${j} de 3)`,
-      textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.'
+    adicionar(passos, arrayDe(1, 10, (j) => ({
+      id: passos.length + j - 1,
+      secao,
+      subtitulo,
+      nomeConta: `Ave-Maria (${j} de 10)`,
+      textoOracao: TEXTO_AVE_MARIA
     })));
 
-    // Glória ao Pai
-    passos.push({
-      id: 10 + idx * 7,
-      secao: `${numero}º ${titulo}`,
-      nomeConta: 'Glória ao Pai',
-      textoOracao: 'Glória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.'
-    });
-
-    // Ó Meu Jesus
-    passos.push({
-      id: 11 + idx * 7,
-      secao: `${numero}º ${titulo}`,
-      nomeConta: 'Ó Meu Jesus',
-      textoOracao: 'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.'
-    });
-
-    // Pai Nosso final do mistério
-    passos.push({
-      id: 12 + idx * 7,
-      secao: `${numero}º ${titulo}`,
-      nomeConta: 'Pai Nosso',
-      textoOracao: 'Pai Nosso que estais nos Céus, santificado seja o vosso Nome, venha a nós o vosso Reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nous as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do Mal. Amém.'
-    });
-
-    // Ave-Maria Final
-    passos.push({
-      id: 13 + idx * 7,
-      secao: `${numero}º ${titulo}`,
-      nomeConta: 'Ave-Maria Final',
-      textoOracao: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois entre as mulheres e bendito é o fruto do teu ventre, Jesus.'
-    });
-
-    // Salve Rainha
-    passos.push({
-      id: 14 + idx * 7,
-      secao: 'Salve Rainha',
-      nomeConta: 'Salve Rainha',
-      textoOracao: 'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.'
-    });
+    passos.push(
+      {
+        id: passos.length,
+        secao,
+        subtitulo,
+        nomeConta: 'Glória ao Pai',
+        textoOracao: TEXTO_GLORIA
+      },
+      {
+        id: passos.length + 1,
+        secao,
+        subtitulo,
+        nomeConta: 'Ó Meu Jesus',
+        textoOracao: TEXTO_OH_MEU_JESUS
+      }
+    );
   }
 
-  return passos;
+  passos.push({
+    id: passos.length,
+    secao: 'Orações Finais',
+      nomeConta: 'Salve Rainha',
+    textoOracao: TEXTO_SALVE_RAINHA
+  });
+
+  return passos.map((p, idx) => ({ ...p, id: idx }));
 }
 
 // ===== TERÇO DIVINA MISERICÓRDIA (62 contas) =====

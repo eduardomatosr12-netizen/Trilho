@@ -1,6 +1,6 @@
 import { NOVENAS_CATOLICAS, type Novena } from './novenas'
 
-export type CategoriaOracao = 'comuns' | 'eucaristicas' | 'santos' | 'anjos' | 'novenas' | 'eucaristicas' | 'ladainhas';
+export type CategoriaOracao = 'terço' | 'comuns' | 'nossa_senhora' | 'santos' | 'anjos' | 'novenas' | 'eucaristicas' | 'ladainhas';
 
 export interface Oracao {
   id: string;
@@ -989,7 +989,11 @@ Amém.`
     id: 'novenas',
     titulo: 'Novenas Católicas',
     descricao: '9 dias de oração devocional completa com Santa Teresinha',
-    itens: NOVENAS_CATOLICAS
+    itens: NOVENAS_CATOLICAS.map((n) => ({
+      id: n.id,
+      titulo: n.titulo,
+      texto: `${n.oracaoInicial}\n\n${n.oracaoFinal}`,
+    })),
   },
   {
     id: 'eucaristicas',

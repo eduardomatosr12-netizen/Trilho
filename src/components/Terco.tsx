@@ -3,17 +3,12 @@ import { PassoTerco, TipoTercoId, todosTerços } from '../data/tercos';
 
 const ACCENT_START = 'var(--accent-start)';
 const ACCENT_END = 'var(--accent-end)';
-const ACCENT_GRADIENT = `linear-gradient(135deg, ${ACCENT_START}, ${ACCENT_END})`;
-const CARD_BG_LIGHT = '#F2EFE9';
-const CARD_BG_DARK = '#1C1A18';
-const TEXT_LIGHT = '#2C2621';
-const TEXT_DARK = '#EAE6DF';
-const TEXT_SECONDARY_LIGHT = '#7A7067';
-const TEXT_SECONDARY_DARK = '#8E877E';
-const BORDER_LIGHT = '#E7E2DA';
-const BORDER_DARK = '#2A2824';
-const BG_LIGHT = '#FAF8F5';
-const BG_DARK = '#121110';
+const ACCENT_GRADIENT = 'var(--accent-gradient)';
+const CARD_BG = 'var(--card-bg)';
+const TEXT_COLOR = 'var(--text)';
+const TEXT_SECONDARY = 'var(--text-secondary)';
+const BORDER_COLOR = 'var(--border)';
+const BG_COLOR = 'var(--bg)';
 
 const NomesTerços = [
   { id: 'mariano', nome: 'Santo Terço / Rosário' },
@@ -41,15 +36,13 @@ interface TercoProps {
   onVoltar?: () => void;
 }
 
-export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
+export const Terco: React.FC<TercoProps> = ({ onVoltar }) => {
   const [tipoTerco, setTipoTerco] = useState<TipoTercoId>('mariano');
   const [misterioSelecionado, setMisterioSelecionado] = useState<'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos'>('gozosos');
   const [passos, setPassos] = useState<PassoTerco[]>(todosTerços.mariano.passos);
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [mistérioDoDia, setMistérioDoDia] = useState<'gozosos' | 'dolorosos' | 'gloriosos' | 'luminosos'>('gozosos');
-
-  const isDarkMode = darkMode || typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
 
   // Determina o mistério do dia baseado na data (auto)
   useEffect(() => {
@@ -101,23 +94,31 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
     }, 100);
   }, [isAnimating]);
 
-  // Determina o título do card baseado no passo atual
-  let tituloCard = 'Orações Iniciais';
-  if (passoAtual) {
-    if (currentStep <= 5) {
-      // Contas iniciais: Sinal da Cruz, Pai-Nosso, 3 Ave-Marias e Glória
-      tituloCard = 'Orações Iniciais';
-    } else if (currentStep >= 7) {
-      // Contas finais: Pai-Nosso final, Ave-Maria Final, Salve Rainha
-      tituloCard = 'Orações Finais';
-    } else {
-      // Durante os mistérios - exibir título do mistério
-      tituloCard = passoAtual.secao || 'Orações Iniciais';
-    }
-  }
-  const porcentagem = calcularPorcentagem();
+  const handleTipoTercoChange = useCallback((novoTipo: TipoTercoId) => {
+    setTipoTerco(novoTipo);
+    const novosPassos = todosTerços[novoTipo]?.passos || [];
+    setPassos(novosPassos);
+    setCurrentStep(0);
+  }, []);
+
+  const handleCircleClick = useCallback(() => {
+    avancar();
+  }, [avancar]);
 
   const passoAtual = passos[currentStep];
+  const porcentagem = calcularPorcentagem();
+
+  // Determina o título do card baseado no passo atual (passoAtual já declarado acima)
+  let tituloCard = 'Orações Iniciais';
+  if (passoAtual) {
+    if (passoAtual.secao === 'Orações Finais' || passoAtual.secao === 'Oração Final') {
+      tituloCard = 'Orações Finais';
+    } else if (passoAtual.secao === 'Orações Iniciais' || passoAtual.secao === 'Sinal da Cruz') {
+      tituloCard = 'Orações Iniciais';
+    } else {
+      tituloCard = passoAtual.secao.replace(/^(\d+º)\s+\1\s+/, '$1 ') || 'Orações Iniciais';
+    }
+  }
 
   return (
     <div
@@ -130,8 +131,8 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
         margin: '0 auto',
         padding: '24px',
         minHeight: '100dvh',
-        backgroundColor: isDarkMode ? BG_DARK : BG_LIGHT,
-        color: isDarkMode ? TEXT_DARK : TEXT_LIGHT,
+        backgroundColor: BG_COLOR,
+        color: TEXT_COLOR,
         fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       }}
     >
@@ -151,7 +152,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
               alignSelf: 'flex-start',
               background: 'none',
               border: 'none',
-              color: isDarkMode ? TEXT_SECONDARY_DARK : TEXT_SECONDARY_LIGHT,
+              color: TEXT_SECONDARY,
               cursor: 'pointer',
               fontSize: '16px',
               padding: '10px 16px',
@@ -168,7 +169,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             fontFamily: 'Georgia, "Times New Roman", serif',
             fontSize: '2.25rem',
             fontWeight: '700',
-            color: isDarkMode ? TEXT_DARK : TEXT_LIGHT,
+            color: TEXT_COLOR,
             margin: 0,
             letterSpacing: '-0.01em',
           }}
@@ -184,7 +185,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             marginTop: '8px',
             padding: '4px',
             background: 'var(--card-bg)',
-            border: '1px var(--border)',
+            border: '1px solid var(--border)',
             borderRadius: 'var(--radius-xl)',
           }}
         >
@@ -198,9 +199,9 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
                   padding: '6px 12px',
                   fontSize: '0.85rem',
                   fontWeight: '500',
-                  color: isSelecionado ? '#fff' : isDarkMode ? TEXT_SECONDARY_DARK : TEXT_SECONDARY_LIGHT,
+                  color: isSelecionado ? '#fff' : TEXT_SECONDARY,
                   background: isSelecionado ? ACCENT_GRADIENT : 'transparent',
-                  border: `1px ${isSelecionado ? ACCENT_END : isDarkMode ? BORDER_DARK : BORDER_LIGHT}`,
+                  border: `1px solid ${isSelecionado ? ACCENT_END : BORDER_COLOR}`,
                   borderRadius: '20px',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
@@ -234,13 +235,13 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
               alignItems: 'center',
               gap: '8px',
               padding: '10px 20px',
-              background: tipoTerco === terco.id ? ACCENT_GRADIENT : CARD_BG_DARK,
-              border: `1px solid ${tipoTerco === terco.id ? ACCENT_END : isDarkMode ? BORDER_DARK : BORDER_LIGHT}`,
+              background: tipoTerco === terco.id ? ACCENT_GRADIENT : CARD_BG,
+              border: `1px solid ${tipoTerco === terco.id ? ACCENT_END : BORDER_COLOR}`,
               borderRadius: '24px',
               fontFamily: 'inherit',
               fontSize: '0.9rem',
               fontWeight: '700',
-              color: tipoTerco === terco.id ? '#fff' : isDarkMode ? TEXT_SECONDARY_DARK : TEXT_SECONDARY_LIGHT,
+              color: tipoTerco === terco.id ? '#fff' : TEXT_SECONDARY,
               cursor: 'pointer',
               transition: 'background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s',
               boxShadow: tipoTerco === terco.id ? '0 4px 12px rgba(156, 123, 67, 0.35)' : 'none',
@@ -285,7 +286,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             cy="50"
             r="45"
             fill="none"
-            stroke={isDarkMode ? '#2A2824' : '#E7E2DA'}
+            stroke={'var(--border)'}
             strokeWidth="8"
             opacity="0.2"
           />
@@ -319,7 +320,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             transform: 'translate(-50%, -50%)',
             fontSize: '18px',
             fontWeight: '600',
-            color: isDarkMode ? TEXT_DARK : TEXT_LIGHT,
+            color: TEXT_COLOR,
           }}
         >
           {Math.round(porcentagem)}%
@@ -329,37 +330,37 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
       {/* ============ CARD DA CONTA ATUAL ============ */}
       <div
         style={{
-          background: isDarkMode ? CARD_BG_DARK : CARD_BG_LIGHT,
+          background: CARD_BG,
           borderRadius: '16px',
           padding: '24px',
           marginBottom: '20px',
           width: '100%',
           maxWidth: '600px',
           boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
-          border: `1px solid ${isDarkMode ? BORDER_DARK : BORDER_LIGHT}`,
+          border: `1px solid ${BORDER_COLOR}`,
         }}
       >
         <div
           style={{
             fontSize: '18px',
             fontWeight: '600',
-            color: isDarkMode ? TEXT_DARK : TEXT_LIGHT,
+            color: TEXT_COLOR,
             marginBottom: '8px',
           }}
         >
           {tituloCard}
         </div>
-        {passoAtual.subtitulo && (
+        {passoAtual?.subtitulo && (
           <div
             style={{
               fontSize: '14px',
-              color: isDarkMode ? TEXT_SECONDARY_DARK : TEXT_SECONDARY_LIGHT,
+              color: TEXT_SECONDARY,
               fontStyle: 'italic',
               marginBottom: '16px',
               lineHeight: 1.4,
             }}
           >
-            {passoAtual.subtitulo}
+            {passoAtual?.subtitulo}
           </div>
         )}
         <div
@@ -387,11 +388,11 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             <span
               style={{
                 fontSize: '12px',
-                color: isDarkMode ? TEXT_SECONDARY_DARK : TEXT_SECONDARY_LIGHT,
-                background: isDarkMode ? CARD_BG_DARK : CARD_BG_LIGHT,
+                color: TEXT_SECONDARY,
+                background: CARD_BG,
                 padding: '4px 8px',
                 borderRadius: '8px',
-                border: `1px solid ${isDarkMode ? BORDER_DARK : BORDER_LIGHT}`,
+                border: `1px solid ${BORDER_COLOR}`,
               }}
             >
               {currentStep <= 5 ? 'Orações Iniciais' : `Conta ${currentStep + 1} de ${passos.length}`}
@@ -403,7 +404,7 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             fontSize: '16px',
             lineHeight: 1.6,
             textAlign: 'left',
-            color: isDarkMode ? TEXT_DARK : TEXT_LIGHT,
+            color: TEXT_COLOR,
           }}
         >
           {passoAtual?.textoOracao}
@@ -429,13 +430,13 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             alignItems: 'center',
             gap: '8px',
             padding: '12px 24px',
-            background: currentStep <= 0 || isAnimating ? CARD_BG_DARK : ACCENT_GRADIENT,
-            border: `1px solid ${currentStep <= 0 || isAnimating ? BORDER_DARK : ACCENT_END}`,
+            background: currentStep <= 0 || isAnimating ? CARD_BG : ACCENT_GRADIENT,
+            border: `1px solid ${currentStep <= 0 || isAnimating ? BORDER_COLOR : ACCENT_END}`,
             borderRadius: '12px',
             fontFamily: 'inherit',
             fontSize: '14px',
             fontWeight: '500',
-            color: currentStep <= 0 || isAnimating ? TEXT_SECONDARY_DARK : '#fff',
+            color: currentStep <= 0 || isAnimating ? TEXT_SECONDARY : '#fff',
             cursor: currentStep <= 0 || isAnimating ? 'not-allowed' : 'pointer',
             opacity: currentStep <= 0 || isAnimating ? 0.5 : 1,
             transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
@@ -451,13 +452,13 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             alignItems: 'center',
             gap: '8px',
             padding: '12px 24px',
-            background: currentStep >= passos.length - 1 || isAnimating ? CARD_BG_DARK : ACCENT_GRADIENT,
-            border: `1px solid ${currentStep >= passos.length - 1 || isAnimating ? BORDER_DARK : ACCENT_END}`,
+            background: currentStep >= passos.length - 1 || isAnimating ? CARD_BG : ACCENT_GRADIENT,
+            border: `1px solid ${currentStep >= passos.length - 1 || isAnimating ? BORDER_COLOR : ACCENT_END}`,
             borderRadius: '12px',
             fontFamily: 'inherit',
             fontSize: '14px',
             fontWeight: '500',
-            color: currentStep >= passos.length - 1 || isAnimating ? TEXT_SECONDARY_DARK : '#fff',
+            color: currentStep >= passos.length - 1 || isAnimating ? TEXT_SECONDARY : '#fff',
             cursor: currentStep >= passos.length - 1 || isAnimating ? 'not-allowed' : 'pointer',
             opacity: currentStep >= passos.length - 1 || isAnimating ? 0.5 : 1,
             transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
@@ -473,13 +474,13 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
             alignItems: 'center',
             gap: '8px',
             padding: '12px 24px',
-            background: isAnimating ? CARD_BG_DARK : ACCENT_GRADIENT,
-            border: `1px solid ${isAnimating ? BORDER_DARK : ACCENT_END}`,
+            background: isAnimating ? CARD_BG : ACCENT_GRADIENT,
+            border: `1px solid ${isAnimating ? BORDER_COLOR : ACCENT_END}`,
             borderRadius: '12px',
             fontFamily: 'inherit',
             fontSize: '14px',
             fontWeight: '500',
-            color: isAnimating ? TEXT_SECONDARY_DARK : '#fff',
+            color: isAnimating ? TEXT_SECONDARY : '#fff',
             cursor: isAnimating ? 'not-allowed' : 'pointer',
             opacity: isAnimating ? 0.5 : 1,
             transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',

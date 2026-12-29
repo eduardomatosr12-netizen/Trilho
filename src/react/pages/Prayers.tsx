@@ -7,7 +7,7 @@ export default function Prayers() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<'terço' | 'comuns' | 'nossa_senhora' | 'santos' | 'anjos' | 'novenas' | 'eucaristicas' | 'ladainhas'>('terço');
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const { fontSize, lineSpacing, fontSizePx, lineHeight } = useReadingSettings();
+  const { fontSize, lineSpacing, fontSizePx, lineHeight, setFontSize } = useReadingSettings();
 
   const isTerçoCategory =
     category !== 'Todas' && typeof category === 'string' && category === 'terço';
@@ -17,6 +17,11 @@ export default function Prayers() {
       return [];
     }
 
+    const normalizar = (item: any) => ({
+      ...item,
+      texto: typeof item.texto === 'string' ? item.texto : (item.oracaoInicial || ''),
+    });
+
     const cat = ORACOES_CATEGORIAS.find((c) => c.id === category);
     if (!cat || category === 'Todas') {
       const allItems: any[] = [];
@@ -25,10 +30,10 @@ export default function Prayers() {
           allItems.push(...c.itens);
         }
       });
-      return allItems;
+      return allItems.map(normalizar);
     }
 
-    return cat.itens.filter((p) => {
+    return cat.itens.map(normalizar).filter((p) => {
       const matchesSearch =
         p.titulo.toLowerCase().includes(search.toLowerCase()) ||
         p.texto.toLowerCase().includes(search.toLowerCase());

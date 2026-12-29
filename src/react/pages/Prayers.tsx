@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import React, { useCallback, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useReadingSettings, type FontSize } from '@/context/ReadingSettingsContext';
 import {
   ORACOES_CATEGORIAS,

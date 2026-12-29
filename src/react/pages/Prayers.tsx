@@ -235,6 +235,7 @@ export default function Prayers() {
   const [category, setCategory] = useState<CategoriaOracao>('comuns');
   const [search, setSearch] = useState('');
   const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const { fontSize, fontSizePx, lineHeight, setFontSize } = useReadingSettings();
 
   const categoriaAtual = useMemo(
@@ -284,96 +285,104 @@ export default function Prayers() {
     setFontSize(FONT_ORDER[Math.max(i - 1, 0)]);
   };
 
+  const copiarOracao = useCallback(async (oracao: Oracao) => {
+    try {
+      await navigator.clipboard.writeText(oracao.texto);
+      setCopiedId(oracao.id);
+      window.setTimeout(() => {
+        setCopiedId((atual) => (atual === oracao.id ? null : atual));
+      }, 1800);
+    } catch {
+      // falha silenciosa: clipboard pode não estar disponível
+    }
+  }, []);
+
   return (
     <section className="page-content oracoes-page" aria-label="Orações católicas">
-      <header className="oracoes-header">
-        <div className="oracoes-header-texto">
-          <span className="oracoes-eyebrow">Devoção e Tradição</span>
-          <h1 className="oracoes-title">Orações Católicas</h1>
-          <p className="oracoes-subtitle">
-            Orações tradicionais e ladainhas completas, com todas as respostas escritas por extenso.
-          </p>
-          <p className="oracoes-dica-terco">
-            O Terço está disponível na aba <strong>Terço</strong>, no menu lateral.
-          </p>
-        </div>
-        <div className="oracoes-fonte" role="group" aria-label="Tamanho da fonte">
-          <button
-            type="button"
-            onClick={decreaseFont}
-            className="oracoes-font-btn"
-            title="Diminuir fonte"
-            aria-label="Diminuir fonte"
-            disabled={fontSize === FONT_ORDER[0]}
-          >
-            A−
-          </button>
-          <span className="oracoes-font-label">{FONT_LABEL[fontSize]}</span>
-          <button
-            type="button"
-            onClick={increaseFont}
-            className="oracoes-font-btn"
-            title="Aumentar fonte"
-            aria-label="Aumentar fonte"
-            disabled={fontSize === FONT_ORDER[FONT_ORDER.length - 1]}
-          >
-            A+
-          </button>
-        </div>
-      </header>
-
-      <div className="oracoes-pills" role="group" aria-label="Categorias de orações">
-        {ORACOES_CATEGORIAS.map((c) => {
-          const ativo = c.id === category;
-          return (
+      <div className="oracoes-top">
+        <div className="oracoes-top-header">
+          <div className="oracoes-header-texto">
+            <h1 className="oracoes-title">Orações</h1>
+            <p className="oracoes-subtitle">
+              Orações tradicionais e ladainhas completas, com todas as respostas escritas por extenso.{' '}
+              <span className="oracoes-dica-terco-inline">
+                O Terço está disponível na aba <strong>Terço</strong> no menu lateral.
+              </span>
+            </p>
+          </div>
+          <div className="oracoes-fonte" role="group" aria-label="Tamanho da fonte">
             <button
-              key={c.id}
               type="button"
-              className={`oracoes-pill ${ativo ? 'oracoes-pill-ativo' : ''}`}
-              aria-pressed={ativo}
-              onClick={() => {
-                setCategory(c.id);
-                setSearch('');
-                setOpenIds(new Set());
-              }}
+              onClick={decreaseFont}
+              className="oracoes-font-btn"
+              title="Diminuir fonte"
+              aria-label="Diminuir fonte"
+              disabled={fontSize === FONT_ORDER[0]}
             >
-              {c.titulo}
-              <span className="oracoes-pill-count">{c.itens.length}</span>
+              A-
             </button>
-          );
-        })}
+            <span className="oracoes-font-label">{FONT_LABEL[fontSize]}</span>
+            <button
+              type="button"
+              onClick={increaseFont}
+              className="oracoes-font-btn"
+              title="Aumentar fonte"
+              aria-label="Aumentar fonte"
+              disabled={fontSize === FONT_ORDER[FONT_ORDER.length - 1]}
+            >
+              A+
+            </button>
+          </div>
+        </div>
+
+        <div className="oracoes-pills" role="group" aria-label="Categorias de orações">
+          {ORACOES_CATEGORIAS.map((c) => {
+            const ativo = c.id === category;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                className={`oracoes-pill ${ativo ? 'oracoes-pill-ativo' : ''}`}
+                aria-pressed={ativo}
+                onClick={() => {
+                  setCategory(c.id);
+                  setSearch('');
+                  setOpenIds(new Set());
+                }}
+              >
+                {c.titulo}
+                <span className="oracoes-pill-count">{c.itens.length}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
+
       <p className="oracoes-categoria-desc">{categoriaAtual.descricao}</p>
 
       <div className="oracoes-toolbar">
         <div className="oracoes-search-wrap">
-          <svg
-            className="oracoes-search-icon"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            width="18"
-            height="18"
-          >
-            <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2" fill="none" />
-            <line
-              x1="21"
-              y1="21"
-              x2="16.65"
-              y2="16.65"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
+          <span className="oracoes-search-icon" aria-hidden="true">🔍</span>
           <input
             type="search"
             aria-label="Buscar oração"
             autoComplete="off"
+            inputMode="search"
             placeholder="Buscar oração ou trecho…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="oracoes-search"
           />
+          {search.length > 0 && (
+            <button
+              type="button"
+              className="oracoes-search-clear"
+              aria-label="Limpar busca"
+              onClick={() => setSearch('')}
+            >
+              ×
+            </button>
+          )}
         </div>
         <div className="oracoes-bulk">
           <button
@@ -457,6 +466,16 @@ export default function Prayers() {
                     aria-labelledby={headerId}
                     className="oracoes-painel"
                   >
+                    <div className="oracoes-painel-topo">
+                      <button
+                        type="button"
+                        className="oracoes-copy-btn"
+                        onClick={() => copiarOracao(o)}
+                        aria-label={`Copiar oração ${o.titulo}`}
+                      >
+                        {copiedId === o.id ? 'Copiado!' : 'Copiar'}
+                      </button>
+                    </div>
                     {o.secoes ? (
                       <OracaoSecoes
                         oracao={o}

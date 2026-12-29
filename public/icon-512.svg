@@ -1,4 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#9C7B43"/>
-  <path d="M154 154 Q256 64 358 154 T464 358 T256 464 T154 358 T154 154 Z" fill="none" stroke="#FAF8F5" stroke-width="24" stroke-linecap="round"/>
+  <defs>
+    <!-- Gradiente sutil Dourado Metálico: #D4AF37 -> #F3E5AB -->
+    <linearGradient id="gradOuro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#F3E5AB" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo: Preto Profundo (preenchimento total, ícone adaptativo) -->
+  <rect width="512" height="512" fill="#0D0D0D" />
+
+  <!-- Símbolo dentro da safe-zone (~65-70% da área central) -->
+  <!-- Haste vertical da cruz: trilho de duas linhas paralelas grossas em Dourado -->
+  <rect x="196" y="90" width="48" height="340" rx="24" fill="url(#gradOuro)" />
+  <rect x="268" y="90" width="48" height="340" rx="24" fill="url(#gradOuro)" />
+
+  <!-- Barra horizontal da cruz latina em Branco Puro -->
+  <rect x="77" y="216" width="358" height="80" rx="40" fill="#FFFFFF" />
 </svg>

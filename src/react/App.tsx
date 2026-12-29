@@ -67,7 +67,7 @@ export default function App() {
     } else {
       document.documentElement.classList.remove('dark')
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121110' : '#FAF8F5')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0D0D0D')
     try {
       localStorage.setItem('trilho_theme', theme)
     } catch {

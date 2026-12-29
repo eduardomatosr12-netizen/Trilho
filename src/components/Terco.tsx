@@ -102,18 +102,18 @@ export const Terco: React.FC<TercoProps> = ({ darkMode = false, onVoltar }) => {
   }, [isAnimating]);
 
   // Determina o título do card baseado no passo atual
-  let tituloCard = '';
-  if (!passoAtual) {
-    tituloCard = 'Orações Iniciais';
-  } else if (currentStep <= 5) {
-    // Contas iniciais: Sinal da Cruz, Pai-Nosso, 3 Ave-Marias e Glória
-    tituloCard = 'Orações Iniciais';
-  } else if (currentStep >= 7) {
-    // Contas finais: Pai-Nosso final, Ave-Maria Final, Salve Rainha
-    tituloCard = 'Orações Finais';
-  } else {
-    // Durante os mistérios - exibir título do mistério
-    tituloCard = passoAtual?.secao || 'Orações Iniciais';
+  let tituloCard = 'Orações Iniciais';
+  if (passoAtual) {
+    if (currentStep <= 5) {
+      // Contas iniciais: Sinal da Cruz, Pai-Nosso, 3 Ave-Marias e Glória
+      tituloCard = 'Orações Iniciais';
+    } else if (currentStep >= 7) {
+      // Contas finais: Pai-Nosso final, Ave-Maria Final, Salve Rainha
+      tituloCard = 'Orações Finais';
+    } else {
+      // Durante os mistérios - exibir título do mistério
+      tituloCard = passoAtual.secao || 'Orações Iniciais';
+    }
   }
   const porcentagem = calcularPorcentagem();
 

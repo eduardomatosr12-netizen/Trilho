@@ -1,4 +1,4 @@
-export type CategoriaOracao = 'comuns' | 'nossa_senhora' | 'ladainhas';
+export type CategoriaOracao = 'comuns' | 'nossa_senhora' | 'ladainhas' | 'novenas';
 
 export type BlocoOracao =
   | { tipo: 'invocacao'; texto: string; resposta: string }

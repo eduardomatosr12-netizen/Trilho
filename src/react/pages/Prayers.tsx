@@ -6,6 +6,7 @@ import {
   type CategoriaOracao,
   type Oracao,
 } from '@/data/oracoes';
+import { blocosParaTexto } from '@/data/oracoes/novenas/helpers';
 import './Prayers.css';
 
 const FONT_ORDER: readonly FontSize[] = ['small', 'medium', 'large'];
@@ -87,10 +88,14 @@ function renderBlocos(blocos: BlocoOracao[], fontSizePx: number, lineHeight: num
   });
 }
 
-function OracaoSecoes({ oracao, fontSizePx, lineHeight }: {
+function OracaoSecoes({ oracao, fontSizePx, lineHeight, etiquetaAnterior, etiquetaProxima, copiarSecao, copiado }: {
   oracao: Oracao;
   fontSizePx: number;
   lineHeight: number;
+  etiquetaAnterior: string;
+  etiquetaProxima: string;
+  copiarSecao?: (texto: string) => void;
+  copiado: boolean;
 }) {
   const secoes = oracao.secoes ?? [];
   const [activeHour, setActiveHour] = useState<string>(secoes[0]?.id ?? 'matinas');
@@ -171,11 +176,23 @@ function OracaoSecoes({ oracao, fontSizePx, lineHeight }: {
 
   return (
     <div className="oracoes-secoes-wrap" ref={topoLeituraRef}>
+      {copiarSecao && (
+        <div className="oracoes-painel-topo">
+          <button
+            type="button"
+            className="oracoes-copy-btn"
+            onClick={() => copiarSecao(blocosParaTexto(secaoAtiva.blocos))}
+            aria-label={`Copiar ${oracao.titulo}, ${secaoAtiva.titulo}`}
+          >
+            {copiado ? 'Copiado!' : 'Copiar'}
+          </button>
+        </div>
+      )}
       <div
         ref={tabsBarRef}
         className="oracoes-chips"
         role="tablist"
-        aria-label={`Horas do ${oracao.titulo}`}
+        aria-label={copiarSecao ? `Dias da ${oracao.titulo}` : `Horas do ${oracao.titulo}`}
       >
         {secoes.map((s, idx) => {
           const ativa = s.id === secaoAtiva.id;
@@ -214,7 +231,7 @@ function OracaoSecoes({ oracao, fontSizePx, lineHeight }: {
             className="oracoes-nav-btn"
             onClick={() => selecionarHora(horaAnterior.id)}
           >
-            {`← Anterior: ${horaAnterior.titulo}`}
+            {`← ${etiquetaAnterior}: ${horaAnterior.titulo}`}
           </button>
         )}
         {proximaHora && (
@@ -223,7 +240,7 @@ function OracaoSecoes({ oracao, fontSizePx, lineHeight }: {
             className="oracoes-nav-btn oracoes-nav-prox"
             onClick={() => selecionarHora(proximaHora.id)}
           >
-            {`Próxima: ${proximaHora.titulo} →`}
+            {`${etiquetaProxima}: ${proximaHora.titulo} →`}
           </button>
         )}
       </div>
@@ -285,17 +302,22 @@ export default function Prayers() {
     setFontSize(FONT_ORDER[Math.max(i - 1, 0)]);
   };
 
-  const copiarOracao = useCallback(async (oracao: Oracao) => {
+  const copiarTexto = useCallback(async (id: string, texto: string) => {
     try {
-      await navigator.clipboard.writeText(oracao.texto);
-      setCopiedId(oracao.id);
+      await navigator.clipboard.writeText(texto);
+      setCopiedId(id);
       window.setTimeout(() => {
-        setCopiedId((atual) => (atual === oracao.id ? null : atual));
+        setCopiedId((atual) => (atual === id ? null : atual));
       }, 1800);
     } catch {
       // falha silenciosa: clipboard pode não estar disponível
     }
   }, []);
+
+  const copiarOracao = useCallback(
+    (oracao: Oracao) => copiarTexto(oracao.id, oracao.texto),
+    [copiarTexto]
+  );
 
   return (
     <section className="page-content oracoes-page" aria-label="Orações católicas">
@@ -304,7 +326,7 @@ export default function Prayers() {
           <div className="oracoes-header-texto">
             <h1 className="oracoes-title">Orações</h1>
             <p className="oracoes-subtitle">
-              Orações tradicionais e ladainhas completas, com todas as respostas escritas por extenso.{' '}
+              Orações tradicionais, novenas e ladainhas completas, com todas as respostas escritas por extenso.{' '}
               <span className="oracoes-dica-terco-inline">
                 O Terço está disponível na aba <strong>Terço</strong> no menu lateral.
               </span>
@@ -466,21 +488,31 @@ export default function Prayers() {
                     aria-labelledby={headerId}
                     className="oracoes-painel"
                   >
-                    <div className="oracoes-painel-topo">
-                      <button
-                        type="button"
-                        className="oracoes-copy-btn"
-                        onClick={() => copiarOracao(o)}
-                        aria-label={`Copiar oração ${o.titulo}`}
-                      >
-                        {copiedId === o.id ? 'Copiado!' : 'Copiar'}
-                      </button>
-                    </div>
+                    {categoriaAtual.id !== 'novenas' && (
+                      <div className="oracoes-painel-topo">
+                        <button
+                          type="button"
+                          className="oracoes-copy-btn"
+                          onClick={() => copiarOracao(o)}
+                          aria-label={`Copiar oração ${o.titulo}`}
+                        >
+                          {copiedId === o.id ? 'Copiado!' : 'Copiar'}
+                        </button>
+                      </div>
+                    )}
                     {o.secoes ? (
                       <OracaoSecoes
                         oracao={o}
                         fontSizePx={fontSizePx}
                         lineHeight={lineHeight}
+                        etiquetaAnterior={categoriaAtual.id === 'novenas' ? 'Dia Anterior' : 'Anterior'}
+                        etiquetaProxima={categoriaAtual.id === 'novenas' ? 'Próximo Dia' : 'Próxima'}
+                        copiarSecao={
+                          categoriaAtual.id === 'novenas'
+                            ? (texto) => copiarTexto(o.id, texto)
+                            : undefined
+                        }
+                        copiado={copiedId === o.id}
                       />
                     ) : (
                       renderBlocos(o.blocos ?? [], fontSizePx, lineHeight)

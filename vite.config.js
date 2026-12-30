@@ -12,6 +12,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
         maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
         navigateFallback: '/index.html',
+        navigateFallbackDenylist: [/^\/assets\//, /^\/sw\.js$/, /^\/manifest\.webmanifest$/],
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,
